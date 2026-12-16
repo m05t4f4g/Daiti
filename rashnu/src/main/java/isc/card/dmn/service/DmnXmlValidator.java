@@ -17,6 +17,7 @@ import static org.kie.dmn.validation.DMNValidator.Validation.VALIDATE_SCHEMA;
 
 @Service
 public class DmnXmlValidator {
+
     private static final Logger log = LoggerFactory.getLogger(DmnXmlValidator.class);
 
     /**
@@ -32,21 +33,21 @@ public class DmnXmlValidator {
         DMNValidator validator = DMNValidatorFactory.newValidator();
         List<DMNMessage> allMessages = new ArrayList<>();
         try {
-        for (File file : dmnFiles) {
-            List<DMNMessage> schemaMessages = validator.validate(file, VALIDATE_SCHEMA);
-            allMessages.addAll(schemaMessages);
-            schemaMessages.forEach(m -> log.info("[VALIDATE_SCHEMA] {} - {} - {}",
-                    file.getName(), m.getSeverity(), m.getText()));
-        }
+            for (File file : dmnFiles) {
+                List<DMNMessage> schemaMessages = validator.validate(file, VALIDATE_SCHEMA);
+                allMessages.addAll(schemaMessages);
+                schemaMessages.forEach(m -> log.info("[VALIDATE_SCHEMA] {} - {} - {}",
+                        file.getName(), m.getSeverity(), m.getText()));
+            }
 
-        List<DMNMessage> bundleMessages = validator.validateUsing(
-                VALIDATE_MODEL, VALIDATE_COMPILATION
-        ).theseModels(dmnFiles.toArray(File[]::new));
+            List<DMNMessage> bundleMessages = validator.validateUsing(
+                    VALIDATE_MODEL, VALIDATE_COMPILATION
+            ).theseModels(dmnFiles.toArray(File[]::new));
 
-        allMessages.addAll(bundleMessages);
-        bundleMessages.forEach(m -> log.info("[VALIDATE_DMN_BUNDLE] {} - {}",
-                m.getSeverity(), m.getText()));
-        return allMessages;
+            allMessages.addAll(bundleMessages);
+            bundleMessages.forEach(m -> log.info("[VALIDATE_DMN_BUNDLE] {} - {}",
+                    m.getSeverity(), m.getText()));
+            return allMessages;
         } finally {
             validator.dispose();
         }
