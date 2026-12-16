@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "http://bank.ir/schemas/transaction_context.schema.json",
+  "$id": "http://isc.card/schemas/transaction_context.schema.json",
   "title": "TransactionContext",
   "type": "object",
   "required": ["productCode", "terminalType", "txnType", "amount", "currency"],

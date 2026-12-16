@@ -1,52 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/"
              xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
-             id="limit_evaluation"
+             xmlns:bkm="http://isc.card/dmn/shared/bkm/v1"
+             id="definitions_limit_evaluation"
              name="Limit Evaluation"
-             namespace="http://bank.ir/dmn/limit-evaluation/v2">
+             namespace="http://isc.card/dmn/limit-evaluation/v2">
 
-  <!--
-    نسخهٔ ۲: منطق به BKM مشترک منتقل شده و این فایل فقط نقش wrapper دارد.
-    برای ارزیابی هر قاعدهٔ فعال (limitRule) یک بار این تصمیم با پارامترهای آن قاعده صدا زده می‌شود.
-    سپس نتایج چند قاعده با limitPrecedence و سیاست «سخت‌گیرانه‌ترین» ترکیب می‌شوند.
-  -->
+    <import name="bkm"
+            namespace="http://isc.card/dmn/shared/bkm/v1"
+            locationURI="05_shared_bkm.dmn"
+            importType="http://www.omg.org/spec/DMN/20191111/MODEL/"/>
 
-  <import name="types" namespace="http://bank.ir/dmn/common/types/v1"/>
-  <import name="bkm" namespace="http://bank.ir/dmn/shared/bkm/v1"/>
+    <inputData id="input_active" name="active"><variable name="active" typeRef="boolean"/></inputData>
+    <inputData id="input_amount" name="amount"><variable name="amount" typeRef="number"/></inputData>
+    <inputData id="input_capPerTxn" name="capPerTxn"><variable name="capPerTxn" typeRef="number"/></inputData>
+    <inputData id="input_capCount" name="capCount"><variable name="capCount" typeRef="number"/></inputData>
+    <inputData id="input_accumulatedCount" name="accumulatedCount"><variable name="accumulatedCount" typeRef="number"/></inputData>
+    <inputData id="input_capTotal" name="capTotal"><variable name="capTotal" typeRef="number"/></inputData>
+    <inputData id="input_accumulatedTotal" name="accumulatedTotal"><variable name="accumulatedTotal" typeRef="number"/></inputData>
+    <inputData id="input_minTotal" name="minTotal"><variable name="minTotal" typeRef="number"/></inputData>
 
-  <inputData id="i_active" name="active">
-    <variable name="active" typeRef="boolean"/>
-  </inputData>
-  <inputData id="i_amount" name="amount">
-    <variable name="amount" typeRef="number"/>
-  </inputData>
-  <inputData id="i_capPerTxn" name="capPerTxn">
-    <variable name="capPerTxn" typeRef="number"/>
-  </inputData>
-  <inputData id="i_capCount" name="capCount">
-    <variable name="capCount" typeRef="number"/>
-  </inputData>
-  <inputData id="i_accumulatedCount" name="accumulatedCount">
-    <variable name="accumulatedCount" typeRef="number"/>
-  </inputData>
-  <inputData id="i_capTotal" name="capTotal">
-    <variable name="capTotal" typeRef="number"/>
-  </inputData>
-  <inputData id="i_accumulatedTotal" name="accumulatedTotal">
-    <variable name="accumulatedTotal" typeRef="number"/>
-  </inputData>
-  <inputData id="i_minTotal" name="minTotal">
-    <variable name="minTotal" typeRef="number"/>
-  </inputData>
+    <decision id="limitEvaluation" name="limitEvaluation">
+        <variable name="limitEvaluation" typeRef="bkm:tLimitEvalResult"/>
 
-  <decision id="limitEvaluation" name="Limit Evaluation">
-    <variable name="limitEvaluationResult" typeRef="types:tLimitEvalResult"/>
-    <knowledgeRequirement>
-      <requiredKnowledge href="bkm:bkmLimitEvaluation" name="bkmLimitEvaluation"/>
-    </knowledgeRequirement>
-    <literalExpression id="expr_limit_call">
-      <text>bkmLimitEvaluation(active, amount, capPerTxn, capCount, accumulatedCount, capTotal, accumulatedTotal, minTotal)</text>
-    </literalExpression>
-  </decision>
+        <informationRequirement id="ir_active"><requiredInput href="#input_active"/></informationRequirement>
+        <informationRequirement id="ir_amount"><requiredInput href="#input_amount"/></informationRequirement>
+        <informationRequirement id="ir_capPerTxn"><requiredInput href="#input_capPerTxn"/></informationRequirement>
+        <informationRequirement id="ir_capCount"><requiredInput href="#input_capCount"/></informationRequirement>
+        <informationRequirement id="ir_accumulatedCount"><requiredInput href="#input_accumulatedCount"/></informationRequirement>
+        <informationRequirement id="ir_capTotal"><requiredInput href="#input_capTotal"/></informationRequirement>
+        <informationRequirement id="ir_accumulatedTotal"><requiredInput href="#input_accumulatedTotal"/></informationRequirement>
+        <informationRequirement id="ir_minTotal"><requiredInput href="#input_minTotal"/></informationRequirement>
+
+        <knowledgeRequirement id="kr_bkm_limit">
+            <requiredKnowledge href="bkm:bkmLimitEvaluation"/>
+        </knowledgeRequirement>
+
+        <literalExpression id="expr_limit_call">
+            <text>bkmLimitEvaluation(active, amount, capPerTxn, capCount, accumulatedCount, capTotal, accumulatedTotal, minTotal)</text>
+        </literalExpression>
+    </decision>
 
 </definitions>

@@ -3,10 +3,11 @@
              xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
              id="limit_precedence"
              name="Limit Precedence"
-             namespace="http://bank.ir/dmn/limit-precedence/v1">
+             namespace="http://isc.card/dmn/limit-precedence/v1">
 
-  <decision id="limitPrecedence" name="Limit Precedence">
-    <decisionTable id="dt_precedence" hitPolicy="PRIORITY">
+  <decision id="limitPrecedence" name="limitPrecedence">
+    <variable name="limitPrecedence" typeRef="Any"/>
+    <decisionTable id="dt_precedence" hitPolicy="FIRST">
       <input id="in_active" label="active"><inputExpression typeRef="boolean"><text>active</text></inputExpression></input>
       <input id="in_scope" label="scope"><inputExpression typeRef="string"><text>scope</text></inputExpression></input>
       <input id="in_terminal" label="terminalType"><inputExpression typeRef="string"><text>terminalType</text></inputExpression></input>

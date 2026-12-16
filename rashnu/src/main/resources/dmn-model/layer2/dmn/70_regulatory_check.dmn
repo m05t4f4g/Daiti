@@ -3,10 +3,11 @@
              xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
              id="regulatory_check"
              name="Regulatory Check"
-             namespace="http://bank.ir/dmn/regulatory/v1">
+             namespace="http://isc.card/dmn/regulatory/v1">
 
-  <decision id="regulatoryCheck" name="Regulatory Check">
-    <decisionTable id="dt_regulatory" hitPolicy="PRIORITY">
+  <decision id="regulatoryCheck" name="regulatoryCheck">
+    <variable name="regulatoryCheck" typeRef="Any"/>
+    <decisionTable id="dt_regulatory" hitPolicy="FIRST">
       <input id="in_daily_cap" label="dailyCap"><inputExpression typeRef="number"><text>dailyCap</text></inputExpression></input>
       <input id="in_cbi_daily" label="cbiDailyCap"><inputExpression typeRef="number"><text>cbiDailyCap</text></inputExpression></input>
       <input id="in_pos_cap" label="posCap"><inputExpression typeRef="number"><text>posCap</text></inputExpression></input>

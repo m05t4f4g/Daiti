@@ -1,57 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/"
              xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
-             id="profile_check"
+             xmlns:bkm="http://isc.card/dmn/shared/bkm/v1"
+             id="definitions_profile_check"
              name="Profile Check"
-             namespace="http://bank.ir/dmn/profile-check/v2">
+             namespace="http://isc.card/dmn/profile-check/v2">
 
-  <!--
-    نسخهٔ ۲: منطق به BKM مشترک منتقل شده و این فایل فقط نقش wrapper دارد.
-    محصول 100 و 140 هر دو با همین wrapper و ورودی‌های concrete خود ارزیابی می‌شوند.
-  -->
+  <import name="bkm"
+          namespace="http://isc.card/dmn/shared/bkm/v1"
+          locationURI="05_shared_bkm.dmn"
+          importType="http://www.omg.org/spec/DMN/20191111/MODEL/"/>
 
-  <import name="types" namespace="http://bank.ir/dmn/common/types/v1"/>
-  <import name="bkm" namespace="http://bank.ir/dmn/shared/bkm/v1"/>
+  <inputData id="input_pan" name="pan"><variable name="pan" typeRef="string"/></inputData>
+  <inputData id="input_panLow" name="panLow"><variable name="panLow" typeRef="string"/></inputData>
+  <inputData id="input_panHigh" name="panHigh"><variable name="panHigh" typeRef="string"/></inputData>
+  <inputData id="input_currency" name="currency"><variable name="currency" typeRef="number"/></inputData>
+  <inputData id="input_productCurrency" name="productCurrency"><variable name="productCurrency" typeRef="number"/></inputData>
+  <inputData id="input_cardLifeMonths" name="cardLifeMonths"><variable name="cardLifeMonths" typeRef="number"/></inputData>
+  <inputData id="input_maxLifeMonths" name="maxLifeMonths"><variable name="maxLifeMonths" typeRef="number"/></inputData>
+  <inputData id="input_hasStripe" name="hasStripe"><variable name="hasStripe" typeRef="boolean"/></inputData>
+  <inputData id="input_expectedHasStripe" name="expectedHasStripe"><variable name="expectedHasStripe" typeRef="boolean"/></inputData>
+  <inputData id="input_hasChip" name="hasChip"><variable name="hasChip" typeRef="boolean"/></inputData>
+  <inputData id="input_expectedHasChip" name="expectedHasChip"><variable name="expectedHasChip" typeRef="boolean"/></inputData>
 
-  <inputData id="i_pan" name="pan">
-    <variable name="pan" typeRef="string"/>
-  </inputData>
-  <inputData id="i_panLow" name="panLow">
-    <variable name="panLow" typeRef="string"/>
-  </inputData>
-  <inputData id="i_panHigh" name="panHigh">
-    <variable name="panHigh" typeRef="string"/>
-  </inputData>
-  <inputData id="i_currency" name="currency">
-    <variable name="currency" typeRef="number"/>
-  </inputData>
-  <inputData id="i_productCurrency" name="productCurrency">
-    <variable name="productCurrency" typeRef="number"/>
-  </inputData>
-  <inputData id="i_cardLifeMonths" name="cardLifeMonths">
-    <variable name="cardLifeMonths" typeRef="number"/>
-  </inputData>
-  <inputData id="i_maxLifeMonths" name="maxLifeMonths">
-    <variable name="maxLifeMonths" typeRef="number"/>
-  </inputData>
-  <inputData id="i_hasStripe" name="hasStripe">
-    <variable name="hasStripe" typeRef="boolean"/>
-  </inputData>
-  <inputData id="i_expectedHasStripe" name="expectedHasStripe">
-    <variable name="expectedHasStripe" typeRef="boolean"/>
-  </inputData>
-  <inputData id="i_hasChip" name="hasChip">
-    <variable name="hasChip" typeRef="boolean"/>
-  </inputData>
-  <inputData id="i_expectedHasChip" name="expectedHasChip">
-    <variable name="expectedHasChip" typeRef="boolean"/>
-  </inputData>
+  <decision id="profileCheck" name="profileCheck">
+    <variable name="profileCheck" typeRef="bkm:tProfileCheckResult"/>
 
-  <decision id="profileCheck" name="Profile Check">
-    <variable name="profileCheckResult" typeRef="types:tProfileCheckResult"/>
-    <knowledgeRequirement>
-      <requiredKnowledge href="bkm:bkmProfileCheck" name="bkmProfileCheck"/>
+    <informationRequirement id="ir_pan"><requiredInput href="#input_pan"/></informationRequirement>
+    <informationRequirement id="ir_panLow"><requiredInput href="#input_panLow"/></informationRequirement>
+    <informationRequirement id="ir_panHigh"><requiredInput href="#input_panHigh"/></informationRequirement>
+    <informationRequirement id="ir_currency"><requiredInput href="#input_currency"/></informationRequirement>
+    <informationRequirement id="ir_productCurrency"><requiredInput href="#input_productCurrency"/></informationRequirement>
+    <informationRequirement id="ir_cardLifeMonths"><requiredInput href="#input_cardLifeMonths"/></informationRequirement>
+    <informationRequirement id="ir_maxLifeMonths"><requiredInput href="#input_maxLifeMonths"/></informationRequirement>
+    <informationRequirement id="ir_hasStripe"><requiredInput href="#input_hasStripe"/></informationRequirement>
+    <informationRequirement id="ir_expectedHasStripe"><requiredInput href="#input_expectedHasStripe"/></informationRequirement>
+    <informationRequirement id="ir_hasChip"><requiredInput href="#input_hasChip"/></informationRequirement>
+    <informationRequirement id="ir_expectedHasChip"><requiredInput href="#input_expectedHasChip"/></informationRequirement>
+
+    <knowledgeRequirement id="kr_bkm_profile">
+      <requiredKnowledge href="bkm:bkmProfileCheck"/>
     </knowledgeRequirement>
+
     <literalExpression id="expr_profile_call">
       <text>bkmProfileCheck(pan, panLow, panHigh, currency, productCurrency, cardLifeMonths, maxLifeMonths, hasStripe, expectedHasStripe, hasChip, expectedHasChip)</text>
     </literalExpression>

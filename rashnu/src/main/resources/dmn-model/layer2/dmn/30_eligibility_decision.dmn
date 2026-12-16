@@ -3,9 +3,10 @@
              xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
              id="eligibility_decision"
              name="Eligibility Decision"
-             namespace="http://bank.ir/dmn/eligibility/v1">
+             namespace="http://isc.card/dmn/eligibility/v1">
 
-  <decision id="eligibilityDecision" name="Eligibility Decision">
+  <decision id="eligibilityDecision" name="eligibilityDecision">
+    <variable name="eligibilityDecision" typeRef="Any"/>
     <decisionTable id="dt_eligibility" hitPolicy="UNIQUE">
       <input id="in_eligible" label="eligible">
         <inputExpression typeRef="boolean">

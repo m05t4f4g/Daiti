@@ -1,0 +1,11 @@
+# Regulatory thresholds — sourced from CBI / Shaparak circulars.
+# Update here without code changes when circulars change.
+version: "1.0"
+lastUpdated: "2024-03-01"
+
+cbiDailyCap:        400000000   # 400M تومان — سقف خرید روزانه اشخاص حقیقی
+shaparakPosCap:     200000000   # 200M تومان — سقف تراکنش کارتخوان
+shaparakOnlineCap:  200000000   # 200M تومان — سقف درگاه اینترنتی
+staticPinCap:       500000      # 500K تومان — سقف رمز دوم ثابت
+minAge:             7           # حداقل سن قانونی
+shahabRequired:     true        # پیش‌شرط کد شهاب/نهاب

@@ -1,44 +1,64 @@
 package isc.card.dmn.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 
 @Data
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class LimitRule {
 
-    @JsonProperty("limit_id")
-    private String limitId;
+    private String ruleId;
+    private Integer limitId;
 
-    // Boolean wrapper is important: Lombok generates getActive(), not isActive().
-    private Boolean active;
-
-    @JsonProperty("terminal_type")
-    private String terminalType;
-
-    @JsonProperty("txn_type")
-    private String txnType;
-
-    private String channel;
     private String scope;
+    private String txnType;
+    private String channel;
     private String period;
-
-    @JsonProperty("is_default")
-    private Boolean isDefault;
-
-    private String mintype;
-
-    @JsonProperty("currency_kind")
     private String currencyKind;
 
-    @JsonProperty("cap_count")
-    private Long capCount;
+    /**
+     * Sentinel values: "UNLIMITED", "NONE", "ZERO" or numeric (Integer/Long/Double).
+     * Type is Object to tolerate YAML strings AND numbers during deserialization.
+     */
+    private Object capPerTxn;
+    private Object capCount;
+    private Object capTotal;
+    private Object minTotal;
 
-    @JsonProperty("cap_per_txn")
-    private Long capPerTxn;
+    private Boolean active;
+    private Boolean isDefault;
+    private String mintype;
 
-    @JsonProperty("cap_total")
-    private Long capTotal;
+    /**
+     * Convert any sentinel/numeric representation to a Long for calculation.
+     * Returns null for NONE/UNLIMITED (no constraint).
+     */
+    public Long capCountAsLong() {
+        return resolve(capCount);
+    }
 
-    @JsonProperty("min_total")
-    private Long minTotal;
+    public Long capPerTxnAsLong() {
+        return resolve(capPerTxn);
+    }
+
+    public Long capTotalAsLong() {
+        return resolve(capTotal);
+    }
+
+    public Long minTotalAsLong() {
+        return resolve(minTotal);
+    }
+
+    private Long resolve(Object val) {
+        if (val == null) return null;
+        if (val instanceof Number n) return n.longValue();
+        String s = val.toString().trim();
+        if ("UNLIMITED".equalsIgnoreCase(s) || "NONE".equalsIgnoreCase(s)) return -1L;
+        if ("ZERO".equalsIgnoreCase(s)) return 0L;
+        try {
+            return Long.parseLong(s);
+        } catch (NumberFormatException e) {
+            return -1L;
+        }
+    }
 }

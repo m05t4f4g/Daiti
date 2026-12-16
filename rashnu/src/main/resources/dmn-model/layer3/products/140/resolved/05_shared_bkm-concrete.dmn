@@ -1,0 +1,246 @@
+<?xml version="1.0" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="definitions_shared_bkm" name="Shared Business Knowledge Models" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/shared/bkm/v1">
+  <itemDefinition id="tProfileCheckResult" name="ProfileCheckResult" isCollection="false">
+    <itemComponent id="ic_pcr_status" name="status" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="ic_pcr_reason" name="reason" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <itemDefinition id="tLimitEvalResult" name="LimitEvalResult" isCollection="false">
+    <itemComponent id="ic_ler_decision" name="decision" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="ic_ler_reason" name="reason" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <businessKnowledgeModel id="bkmProfileCheck" name="bkmProfileCheck">
+    <variable name="bkmProfileCheck" typeRef="tProfileCheckResult"></variable>
+    <encapsulatedLogic id="logic_profile" kind="FEEL">
+      <formalParameter name="pan" typeRef="string"></formalParameter>
+      <formalParameter name="panLow" typeRef="string"></formalParameter>
+      <formalParameter name="panHigh" typeRef="string"></formalParameter>
+      <formalParameter name="currency" typeRef="number"></formalParameter>
+      <formalParameter name="productCurrency" typeRef="number"></formalParameter>
+      <formalParameter name="cardLifeMonths" typeRef="number"></formalParameter>
+      <formalParameter name="maxLifeMonths" typeRef="number"></formalParameter>
+      <formalParameter name="hasStripe" typeRef="boolean"></formalParameter>
+      <formalParameter name="expectedHasStripe" typeRef="boolean"></formalParameter>
+      <formalParameter name="hasChip" typeRef="boolean"></formalParameter>
+      <formalParameter name="expectedHasChip" typeRef="boolean"></formalParameter>
+      <decisionTable id="dt_bkm_profile" hitPolicy="UNIQUE" preferredOrientation="Rule-as-Row">
+        <input id="in_valid" label="valid">
+          <inputExpression id="ie_bkm_profile_valid" typeRef="boolean">
+            <text>pan &gt;= panLow and pan &lt;= panHigh and currency = productCurrency and cardLifeMonths &lt;= maxLifeMonths and hasStripe = expectedHasStripe and hasChip = expectedHasChip</text>
+          </inputExpression>
+        </input>
+        <output id="out_status" name="status" typeRef="string"></output>
+        <output id="out_reason" name="reason" typeRef="string"></output>
+        <rule id="bkm_profile_valid">
+          <inputEntry id="ie_bp_valid">
+            <text>true</text>
+          </inputEntry>
+          <outputEntry id="oe_bp_valid_1">
+            <text>"VALID"</text>
+          </outputEntry>
+          <outputEntry id="oe_bp_valid_2">
+            <text>""</text>
+          </outputEntry>
+        </rule>
+        <rule id="bkm_profile_invalid">
+          <inputEntry id="ie_bp_invalid">
+            <text>false</text>
+          </inputEntry>
+          <outputEntry id="oe_bp_invalid_1">
+            <text>"INVALID"</text>
+          </outputEntry>
+          <outputEntry id="oe_bp_invalid_2">
+            <text>"PROFILE_MISMATCH"</text>
+          </outputEntry>
+        </rule>
+      </decisionTable>
+    </encapsulatedLogic>
+  </businessKnowledgeModel>
+  <businessKnowledgeModel id="bkmLimitEvaluation" name="bkmLimitEvaluation">
+    <variable name="bkmLimitEvaluation" typeRef="tLimitEvalResult"></variable>
+    <encapsulatedLogic id="logic_limit" kind="FEEL">
+      <formalParameter name="active" typeRef="boolean"></formalParameter>
+      <formalParameter name="amount" typeRef="number"></formalParameter>
+      <formalParameter name="capPerTxn" typeRef="number"></formalParameter>
+      <formalParameter name="capCount" typeRef="number"></formalParameter>
+      <formalParameter name="accumulatedCount" typeRef="number"></formalParameter>
+      <formalParameter name="capTotal" typeRef="number"></formalParameter>
+      <formalParameter name="accumulatedTotal" typeRef="number"></formalParameter>
+      <formalParameter name="minTotal" typeRef="number"></formalParameter>
+      <decisionTable id="dt_bkm_limit" hitPolicy="UNIQUE" preferredOrientation="Rule-as-Row">
+        <input id="in_active" label="active">
+          <inputExpression id="ie_l_active" typeRef="boolean">
+            <text>active</text>
+          </inputExpression>
+        </input>
+        <input id="in_perTxnViolated" label="perTxnViolated">
+          <inputExpression id="ie_l_perTxn" typeRef="boolean">
+            <text>capPerTxn != -1 and amount &gt; capPerTxn</text>
+          </inputExpression>
+        </input>
+        <input id="in_countViolated" label="countViolated">
+          <inputExpression id="ie_l_count" typeRef="boolean">
+            <text>capCount != -1 and (accumulatedCount + 1) &gt; capCount</text>
+          </inputExpression>
+        </input>
+        <input id="in_totalViolated" label="totalViolated">
+          <inputExpression id="ie_l_total" typeRef="boolean">
+            <text>capTotal != -1 and (accumulatedTotal + amount) &gt; capTotal</text>
+          </inputExpression>
+        </input>
+        <input id="in_minViolated" label="minViolated">
+          <inputExpression id="ie_l_min" typeRef="boolean">
+            <text>minTotal != -1 and (accumulatedTotal + amount) &lt; minTotal</text>
+          </inputExpression>
+        </input>
+        <output id="out_decision" name="decision" typeRef="string"></output>
+        <output id="out_reason" name="reason" typeRef="string"></output>
+        <rule id="bkm_l_skip">
+          <inputEntry id="ie_l_skip_1">
+            <text>false</text>
+          </inputEntry>
+          <inputEntry id="ie_l_skip_2">
+            <text>-</text>
+          </inputEntry>
+          <inputEntry id="ie_l_skip_3">
+            <text>-</text>
+          </inputEntry>
+          <inputEntry id="ie_l_skip_4">
+            <text>-</text>
+          </inputEntry>
+          <inputEntry id="ie_l_skip_5">
+            <text>-</text>
+          </inputEntry>
+          <outputEntry id="oe_l_skip_1">
+            <text>"SKIP"</text>
+          </outputEntry>
+          <outputEntry id="oe_l_skip_2">
+            <text>"INACTIVE"</text>
+          </outputEntry>
+        </rule>
+        <rule id="bkm_l_pertxn">
+          <inputEntry id="ie_l_pertxn_1">
+            <text>true</text>
+          </inputEntry>
+          <inputEntry id="ie_l_pertxn_2">
+            <text>true</text>
+          </inputEntry>
+          <inputEntry id="ie_l_pertxn_3">
+            <text>-</text>
+          </inputEntry>
+          <inputEntry id="ie_l_pertxn_4">
+            <text>-</text>
+          </inputEntry>
+          <inputEntry id="ie_l_pertxn_5">
+            <text>-</text>
+          </inputEntry>
+          <outputEntry id="oe_l_pertxn_1">
+            <text>"REJECT"</text>
+          </outputEntry>
+          <outputEntry id="oe_l_pertxn_2">
+            <text>"PER_TXN_CAP"</text>
+          </outputEntry>
+        </rule>
+        <rule id="bkm_l_count">
+          <inputEntry id="ie_l_count_1">
+            <text>true</text>
+          </inputEntry>
+          <inputEntry id="ie_l_count_2">
+            <text>false</text>
+          </inputEntry>
+          <inputEntry id="ie_l_count_3">
+            <text>true</text>
+          </inputEntry>
+          <inputEntry id="ie_l_count_4">
+            <text>-</text>
+          </inputEntry>
+          <inputEntry id="ie_l_count_5">
+            <text>-</text>
+          </inputEntry>
+          <outputEntry id="oe_l_count_1">
+            <text>"REJECT"</text>
+          </outputEntry>
+          <outputEntry id="oe_l_count_2">
+            <text>"COUNT_CAP"</text>
+          </outputEntry>
+        </rule>
+        <rule id="bkm_l_total">
+          <inputEntry id="ie_l_total_1">
+            <text>true</text>
+          </inputEntry>
+          <inputEntry id="ie_l_total_2">
+            <text>false</text>
+          </inputEntry>
+          <inputEntry id="ie_l_total_3">
+            <text>false</text>
+          </inputEntry>
+          <inputEntry id="ie_l_total_4">
+            <text>true</text>
+          </inputEntry>
+          <inputEntry id="ie_l_total_5">
+            <text>-</text>
+          </inputEntry>
+          <outputEntry id="oe_l_total_1">
+            <text>"REJECT"</text>
+          </outputEntry>
+          <outputEntry id="oe_l_total_2">
+            <text>"TOTAL_CAP"</text>
+          </outputEntry>
+        </rule>
+        <rule id="bkm_l_min">
+          <inputEntry id="ie_l_min_1">
+            <text>true</text>
+          </inputEntry>
+          <inputEntry id="ie_l_min_2">
+            <text>false</text>
+          </inputEntry>
+          <inputEntry id="ie_l_min_3">
+            <text>false</text>
+          </inputEntry>
+          <inputEntry id="ie_l_min_4">
+            <text>false</text>
+          </inputEntry>
+          <inputEntry id="ie_l_min_5">
+            <text>true</text>
+          </inputEntry>
+          <outputEntry id="oe_l_min_1">
+            <text>"REJECT"</text>
+          </outputEntry>
+          <outputEntry id="oe_l_min_2">
+            <text>"MIN_TOTAL"</text>
+          </outputEntry>
+        </rule>
+        <rule id="bkm_l_approve">
+          <inputEntry id="ie_l_app_1">
+            <text>true</text>
+          </inputEntry>
+          <inputEntry id="ie_l_app_2">
+            <text>false</text>
+          </inputEntry>
+          <inputEntry id="ie_l_app_3">
+            <text>false</text>
+          </inputEntry>
+          <inputEntry id="ie_l_app_4">
+            <text>false</text>
+          </inputEntry>
+          <inputEntry id="ie_l_app_5">
+            <text>false</text>
+          </inputEntry>
+          <outputEntry id="oe_l_app_1">
+            <text>"APPROVE"</text>
+          </outputEntry>
+          <outputEntry id="oe_l_app_2">
+            <text>""</text>
+          </outputEntry>
+        </rule>
+      </decisionTable>
+    </encapsulatedLogic>
+  </businessKnowledgeModel>
+</definitions>

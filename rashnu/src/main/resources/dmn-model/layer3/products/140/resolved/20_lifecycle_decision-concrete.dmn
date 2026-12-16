@@ -1,0 +1,244 @@
+<?xml version="1.0" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="lifecycle_decision" name="Lifecycle Decision" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/lifecycle/v1">
+  <decision id="lifecycleDecision" name="lifecycleDecision">
+    <variable name="lifecycleDecision" typeRef="Any"></variable>
+    <decisionTable id="dt_lifecycle" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
+      <input id="in_state" label="currentState">
+        <inputExpression typeRef="string">
+          <text>currentState</text>
+        </inputExpression>
+      </input>
+      <input id="in_action" label="channelAction">
+        <inputExpression typeRef="string">
+          <text>channelAction</text>
+        </inputExpression>
+      </input>
+      <input id="in_channel" label="channel">
+        <inputExpression typeRef="string">
+          <text>channel</text>
+        </inputExpression>
+      </input>
+      <input id="in_pin" label="pinValid">
+        <inputExpression typeRef="boolean">
+          <text>pinValid</text>
+        </inputExpression>
+      </input>
+      <input id="in_reissue" label="reissueSamePanAllowed">
+        <inputExpression typeRef="boolean">
+          <text>reissueSamePanAllowed</text>
+        </inputExpression>
+      </input>
+      <output id="out_decision" name="decision" typeRef="string"></output>
+      <output id="out_next" name="nextState" typeRef="string"></output>
+      <output id="out_reason" name="reason" typeRef="string"></output>
+      <rule id="r_activate_w">
+        <inputEntry>
+          <text>"W"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"ACTIVATE"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"PINPAD"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>true</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"ALLOW"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"A"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>""</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_w_any_other_deny">
+        <inputEntry>
+          <text>"W"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"DENY"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"W"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"INACTIVE_CARD"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_reissue_a">
+        <inputEntry>
+          <text>"A"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"REISSUE"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"CHANNEL_MGMT"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>true</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"ALLOW"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"A"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>""</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_cancel_a">
+        <inputEntry>
+          <text>"A"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"CANCEL"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"ALLOW"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"C"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>""</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_block_a">
+        <inputEntry>
+          <text>"A"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"BLOCK"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"ALLOW"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"B"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>""</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_unblock_b">
+        <inputEntry>
+          <text>"B"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"UNBLOCK"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"ALLOW"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"A"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>""</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_cancelled">
+        <inputEntry>
+          <text>"C"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"DENY"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"C"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"CARD_CANCELLED"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_unknown">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"DENY"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>-</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"UNKNOWN_LIFECYCLE_TRANSITION"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

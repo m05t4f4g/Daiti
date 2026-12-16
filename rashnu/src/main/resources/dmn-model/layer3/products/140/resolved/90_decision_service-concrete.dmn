@@ -1,0 +1,173 @@
+<?xml version="1.0" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="decision_service" name="Transaction Decision Service" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/service/v1">
+  <decision id="evaluateTransaction" name="evaluateTransaction">
+    <variable name="evaluateTransaction" typeRef="Any"></variable>
+    <decisionTable id="dt_service" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
+      <input id="in_lifecycle" label="lifecycleDecision">
+        <inputExpression typeRef="string">
+          <text>lifecycleDecision</text>
+        </inputExpression>
+      </input>
+      <input id="in_eligibility" label="eligibilityDecision">
+        <inputExpression typeRef="string">
+          <text>eligibilityDecision</text>
+        </inputExpression>
+      </input>
+      <input id="in_auth" label="authorizationDecision">
+        <inputExpression typeRef="string">
+          <text>authorizationDecision</text>
+        </inputExpression>
+      </input>
+      <input id="in_limit" label="limitDecision">
+        <inputExpression typeRef="string">
+          <text>limitDecision</text>
+        </inputExpression>
+      </input>
+      <input id="in_reg" label="regulatoryStatus">
+        <inputExpression typeRef="string">
+          <text>regulatoryStatus</text>
+        </inputExpression>
+      </input>
+      <output id="out_final" name="finalDecision" typeRef="string"></output>
+      <output id="out_reason" name="reason" typeRef="string"></output>
+      <rule id="r_deny_lifecycle">
+        <inputEntry>
+          <text>"DENY"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"DENY"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"LIFECYCLE_DENIED"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_deny_eligibility">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"INELIGIBLE"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"DENY"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"ELIGIBILITY_DENIED"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_deny_auth">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"DENY"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"DENY"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"AUTHORIZATION_DENIED"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_reject_limit">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"REJECT"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"DENY"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"LIMIT_REJECTED"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_reg_violation">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"VIOLATION"</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"DENY"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"REGULATORY_VIOLATION"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_allow">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"APPROVE"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>""</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

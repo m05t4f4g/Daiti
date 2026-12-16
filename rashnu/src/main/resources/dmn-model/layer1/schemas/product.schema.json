@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "http://bank.ir/schemas/product.schema.json",
+  "$id": "http://isc.card/schemas/product.schema.json",
   "title": "CardProduct",
   "type": "object",
   "required": [

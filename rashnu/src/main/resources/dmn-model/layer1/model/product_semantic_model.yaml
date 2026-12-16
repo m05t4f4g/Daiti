@@ -3,7 +3,7 @@
 # وراثت در این مدل با رابطهٔ specializes بیان می‌شود و پیش از ارزیابی DMN
 # به ورودی concrete هر محصول حل می‌شود. DMN 1.5 وراثت کلاسی ندارد.
 modelVersion: "1.1"
-namespace: "http://bank.ir/canonical/product"
+namespace: "http://isc.card/canonical/product"
 groundedIn: "SBVR 1.5"
 
 concepts:

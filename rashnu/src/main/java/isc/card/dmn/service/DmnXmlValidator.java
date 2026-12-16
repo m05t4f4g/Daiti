@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -16,18 +17,28 @@ public class DmnXmlValidator {
     private static final Logger log = LoggerFactory.getLogger(DmnXmlValidator.class);
 
     /**
-     * اعتبارسنجی فایل DMN XML با XSD و قواعد معنایی.
-     * از DMNValidatorFactory استفاده می‌کند که شامل اعتبارسنجی XSD (DMN 1.1 تا 1.5) است.
+     * XSD validation + model validation for all DMN files together.
+     * Passing the full list is required because some DMN files import namespaces
+     * defined in other DMN files (e.g. 10_profile_check imports 05_shared_bkm).
      */
-    public List<DMNMessage> validate(File dmnFile) {
+// DmnXmlValidator.java
+    public List<DMNMessage> validateModel(List<File> dmnFiles) {
         DMNValidator validator = DMNValidatorFactory.newValidator();
-        List<DMNMessage> messages = validator.validate(dmnFile);
-        messages.forEach(m -> log.info("Validation message: {}", m));
-        return messages;
+        List<DMNMessage> allMessages = new ArrayList<>();
+        for (File file : dmnFiles) {
+            List<DMNMessage> messages = validator.validate(
+                    file,
+                    DMNValidator.Validation.VALIDATE_MODEL
+            );
+            allMessages.addAll(messages);
+            messages.forEach(m -> log.info("[VALIDATE_MODEL] {} - {} - {}",
+                    file.getName(), m.getSeverity(), m.getText()));
+        }
+        return allMessages;
     }
 
-    public boolean isValid(File dmnFile) {
-        return validate(dmnFile).stream()
+    public boolean isValidModel(List<File> dmnFiles) {
+        return validateModel(dmnFiles).stream()
                 .noneMatch(m -> m.getSeverity() == DMNMessage.Severity.ERROR);
     }
 }

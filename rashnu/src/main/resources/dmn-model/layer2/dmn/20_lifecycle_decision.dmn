@@ -3,10 +3,11 @@
              xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
              id="lifecycle_decision"
              name="Lifecycle Decision"
-             namespace="http://bank.ir/dmn/lifecycle/v1">
+             namespace="http://isc.card/dmn/lifecycle/v1">
 
-  <decision id="lifecycleDecision" name="Lifecycle Decision">
-    <decisionTable id="dt_lifecycle" hitPolicy="PRIORITY">
+  <decision id="lifecycleDecision" name="lifecycleDecision">
+    <variable name="lifecycleDecision" typeRef="Any"/>
+    <decisionTable id="dt_lifecycle" hitPolicy="FIRST">
       <input id="in_state" label="currentState"><inputExpression typeRef="string"><text>currentState</text></inputExpression></input>
       <input id="in_action" label="channelAction"><inputExpression typeRef="string"><text>channelAction</text></inputExpression></input>
       <input id="in_channel" label="channel"><inputExpression typeRef="string"><text>channel</text></inputExpression></input>

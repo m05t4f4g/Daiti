@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="eligibility_decision" name="Eligibility Decision" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/eligibility/v1">
+  <decision id="eligibilityDecision" name="eligibilityDecision">
+    <variable name="eligibilityDecision" typeRef="Any"></variable>
+    <decisionTable id="dt_eligibility" hitPolicy="UNIQUE" preferredOrientation="Rule-as-Row">
+      <input id="in_eligible" label="eligible">
+        <inputExpression typeRef="boolean">
+          <text>(customerGroup = "LEGAL" or ageEnforced = false or customerAge &gt;= minAge) and existingCardCount &lt; maxCardsPerCustomer</text>
+        </inputExpression>
+      </input>
+      <output id="out_decision" name="decision" typeRef="string"></output>
+      <output id="out_reason" name="reason" typeRef="string"></output>
+      <rule id="r_eligible">
+        <inputEntry>
+          <text>true</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"ELIGIBLE"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>""</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_ineligible">
+        <inputEntry>
+          <text>false</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"INELIGIBLE"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"AGE_OR_MAX_CARDS"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

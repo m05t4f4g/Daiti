@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "http://bank.ir/schemas/limit_rule.schema.json",
+  "$id": "http://isc.card/schemas/limit_rule.schema.json",
   "title": "LimitRule",
   "type": "object",
   "required": ["ruleId", "limitId", "scope", "txnType", "channel", "period", "currencyKind", "active"],

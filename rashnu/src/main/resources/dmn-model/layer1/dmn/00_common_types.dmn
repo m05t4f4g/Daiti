@@ -3,7 +3,7 @@
              xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
              id="common_types"
              name="Common DMN Types"
-             namespace="http://bank.ir/dmn/common/types/v1">
+             namespace="http://isc.card/dmn/common/types/v1">
 
   <!--
     توجه: DMN 1.5 وراثت ItemDefinition ندارد.

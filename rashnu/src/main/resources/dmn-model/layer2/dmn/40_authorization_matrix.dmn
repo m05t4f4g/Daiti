@@ -3,10 +3,11 @@
              xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
              id="authorization_matrix"
              name="Authorization Matrix"
-             namespace="http://bank.ir/dmn/authorization/v1">
+             namespace="http://isc.card/dmn/authorization/v1">
 
-  <decision id="authorizationDecision" name="Authorization Decision">
-    <decisionTable id="dt_authorization" hitPolicy="PRIORITY">
+  <decision id="authorizationDecision" name="authorizationDecision">
+    <variable name="authorizationDecision" typeRef="Any"/>
+    <decisionTable id="dt_authorization" hitPolicy="FIRST">
       <input id="in_terminal" label="terminalType"><inputExpression typeRef="string"><text>terminalType</text></inputExpression></input>
       <input id="in_txn" label="txnType"><inputExpression typeRef="string"><text>txnType</text></inputExpression></input>
       <output id="out_decision" name="decision" typeRef="string"/>

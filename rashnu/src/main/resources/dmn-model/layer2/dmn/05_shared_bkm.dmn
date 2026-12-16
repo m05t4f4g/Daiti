@@ -1,20 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/"
              xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
-             id="shared_bkm"
+             id="definitions_shared_bkm"
              name="Shared Business Knowledge Models"
-             namespace="http://bank.ir/dmn/shared/bkm/v1">
+             namespace="http://isc.card/dmn/shared/bkm/v1">
 
-  <!--
-    این فایل جایگزین «وراثت منطق» بین محصول 100 و 140 است.
-    DMN 1.5 وراثت کلاسی ندارد؛ بازاستفادهٔ منطق از طریق BKM انجام می‌شود.
-    محصول 100 و 140 هر دو این BKMها را صدا می‌زنند و پارامترهای خود را می‌دهند.
-  -->
+  <itemDefinition id="tProfileCheckResult" name="ProfileCheckResult">
+    <itemComponent id="ic_pcr_status" name="status"><typeRef>string</typeRef></itemComponent>
+    <itemComponent id="ic_pcr_reason" name="reason"><typeRef>string</typeRef></itemComponent>
+  </itemDefinition>
 
-  <!-- BKM مشترک برای بررسی پروفایل محصول -->
-  <businessKnowledgeModel id="bkmProfileCheck" name="BKM Profile Check">
-    <variable name="profileCheckOutput" typeRef="tProfileCheckResult"/>
-    <encapsulatedLogic id="logic_profile" kind="Decision Table">
+  <itemDefinition id="tLimitEvalResult" name="LimitEvalResult">
+    <itemComponent id="ic_ler_decision" name="decision"><typeRef>string</typeRef></itemComponent>
+    <itemComponent id="ic_ler_reason" name="reason"><typeRef>string</typeRef></itemComponent>
+  </itemDefinition>
+
+  <businessKnowledgeModel id="bkmProfileCheck" name="bkmProfileCheck">
+    <variable name="bkmProfileCheck" typeRef="tProfileCheckResult"/>
+    <encapsulatedLogic id="logic_profile">
       <formalParameter name="pan" typeRef="string"/>
       <formalParameter name="panLow" typeRef="string"/>
       <formalParameter name="panHigh" typeRef="string"/>
@@ -29,30 +32,30 @@
 
       <decisionTable id="dt_bkm_profile" hitPolicy="UNIQUE">
         <input id="in_valid" label="valid">
-          <inputExpression typeRef="boolean">
+          <inputExpression id="ie_bkm_profile_valid" typeRef="boolean">
             <text>pan &gt;= panLow and pan &lt;= panHigh and currency = productCurrency and cardLifeMonths &lt;= maxLifeMonths and hasStripe = expectedHasStripe and hasChip = expectedHasChip</text>
           </inputExpression>
         </input>
         <output id="out_status" name="status" typeRef="string"/>
         <output id="out_reason" name="reason" typeRef="string"/>
+
         <rule id="bkm_profile_valid">
-          <inputEntry><text>true</text></inputEntry>
-          <outputEntry><text>"VALID"</text></outputEntry>
-          <outputEntry><text>""</text></outputEntry>
+          <inputEntry id="ie_bp_valid"><text>true</text></inputEntry>
+          <outputEntry id="oe_bp_valid_1"><text>"VALID"</text></outputEntry>
+          <outputEntry id="oe_bp_valid_2"><text>""</text></outputEntry>
         </rule>
         <rule id="bkm_profile_invalid">
-          <inputEntry><text>false</text></inputEntry>
-          <outputEntry><text>"INVALID"</text></outputEntry>
-          <outputEntry><text>"PROFILE_MISMATCH"</text></outputEntry>
+          <inputEntry id="ie_bp_invalid"><text>false</text></inputEntry>
+          <outputEntry id="oe_bp_invalid_1"><text>"INVALID"</text></outputEntry>
+          <outputEntry id="oe_bp_invalid_2"><text>"PROFILE_MISMATCH"</text></outputEntry>
         </rule>
       </decisionTable>
     </encapsulatedLogic>
   </businessKnowledgeModel>
 
-  <!-- BKM مشترک برای ارزیابی یک قاعدهٔ محدودیت -->
-  <businessKnowledgeModel id="bkmLimitEvaluation" name="BKM Limit Evaluation">
-    <variable name="limitEvalOutput" typeRef="tLimitEvalResult"/>
-    <encapsulatedLogic id="logic_limit" kind="Decision Table">
+  <businessKnowledgeModel id="bkmLimitEvaluation" name="bkmLimitEvaluation">
+    <variable name="bkmLimitEvaluation" typeRef="tLimitEvalResult"/>
+    <encapsulatedLogic id="logic_limit">
       <formalParameter name="active" typeRef="boolean"/>
       <formalParameter name="amount" typeRef="number"/>
       <formalParameter name="capPerTxn" typeRef="number"/>
@@ -62,86 +65,78 @@
       <formalParameter name="accumulatedTotal" typeRef="number"/>
       <formalParameter name="minTotal" typeRef="number"/>
 
-      <decisionTable id="dt_bkm_limit" hitPolicy="PRIORITY">
+      <decisionTable id="dt_bkm_limit" hitPolicy="UNIQUE">
         <input id="in_active" label="active">
-          <inputExpression typeRef="boolean"><text>active</text></inputExpression>
+          <inputExpression id="ie_l_active" typeRef="boolean"><text>active</text></inputExpression>
         </input>
-        <input id="in_per_txn" label="perTxnReject">
-          <inputExpression typeRef="boolean">
-            <text>capPerTxn != -1 and amount &gt; capPerTxn</text>
-          </inputExpression>
+        <input id="in_perTxnViolated" label="perTxnViolated">
+          <inputExpression id="ie_l_perTxn" typeRef="boolean"><text>capPerTxn != -1 and amount &gt; capPerTxn</text></inputExpression>
         </input>
-        <input id="in_count" label="countReject">
-          <inputExpression typeRef="boolean">
-            <text>capCount != -1 and (accumulatedCount + 1) &gt; capCount</text>
-          </inputExpression>
+        <input id="in_countViolated" label="countViolated">
+          <inputExpression id="ie_l_count" typeRef="boolean"><text>capCount != -1 and (accumulatedCount + 1) &gt; capCount</text></inputExpression>
         </input>
-        <input id="in_total" label="totalReject">
-          <inputExpression typeRef="boolean">
-            <text>capTotal != -1 and (accumulatedTotal + amount) &gt; capTotal</text>
-          </inputExpression>
+        <input id="in_totalViolated" label="totalViolated">
+          <inputExpression id="ie_l_total" typeRef="boolean"><text>capTotal != -1 and (accumulatedTotal + amount) &gt; capTotal</text></inputExpression>
         </input>
-        <input id="in_min" label="minReject">
-          <inputExpression typeRef="boolean">
-            <text>minTotal != -1 and (accumulatedTotal + amount) &lt; minTotal</text>
-          </inputExpression>
+        <input id="in_minViolated" label="minViolated">
+          <inputExpression id="ie_l_min" typeRef="boolean"><text>minTotal != -1 and (accumulatedTotal + amount) &lt; minTotal</text></inputExpression>
         </input>
-        <output id="out_dec" name="decision" typeRef="string"/>
+        <output id="out_decision" name="decision" typeRef="string"/>
         <output id="out_reason" name="reason" typeRef="string"/>
 
         <rule id="bkm_l_skip">
-          <inputEntry><text>false</text></inputEntry>
-          <inputEntry><text>-</text></inputEntry>
-          <inputEntry><text>-</text></inputEntry>
-          <inputEntry><text>-</text></inputEntry>
-          <inputEntry><text>-</text></inputEntry>
-          <outputEntry><text>"SKIP"</text></outputEntry>
-          <outputEntry><text>"INACTIVE"</text></outputEntry>
+          <inputEntry id="ie_l_skip_1"><text>false</text></inputEntry>
+          <inputEntry id="ie_l_skip_2"><text>-</text></inputEntry>
+          <inputEntry id="ie_l_skip_3"><text>-</text></inputEntry>
+          <inputEntry id="ie_l_skip_4"><text>-</text></inputEntry>
+          <inputEntry id="ie_l_skip_5"><text>-</text></inputEntry>
+          <outputEntry id="oe_l_skip_1"><text>"SKIP"</text></outputEntry>
+          <outputEntry id="oe_l_skip_2"><text>"INACTIVE"</text></outputEntry>
         </rule>
         <rule id="bkm_l_pertxn">
-          <inputEntry><text>true</text></inputEntry>
-          <inputEntry><text>true</text></inputEntry>
-          <inputEntry><text>-</text></inputEntry>
-          <inputEntry><text>-</text></inputEntry>
-          <inputEntry><text>-</text></inputEntry>
-          <outputEntry><text>"REJECT"</text></outputEntry>
-          <outputEntry><text>"PER_TXN_CAP"</text></outputEntry>
+          <inputEntry id="ie_l_pertxn_1"><text>true</text></inputEntry>
+          <inputEntry id="ie_l_pertxn_2"><text>true</text></inputEntry>
+          <inputEntry id="ie_l_pertxn_3"><text>-</text></inputEntry>
+          <inputEntry id="ie_l_pertxn_4"><text>-</text></inputEntry>
+          <inputEntry id="ie_l_pertxn_5"><text>-</text></inputEntry>
+          <outputEntry id="oe_l_pertxn_1"><text>"REJECT"</text></outputEntry>
+          <outputEntry id="oe_l_pertxn_2"><text>"PER_TXN_CAP"</text></outputEntry>
         </rule>
         <rule id="bkm_l_count">
-          <inputEntry><text>true</text></inputEntry>
-          <inputEntry><text>false</text></inputEntry>
-          <inputEntry><text>true</text></inputEntry>
-          <inputEntry><text>-</text></inputEntry>
-          <inputEntry><text>-</text></inputEntry>
-          <outputEntry><text>"REJECT"</text></outputEntry>
-          <outputEntry><text>"COUNT_CAP"</text></outputEntry>
+          <inputEntry id="ie_l_count_1"><text>true</text></inputEntry>
+          <inputEntry id="ie_l_count_2"><text>false</text></inputEntry>
+          <inputEntry id="ie_l_count_3"><text>true</text></inputEntry>
+          <inputEntry id="ie_l_count_4"><text>-</text></inputEntry>
+          <inputEntry id="ie_l_count_5"><text>-</text></inputEntry>
+          <outputEntry id="oe_l_count_1"><text>"REJECT"</text></outputEntry>
+          <outputEntry id="oe_l_count_2"><text>"COUNT_CAP"</text></outputEntry>
         </rule>
         <rule id="bkm_l_total">
-          <inputEntry><text>true</text></inputEntry>
-          <inputEntry><text>false</text></inputEntry>
-          <inputEntry><text>false</text></inputEntry>
-          <inputEntry><text>true</text></inputEntry>
-          <inputEntry><text>-</text></inputEntry>
-          <outputEntry><text>"REJECT"</text></outputEntry>
-          <outputEntry><text>"TOTAL_CAP"</text></outputEntry>
+          <inputEntry id="ie_l_total_1"><text>true</text></inputEntry>
+          <inputEntry id="ie_l_total_2"><text>false</text></inputEntry>
+          <inputEntry id="ie_l_total_3"><text>false</text></inputEntry>
+          <inputEntry id="ie_l_total_4"><text>true</text></inputEntry>
+          <inputEntry id="ie_l_total_5"><text>-</text></inputEntry>
+          <outputEntry id="oe_l_total_1"><text>"REJECT"</text></outputEntry>
+          <outputEntry id="oe_l_total_2"><text>"TOTAL_CAP"</text></outputEntry>
         </rule>
         <rule id="bkm_l_min">
-          <inputEntry><text>true</text></inputEntry>
-          <inputEntry><text>false</text></inputEntry>
-          <inputEntry><text>false</text></inputEntry>
-          <inputEntry><text>false</text></inputEntry>
-          <inputEntry><text>true</text></inputEntry>
-          <outputEntry><text>"REJECT"</text></outputEntry>
-          <outputEntry><text>"MIN_TOTAL"</text></outputEntry>
+          <inputEntry id="ie_l_min_1"><text>true</text></inputEntry>
+          <inputEntry id="ie_l_min_2"><text>false</text></inputEntry>
+          <inputEntry id="ie_l_min_3"><text>false</text></inputEntry>
+          <inputEntry id="ie_l_min_4"><text>false</text></inputEntry>
+          <inputEntry id="ie_l_min_5"><text>true</text></inputEntry>
+          <outputEntry id="oe_l_min_1"><text>"REJECT"</text></outputEntry>
+          <outputEntry id="oe_l_min_2"><text>"MIN_TOTAL"</text></outputEntry>
         </rule>
         <rule id="bkm_l_approve">
-          <inputEntry><text>true</text></inputEntry>
-          <inputEntry><text>false</text></inputEntry>
-          <inputEntry><text>false</text></inputEntry>
-          <inputEntry><text>false</text></inputEntry>
-          <inputEntry><text>false</text></inputEntry>
-          <outputEntry><text>"APPROVE"</text></outputEntry>
-          <outputEntry><text>""</text></outputEntry>
+          <inputEntry id="ie_l_app_1"><text>true</text></inputEntry>
+          <inputEntry id="ie_l_app_2"><text>false</text></inputEntry>
+          <inputEntry id="ie_l_app_3"><text>false</text></inputEntry>
+          <inputEntry id="ie_l_app_4"><text>false</text></inputEntry>
+          <inputEntry id="ie_l_app_5"><text>false</text></inputEntry>
+          <outputEntry id="oe_l_app_1"><text>"APPROVE"</text></outputEntry>
+          <outputEntry id="oe_l_app_2"><text>""</text></outputEntry>
         </rule>
       </decisionTable>
     </encapsulatedLogic>

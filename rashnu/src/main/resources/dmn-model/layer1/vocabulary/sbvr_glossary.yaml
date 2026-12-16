@@ -1,6 +1,6 @@
 # SBVR 1.5 — واژه‌نامهٔ کانونیک محصول کارت
 version: "1.1"
-namespace: "http://bank.ir/sbvr/card-product"
+namespace: "http://isc.card/sbvr/card-product"
 language: "fa-IR"
 
 concepts:

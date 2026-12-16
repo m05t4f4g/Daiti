@@ -3,10 +3,11 @@
              xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
              id="decision_service"
              name="Transaction Decision Service"
-             namespace="http://bank.ir/dmn/service/v1">
+             namespace="http://isc.card/dmn/service/v1">
 
-  <decision id="evaluateTransaction" name="Evaluate Transaction">
-    <decisionTable id="dt_service" hitPolicy="PRIORITY">
+  <decision id="evaluateTransaction" name="evaluateTransaction">
+    <variable name="evaluateTransaction" typeRef="Any"/>
+    <decisionTable id="dt_service" hitPolicy="FIRST">
       <input id="in_lifecycle" label="lifecycleDecision"><inputExpression typeRef="string"><text>lifecycleDecision</text></inputExpression></input>
       <input id="in_eligibility" label="eligibilityDecision"><inputExpression typeRef="string"><text>eligibilityDecision</text></inputExpression></input>
       <input id="in_auth" label="authorizationDecision"><inputExpression typeRef="string"><text>authorizationDecision</text></inputExpression></input>

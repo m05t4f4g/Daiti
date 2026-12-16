@@ -3,10 +3,11 @@
              xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
              id="cross_constraint_validation"
              name="Cross Constraint Validation"
-             namespace="http://bank.ir/dmn/cross-constraint/v1">
+             namespace="http://isc.card/dmn/cross-constraint/v1">
 
-  <decision id="crossConstraintCheck" name="Cross Constraint Check">
-    <decisionTable id="dt_cross" hitPolicy="PRIORITY">
+  <decision id="crossConstraintCheck" name="crossConstraintCheck">
+    <variable name="crossConstraintCheck" typeRef="Any"/>
+    <decisionTable id="dt_cross" hitPolicy="FIRST">
       <input id="in_id" label="constraintId"><inputExpression typeRef="string"><text>constraintId</text></inputExpression></input>
       <input id="in_left" label="leftValue"><inputExpression typeRef="number"><text>leftValue</text></inputExpression></input>
       <input id="in_op" label="operator"><inputExpression typeRef="string"><text>operator</text></inputExpression></input>

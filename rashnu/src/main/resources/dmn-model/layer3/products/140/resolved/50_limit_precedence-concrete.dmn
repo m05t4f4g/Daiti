@@ -1,0 +1,170 @@
+<?xml version="1.0" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="limit_precedence" name="Limit Precedence" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/limit-precedence/v1">
+  <decision id="limitPrecedence" name="limitPrecedence">
+    <variable name="limitPrecedence" typeRef="Any"></variable>
+    <decisionTable id="dt_precedence" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
+      <input id="in_active" label="active">
+        <inputExpression typeRef="boolean">
+          <text>active</text>
+        </inputExpression>
+      </input>
+      <input id="in_scope" label="scope">
+        <inputExpression typeRef="string">
+          <text>scope</text>
+        </inputExpression>
+      </input>
+      <input id="in_terminal" label="terminalType">
+        <inputExpression typeRef="string">
+          <text>terminalType</text>
+        </inputExpression>
+      </input>
+      <input id="in_txn" label="txnType">
+        <inputExpression typeRef="string">
+          <text>txnType</text>
+        </inputExpression>
+      </input>
+      <input id="in_period" label="period">
+        <inputExpression typeRef="string">
+          <text>period</text>
+        </inputExpression>
+      </input>
+      <input id="in_currency" label="currencyKind">
+        <inputExpression typeRef="string">
+          <text>currencyKind</text>
+        </inputExpression>
+      </input>
+      <output id="out_selection" name="selection" typeRef="string"></output>
+      <output id="out_combine" name="combinePolicy" typeRef="string"></output>
+      <rule id="r_inactive">
+        <inputEntry>
+          <text>false</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"SKIP"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"NONE"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_exact">
+        <inputEntry>
+          <text>true</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"EXACT"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"SELECT_EXACT"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"EXACT_ONLY"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_scope_and_all">
+        <inputEntry>
+          <text>true</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"ALL"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>not("ALL")</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"SELECT_SCOPE_AND_ALL"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"MOST_RESTRICTIVE"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_all_only">
+        <inputEntry>
+          <text>true</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"ALL"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"ALL"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"SELECT_ALL_ONLY"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"ALL_ONLY"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_default">
+        <inputEntry>
+          <text>true</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>"SELECT_DEFAULT"</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"DEFAULT"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

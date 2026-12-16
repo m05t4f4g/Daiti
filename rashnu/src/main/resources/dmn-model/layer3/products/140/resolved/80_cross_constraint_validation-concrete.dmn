@@ -1,0 +1,150 @@
+<?xml version="1.0" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="cross_constraint_validation" name="Cross Constraint Validation" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/cross-constraint/v1">
+  <decision id="crossConstraintCheck" name="crossConstraintCheck">
+    <variable name="crossConstraintCheck" typeRef="Any"></variable>
+    <decisionTable id="dt_cross" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
+      <input id="in_id" label="constraintId">
+        <inputExpression typeRef="string">
+          <text>constraintId</text>
+        </inputExpression>
+      </input>
+      <input id="in_left" label="leftValue">
+        <inputExpression typeRef="number">
+          <text>leftValue</text>
+        </inputExpression>
+      </input>
+      <input id="in_op" label="operator">
+        <inputExpression typeRef="string">
+          <text>operator</text>
+        </inputExpression>
+      </input>
+      <input id="in_right" label="rightValue">
+        <inputExpression typeRef="number">
+          <text>rightValue</text>
+        </inputExpression>
+      </input>
+      <output id="out_satisfied" name="satisfied" typeRef="boolean"></output>
+      <output id="out_message" name="message" typeRef="string"></output>
+      <rule id="r_ge">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"&gt;="</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>leftValue &gt;= rightValue</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"GE"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_gt">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"&gt;"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>leftValue &gt; rightValue</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"GT"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_eq">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"="</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>leftValue = rightValue</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"EQ"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_le">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"&lt;="</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>leftValue &lt;= rightValue</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"LE"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_lt">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>"&lt;"</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>leftValue &lt; rightValue</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"LT"</text>
+        </outputEntry>
+      </rule>
+      <rule id="r_fallback">
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry>
+          <text>-</text>
+        </inputEntry>
+        <outputEntry>
+          <text>false</text>
+        </outputEntry>
+        <outputEntry>
+          <text>"UNKNOWN_OPERATOR"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>
