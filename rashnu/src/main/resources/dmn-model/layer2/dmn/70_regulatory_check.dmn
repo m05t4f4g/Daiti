@@ -5,6 +5,7 @@
              name="Regulatory Check"
              namespace="http://isc.card/dmn/regulatory/v1">
 
+
   <inputData id="input_cbiDailyCap" name="cbiDailyCap"><variable name="cbiDailyCap" typeRef="number"/></inputData>
   <inputData id="input_posCap" name="posCap"><variable name="posCap" typeRef="number"/></inputData>
   <inputData id="input_shaparakPosCap" name="shaparakPosCap"><variable name="shaparakPosCap" typeRef="number"/></inputData>
@@ -15,6 +16,7 @@
   <inputData id="input_minAge" name="minAge"><variable name="minAge" typeRef="number"/></inputData>
   <inputData id="input_shahabRequired" name="shahabRequired"><variable name="shahabRequired" typeRef="boolean"/></inputData>
   <inputData id="input_shahabVerified" name="shahabVerified"><variable name="shahabVerified" typeRef="boolean"/></inputData>
+  <inputData id="input_dailyCap" name="dailyCap"><variable name="dailyCap" typeRef="number"/></inputData>
 
   <decision id="regulatoryCheck" name="regulatoryCheck">
     <variable name="regulatoryCheck" typeRef="Any"/>
@@ -152,5 +154,4 @@
     </decisionTable>
   </decision>
 
-    <inputData id="input_dailyCap" name="dailyCap"><variable name="dailyCap" typeRef="number"/></inputData>
 </definitions>
