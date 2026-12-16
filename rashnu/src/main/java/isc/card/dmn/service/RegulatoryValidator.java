@@ -23,7 +23,7 @@ public class RegulatoryValidator {
   caps=new ObjectMapper(new YAMLFactory()).readValue(p.toFile(),Map.class);
   log.info("Loaded regulatory caps from {}: {}",p,caps);
  }
- public List<String> validate(ProductConfig config){
+ public void applyCaps(ProductConfig config){\n  config.setRegulatory(new HashMap<>(caps));\n }\n public List<String> validate(ProductConfig config){
   List<String> out=new ArrayList<>();if(config.getLimitRules()==null)return out;
   long cbi=asLong(caps.get("cbiDailyCap")),pos=asLong(caps.get("shaparakPosCap")),online=asLong(caps.get("shaparakOnlineCap"));
   // Product config says LEGAL. The CBI YAML comment limits this threshold to natural persons.
