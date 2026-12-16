@@ -7,6 +7,12 @@
 
   <decision id="eligibilityDecision" name="eligibilityDecision">
     <variable name="eligibilityDecision" typeRef="Any"/>
+    <informationRequirement id="ir_customerGroup"><requiredInput href="#input_customerGroup"/></informationRequirement>
+    <informationRequirement id="ir_ageEnforced"><requiredInput href="#input_ageEnforced"/></informationRequirement>
+    <informationRequirement id="ir_customerAge"><requiredInput href="#input_customerAge"/></informationRequirement>
+    <informationRequirement id="ir_minAge"><requiredInput href="#input_minAge"/></informationRequirement>
+    <informationRequirement id="ir_existingCardCount"><requiredInput href="#input_existingCardCount"/></informationRequirement>
+    <informationRequirement id="ir_maxCardsPerCustomer"><requiredInput href="#input_maxCardsPerCustomer"/></informationRequirement>
     <decisionTable id="dt_eligibility" hitPolicy="UNIQUE">
       <input id="in_eligible" label="eligible">
         <inputExpression typeRef="boolean">
@@ -28,4 +34,10 @@
     </decisionTable>
   </decision>
 
+    <inputData id="input_customerGroup" name="customerGroup"><variable name="customerGroup" typeRef="string"/></inputData>
+  <inputData id="input_ageEnforced" name="ageEnforced"><variable name="ageEnforced" typeRef="boolean"/></inputData>
+  <inputData id="input_customerAge" name="customerAge"><variable name="customerAge" typeRef="number"/></inputData>
+  <inputData id="input_minAge" name="minAge"><variable name="minAge" typeRef="number"/></inputData>
+  <inputData id="input_existingCardCount" name="existingCardCount"><variable name="existingCardCount" typeRef="number"/></inputData>
+  <inputData id="input_maxCardsPerCustomer" name="maxCardsPerCustomer"><variable name="maxCardsPerCustomer" typeRef="number"/></inputData>
 </definitions>
