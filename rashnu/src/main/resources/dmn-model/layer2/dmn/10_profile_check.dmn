@@ -39,7 +39,7 @@
     <informationRequirement id="ir_expectedHasChip"><requiredInput href="#input_expectedHasChip"/></informationRequirement>
 
     <knowledgeRequirement id="kr_bkm_profile">
-      <requiredKnowledge href="bkm:bkmProfileCheck"/>
+      <requiredKnowledge href="http://isc.card/dmn/shared/bkm/v1#bkmProfileCheck"/>
     </knowledgeRequirement>
 
     <literalExpression id="expr_profile_call">
