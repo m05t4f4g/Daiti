@@ -63,10 +63,10 @@ public class DmnStaticAnalyzer {
                 continue;
             }
 
-            if (type.contains("OVERLAP") || type.contains("SUBS")) {
-                if (type.contains("SUBS")) subsumed.add(entry);
+            if (type.contains("OVERLAP") || lower.contains("overlap")\n                    || type.contains("SUBS") || lower.contains("subsum")) {
+                if (type.contains("SUBS") || lower.contains("subsum")) subsumed.add(entry);
                 else overlaps.add(entry);
-            } else if (type.contains("GAP")) {
+            } else if (type.contains("GAP") || lower.contains("gap")) {
                 gaps.add(entry);
             } else if (m.getSeverity() == DMNMessage.Severity.ERROR) {
                 errors.add(entry);
