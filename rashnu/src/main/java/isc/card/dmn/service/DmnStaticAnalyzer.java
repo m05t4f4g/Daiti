@@ -51,6 +51,13 @@ public class DmnStaticAnalyzer {
             String entry = type + ": " + text;
             log.info("[DMN_ANALYSIS] {} {} - {}", message.getSeverity(), type, text);
 
+            // KIE explicitly reports these finite FEEL string domains as enumerable;
+            // this notification is informational, not a failed gap analysis.
+            if (lower.contains("relate to feel string values which can be enumerated")) {
+                log.info("[DMN_ANALYSIS] Enumerated string-domain gap check skipped by KIE: {}", text);
+                continue;
+            }
+
             if (lower.contains("skipped") || lower.contains("cannot be performed")) {
                 limitations.add(entry);
                 continue;
