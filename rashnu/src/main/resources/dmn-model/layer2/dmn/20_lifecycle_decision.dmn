@@ -7,6 +7,11 @@
 
   <decision id="lifecycleDecision" name="lifecycleDecision">
     <variable name="lifecycleDecision" typeRef="Any"/>
+    <informationRequirement id="ir_currentState"><requiredInput href="#input_currentState"/></informationRequirement>
+    <informationRequirement id="ir_channelAction"><requiredInput href="#input_channelAction"/></informationRequirement>
+    <informationRequirement id="ir_channel"><requiredInput href="#input_channel"/></informationRequirement>
+    <informationRequirement id="ir_pinValid"><requiredInput href="#input_pinValid"/></informationRequirement>
+    <informationRequirement id="ir_reissueSamePanAllowed"><requiredInput href="#input_reissueSamePanAllowed"/></informationRequirement>
     <decisionTable id="dt_lifecycle" hitPolicy="FIRST">
       <input id="in_state" label="currentState"><inputExpression typeRef="string"><text>currentState</text></inputExpression></input>
       <input id="in_action" label="channelAction"><inputExpression typeRef="string"><text>channelAction</text></inputExpression></input>
@@ -100,4 +105,9 @@
     </decisionTable>
   </decision>
 
+    <inputData id="input_currentState" name="currentState"><variable name="currentState" typeRef="string"/></inputData>
+  <inputData id="input_channelAction" name="channelAction"><variable name="channelAction" typeRef="string"/></inputData>
+  <inputData id="input_channel" name="channel"><variable name="channel" typeRef="string"/></inputData>
+  <inputData id="input_pinValid" name="pinValid"><variable name="pinValid" typeRef="boolean"/></inputData>
+  <inputData id="input_reissueSamePanAllowed" name="reissueSamePanAllowed"><variable name="reissueSamePanAllowed" typeRef="boolean"/></inputData>
 </definitions>
