@@ -35,7 +35,8 @@ public class DmnStaticAnalyzer {
                     DMNValidator.Validation.VALIDATE_MODEL,
                     DMNValidator.Validation.VALIDATE_COMPILATION,
                     DMNValidator.Validation.ANALYZE_DECISION_TABLE
-            ).theseModels(dmnFiles.toArray(File[]::new));
+            ).usingImports(DmnBundleImportResolver.forFiles(dmnFiles))
+                    .theseModels(dmnFiles.toArray(File[]::new));
         } catch (Exception e) {
             errors.add("DMN validation failed: " + e.getMessage());
             log.error("DMN static analysis failed", e);
