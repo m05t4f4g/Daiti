@@ -16,7 +16,7 @@
   </itemDefinition>
 
   <businessKnowledgeModel id="bkmProfileCheck" name="bkmProfileCheck">
-    <variable name="bkmProfileCheck" typeRef="tProfileCheckResult"/>
+    <variable name="bkmProfileCheck" typeRef="ProfileCheckResult"/>
     <encapsulatedLogic id="logic_profile">
       <formalParameter name="pan" typeRef="string"/>
       <formalParameter name="panLow" typeRef="string"/>
