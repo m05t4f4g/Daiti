@@ -59,8 +59,7 @@ public class PipelineRunner implements CommandLineRunner {
         List<File> dmnFiles = listDmnFiles(dmnDir);
         log.info("Found {} DMN files in {}", dmnFiles.size(), dmnDir);
         if (dmnFiles.isEmpty()) {
-            log.error("No DMN files found — aborting pipeline");
-            return;
+            throw new IllegalStateException("No DMN files found in " + dmnDir);
         }
 
         // ── Step 1: XSD + Model validation (all files together because of imports)
@@ -115,9 +114,20 @@ public class PipelineRunner implements CommandLineRunner {
 
         // ── Summary
         log.info("=== DMN Pipeline finished ===");
-        log.info("Summary: validationErrors={}, overlaps={}, gaps={}, crossViolations={}, regViolations={}",
+        log.info("Summary: validationErrors={}, overlaps={}, gaps={}, staticErrors={}, crossViolations={}, regViolations={}",
                 errorCount, report.getOverlaps().size(), report.getGaps().size(),
-                crossViolations.size(), regViolations.size());
+                report.getErrors().size(), crossViolations.size(), regViolations.size());
+
+        boolean blocked = errorCount > 0 || !report.isValid()
+                || !crossViolations.isEmpty() || !regViolations.isEmpty();
+        if (blocked) {
+            throw new IllegalStateException("Rashnu validation failed: validationErrors="
+                    + errorCount + ", overlaps=" + report.getOverlaps().size()
+                    + ", gaps=" + report.getGaps().size()
+                    + ", staticErrors=" + report.getErrors().size()
+                    + ", crossViolations=" + crossViolations.size()
+                    + ", regViolations=" + regViolations.size());
+        }
     }
 
     private List<File> listDmnFiles(Path dir) {
