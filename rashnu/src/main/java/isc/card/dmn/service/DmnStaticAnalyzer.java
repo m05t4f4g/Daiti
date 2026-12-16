@@ -12,10 +12,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.kie.dmn.validation.DMNValidator.Validation.ANALYZE_DECISION_TABLE;
-import static org.kie.dmn.validation.DMNValidator.Validation.VALIDATE_COMPILATION;
-import static org.kie.dmn.validation.DMNValidator.Validation.VALIDATE_MODEL;
-
 /** Static analysis of a complete DMN bundle, including imported BKMs and types. */
 @Service
 public class DmnStaticAnalyzer {
@@ -23,66 +19,71 @@ public class DmnStaticAnalyzer {
 
     public AnalysisReport analyze(List<File> dmnFiles) {
         if (dmnFiles == null || dmnFiles.isEmpty()) {
-            throw new IllegalArgumentException("No DMN files supplied for static analysis");
+            throw new IllegalArgumentException("At least one concrete DMN file is required");
         }
 
-        AnalysisReport report = new AnalysisReport();
         List<String> overlaps = new ArrayList<>();
         List<String> gaps = new ArrayList<>();
         List<String> subsumed = new ArrayList<>();
         List<String> errors = new ArrayList<>();
+        List<String> limitations = new ArrayList<>();
 
         DMNValidator validator = DMNValidatorFactory.newValidator();
-        final List<DMNMessage> messages;
+        List<DMNMessage> messages;
         try {
             messages = validator.validateUsing(
-                    VALIDATE_MODEL, VALIDATE_COMPILATION, ANALYZE_DECISION_TABLE
+                    DMNValidator.Validation.VALIDATE_MODEL,
+                    DMNValidator.Validation.VALIDATE_COMPILATION,
+                    DMNValidator.Validation.ANALYZE_DECISION_TABLE
             ).theseModels(dmnFiles.toArray(File[]::new));
         } catch (Exception e) {
-            String entry = "DMN bundle validation threw: " + e.getMessage();
-            errors.add(entry);
-            log.error("DMN bundle static analysis failed", e);
-            report.setOverlaps(overlaps);
-            report.setGaps(gaps);
-            report.setSubsumed(subsumed);
-            report.setErrors(errors);
-            report.setValid(false);
-            report.setMessage(entry);
-            return report;
+            errors.add("DMN validation failed: " + e.getMessage());
+            log.error("DMN static analysis failed", e);
+            messages = List.of();
+        } finally {
+            validator.dispose();
         }
 
-        for (DMNMessage m : messages) {
-            String text = m.getText() == null ? "" : m.getText();
+        for (DMNMessage message : messages) {
+            String text = message.getText() == null ? "" : message.getText();
             String lower = text.toLowerCase();
-            String type = m.getMessageType() != null ? m.getMessageType().name() : "";
-            String entry = "DMN bundle: " + text;
-            log.info("[DMN_BUNDLE] {} {} - {}", m.getSeverity(), type, text);
+            String type = message.getMessageType() == null ? "" : message.getMessageType().name();
+            String entry = type + ": " + text;
+            log.info("[DMN_ANALYSIS] {} {} - {}", message.getSeverity(), type, text);
 
-            if (m.getSeverity() != DMNMessage.Severity.ERROR\n                    && (lower.contains("skipped") || lower.contains("cannot be performed"))) {
-                log.info("[DMN_BUNDLE] SKIP-NOTIFICATION (not a finding): {}", text);
+            if (lower.contains("skipped") || lower.contains("cannot be performed")) {
+                limitations.add(entry);
                 continue;
             }
 
-            if (type.contains("OVERLAP") || lower.contains("overlap")\n                    || type.contains("SUBS") || lower.contains("subsum")) {
-                if (type.contains("SUBS") || lower.contains("subsum")) subsumed.add(entry);
-                else overlaps.add(entry);
-            } else if (type.contains("GAP") || lower.contains("gap")) {
+            // Hit-policy recommendations are warnings, not overlap findings.
+            if (type.contains("OVERLAP")) {
+                overlaps.add(entry);
+            } else if (type.contains("SUBS")) {
+                subsumed.add(entry);
+            } else if (type.contains("GAP")) {
                 gaps.add(entry);
-            } else if (m.getSeverity() == DMNMessage.Severity.ERROR) {
+            } else if (message.getSeverity() == DMNMessage.Severity.ERROR) {
                 errors.add(entry);
             }
         }
 
+        AnalysisReport report = new AnalysisReport();
         report.setOverlaps(overlaps);
         report.setGaps(gaps);
         report.setSubsumed(subsumed);
         report.setErrors(errors);
-        report.setValid(overlaps.isEmpty() && gaps.isEmpty() && errors.isEmpty());
-        report.setMessage(report.isValid()
-                ? "Static analysis passed: no overlaps, no gaps, no errors"
-                : "Static analysis issues - overlaps=" + overlaps.size()
+        report.setLimitations(limitations);
+        report.setComplete(limitations.isEmpty());
+
+        boolean valid = overlaps.isEmpty() && gaps.isEmpty()
+                && errors.isEmpty() && limitations.isEmpty();
+        report.setValid(valid);
+        report.setMessage(valid
+                ? "Static analysis passed: no overlaps, gaps, errors, or skipped checks"
+                : "Static analysis incomplete/failed - overlaps=" + overlaps.size()
                 + ", gaps=" + gaps.size() + ", subsumed=" + subsumed.size()
-                + ", errors=" + errors.size());
+                + ", errors=" + errors.size() + ", limitations=" + limitations.size());
         return report;
     }
 }
