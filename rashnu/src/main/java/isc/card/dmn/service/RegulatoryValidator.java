@@ -24,7 +24,12 @@ public class RegulatoryValidator {
   log.info("Loaded regulatory caps from {}: {}",p,caps);
  }
  public void applyCaps(ProductConfig config){
-  config.setRegulatory(new HashMap<>(caps));
+  Map<String,Object> effective=new LinkedHashMap<>();
+  for(String key:List.of("cbiDailyCap","shaparakPosCap","shaparakOnlineCap","staticPinCap","minAge","shahabRequired")){
+   if(!caps.containsKey(key))throw new IllegalStateException("Missing required regulatory cap: "+key);
+   effective.put(key,caps.get(key));
+  }
+  config.setRegulatory(effective);
  }
  public List<String> validate(ProductConfig config){
   List<String> out=new ArrayList<>();if(config.getLimitRules()==null)return out;
