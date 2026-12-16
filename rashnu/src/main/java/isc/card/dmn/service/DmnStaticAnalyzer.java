@@ -58,7 +58,7 @@ public class DmnStaticAnalyzer {
             String entry = "DMN bundle: " + text;
             log.info("[DMN_BUNDLE] {} {} - {}", m.getSeverity(), type, text);
 
-            if (lower.contains("skipped") || lower.contains("cannot be performed")) {
+            if (m.getSeverity() != DMNMessage.Severity.ERROR\n                    && (lower.contains("skipped") || lower.contains("cannot be performed"))) {
                 log.info("[DMN_BUNDLE] SKIP-NOTIFICATION (not a finding): {}", text);
                 continue;
             }
