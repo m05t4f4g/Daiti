@@ -6,6 +6,7 @@ import org.kie.dmn.validation.DMNValidator.ValidatorBuilder.ValidatorImportReade
 
 import java.io.File;
 import java.io.Reader;
+import java.io.StringWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -30,7 +31,9 @@ class DmnBundleImportResolverTest {
                 "http://isc.card/dmn/profile-check/v2",
                 "Profile Check",
                 "./05_shared_bkm.dmn")) {
-            assertEquals("<definitions name=\"shared\"/>", new String(reader.readAllBytes()));
+            StringWriter writer = new StringWriter();
+            reader.transferTo(writer);
+            assertEquals("<definitions name=\"shared\"/>", writer.toString());
         }
     }
 
