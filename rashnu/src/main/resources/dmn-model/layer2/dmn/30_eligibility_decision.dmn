@@ -5,11 +5,13 @@
              name="Eligibility Decision"
              namespace="http://isc.card/dmn/eligibility/v1">
 
+
   <inputData id="input_ageEnforced" name="ageEnforced"><variable name="ageEnforced" typeRef="boolean"/></inputData>
   <inputData id="input_customerAge" name="customerAge"><variable name="customerAge" typeRef="number"/></inputData>
   <inputData id="input_minAge" name="minAge"><variable name="minAge" typeRef="number"/></inputData>
   <inputData id="input_existingCardCount" name="existingCardCount"><variable name="existingCardCount" typeRef="number"/></inputData>
   <inputData id="input_maxCardsPerCustomer" name="maxCardsPerCustomer"><variable name="maxCardsPerCustomer" typeRef="number"/></inputData>
+  <inputData id="input_customerGroup" name="customerGroup"><variable name="customerGroup" typeRef="string"/></inputData>
 
   <decision id="eligibilityDecision" name="eligibilityDecision">
     <variable name="eligibilityDecision" typeRef="Any"/>
@@ -40,5 +42,4 @@
     </decisionTable>
   </decision>
 
-    <inputData id="input_customerGroup" name="customerGroup"><variable name="customerGroup" typeRef="string"/></inputData>
 </definitions>
