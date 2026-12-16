@@ -5,6 +5,17 @@
              name="Regulatory Check"
              namespace="http://isc.card/dmn/regulatory/v1">
 
+  <inputData id="input_cbiDailyCap" name="cbiDailyCap"><variable name="cbiDailyCap" typeRef="number"/></inputData>
+  <inputData id="input_posCap" name="posCap"><variable name="posCap" typeRef="number"/></inputData>
+  <inputData id="input_shaparakPosCap" name="shaparakPosCap"><variable name="shaparakPosCap" typeRef="number"/></inputData>
+  <inputData id="input_onlineCap" name="onlineCap"><variable name="onlineCap" typeRef="number"/></inputData>
+  <inputData id="input_shaparakOnlineCap" name="shaparakOnlineCap"><variable name="shaparakOnlineCap" typeRef="number"/></inputData>
+  <inputData id="input_staticPinCap" name="staticPinCap"><variable name="staticPinCap" typeRef="number"/></inputData>
+  <inputData id="input_age" name="age"><variable name="age" typeRef="number"/></inputData>
+  <inputData id="input_minAge" name="minAge"><variable name="minAge" typeRef="number"/></inputData>
+  <inputData id="input_shahabRequired" name="shahabRequired"><variable name="shahabRequired" typeRef="boolean"/></inputData>
+  <inputData id="input_shahabVerified" name="shahabVerified"><variable name="shahabVerified" typeRef="boolean"/></inputData>
+
   <decision id="regulatoryCheck" name="regulatoryCheck">
     <variable name="regulatoryCheck" typeRef="Any"/>
     <informationRequirement id="ir_dailyCap"><requiredInput href="#input_dailyCap"/></informationRequirement>
@@ -142,14 +153,4 @@
   </decision>
 
     <inputData id="input_dailyCap" name="dailyCap"><variable name="dailyCap" typeRef="number"/></inputData>
-  <inputData id="input_cbiDailyCap" name="cbiDailyCap"><variable name="cbiDailyCap" typeRef="number"/></inputData>
-  <inputData id="input_posCap" name="posCap"><variable name="posCap" typeRef="number"/></inputData>
-  <inputData id="input_shaparakPosCap" name="shaparakPosCap"><variable name="shaparakPosCap" typeRef="number"/></inputData>
-  <inputData id="input_onlineCap" name="onlineCap"><variable name="onlineCap" typeRef="number"/></inputData>
-  <inputData id="input_shaparakOnlineCap" name="shaparakOnlineCap"><variable name="shaparakOnlineCap" typeRef="number"/></inputData>
-  <inputData id="input_staticPinCap" name="staticPinCap"><variable name="staticPinCap" typeRef="number"/></inputData>
-  <inputData id="input_age" name="age"><variable name="age" typeRef="number"/></inputData>
-  <inputData id="input_minAge" name="minAge"><variable name="minAge" typeRef="number"/></inputData>
-  <inputData id="input_shahabRequired" name="shahabRequired"><variable name="shahabRequired" typeRef="boolean"/></inputData>
-  <inputData id="input_shahabVerified" name="shahabVerified"><variable name="shahabVerified" typeRef="boolean"/></inputData>
 </definitions>
