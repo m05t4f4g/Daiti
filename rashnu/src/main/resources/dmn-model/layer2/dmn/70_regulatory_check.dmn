@@ -5,8 +5,74 @@
              name="Regulatory Check"
              namespace="http://isc.card/dmn/regulatory/v1">
 
-  <decision id="regulatoryCheck" name="regulatoryCheck">
+    <inputData id="InputData_dailyCap" name="dailyCap">
+    <variable id="InputData_dailyCap_Variable" name="dailyCap" typeRef="number"/>
+  </inputData>
+  <inputData id="InputData_cbiDailyCap" name="cbiDailyCap">
+    <variable id="InputData_cbiDailyCap_Variable" name="cbiDailyCap" typeRef="number"/>
+  </inputData>
+  <inputData id="InputData_posCap" name="posCap">
+    <variable id="InputData_posCap_Variable" name="posCap" typeRef="number"/>
+  </inputData>
+  <inputData id="InputData_shaparakPosCap" name="shaparakPosCap">
+    <variable id="InputData_shaparakPosCap_Variable" name="shaparakPosCap" typeRef="number"/>
+  </inputData>
+  <inputData id="InputData_onlineCap" name="onlineCap">
+    <variable id="InputData_onlineCap_Variable" name="onlineCap" typeRef="number"/>
+  </inputData>
+  <inputData id="InputData_shaparakOnlineCap" name="shaparakOnlineCap">
+    <variable id="InputData_shaparakOnlineCap_Variable" name="shaparakOnlineCap" typeRef="number"/>
+  </inputData>
+  <inputData id="InputData_staticPinCap" name="staticPinCap">
+    <variable id="InputData_staticPinCap_Variable" name="staticPinCap" typeRef="number"/>
+  </inputData>
+  <inputData id="InputData_age" name="age">
+    <variable id="InputData_age_Variable" name="age" typeRef="number"/>
+  </inputData>
+  <inputData id="InputData_minAge" name="minAge">
+    <variable id="InputData_minAge_Variable" name="minAge" typeRef="number"/>
+  </inputData>
+  <inputData id="InputData_shahabRequired" name="shahabRequired">
+    <variable id="InputData_shahabRequired_Variable" name="shahabRequired" typeRef="boolean"/>
+  </inputData>
+  <inputData id="InputData_shahabVerified" name="shahabVerified">
+    <variable id="InputData_shahabVerified_Variable" name="shahabVerified" typeRef="boolean"/>
+  </inputData>
+<decision id="regulatoryCheck" name="regulatoryCheck">
     <variable name="regulatoryCheck" typeRef="Any"/>
+    <informationRequirement id="InfoReq_dailyCap">
+      <requiredInput href="#InputData_dailyCap"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_cbiDailyCap">
+      <requiredInput href="#InputData_cbiDailyCap"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_posCap">
+      <requiredInput href="#InputData_posCap"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_shaparakPosCap">
+      <requiredInput href="#InputData_shaparakPosCap"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_onlineCap">
+      <requiredInput href="#InputData_onlineCap"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_shaparakOnlineCap">
+      <requiredInput href="#InputData_shaparakOnlineCap"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_staticPinCap">
+      <requiredInput href="#InputData_staticPinCap"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_age">
+      <requiredInput href="#InputData_age"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_minAge">
+      <requiredInput href="#InputData_minAge"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_shahabRequired">
+      <requiredInput href="#InputData_shahabRequired"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_shahabVerified">
+      <requiredInput href="#InputData_shahabVerified"/>
+    </informationRequirement>
     <decisionTable id="dt_regulatory" hitPolicy="FIRST">
       <input id="in_daily_cap" label="dailyCap"><inputExpression typeRef="number"><text>dailyCap</text></inputExpression></input>
       <input id="in_cbi_daily" label="cbiDailyCap"><inputExpression typeRef="number"><text>cbiDailyCap</text></inputExpression></input>
