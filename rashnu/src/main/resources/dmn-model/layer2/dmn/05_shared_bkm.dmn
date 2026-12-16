@@ -16,7 +16,7 @@
   </itemDefinition>
 
   <businessKnowledgeModel id="bkmProfileCheck" name="bkmProfileCheck">
-    <variable name="bkmProfileCheck" typeRef="tProfileCheckResult"/>
+    <variable name="bkmProfileCheck" typeRef="ProfileCheckResult"/>
     <encapsulatedLogic id="logic_profile">
       <formalParameter name="pan" typeRef="string"/>
       <formalParameter name="panLow" typeRef="string"/>
@@ -54,7 +54,7 @@
   </businessKnowledgeModel>
 
   <businessKnowledgeModel id="bkmLimitEvaluation" name="bkmLimitEvaluation">
-    <variable name="bkmLimitEvaluation" typeRef="tLimitEvalResult"/>
+    <variable name="bkmLimitEvaluation" typeRef="LimitEvalResult"/>
     <encapsulatedLogic id="logic_limit">
       <formalParameter name="active" typeRef="boolean"/>
       <formalParameter name="amount" typeRef="number"/>
