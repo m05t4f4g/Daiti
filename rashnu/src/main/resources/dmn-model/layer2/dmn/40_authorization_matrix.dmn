@@ -5,8 +5,20 @@
              name="Authorization Matrix"
              namespace="http://isc.card/dmn/authorization/v1">
 
-  <decision id="authorizationDecision" name="authorizationDecision">
+    <inputData id="InputData_terminalType" name="terminalType">
+    <variable id="InputData_terminalType_Variable" name="terminalType" typeRef="string"/>
+  </inputData>
+  <inputData id="InputData_txnType" name="txnType">
+    <variable id="InputData_txnType_Variable" name="txnType" typeRef="string"/>
+  </inputData>
+<decision id="authorizationDecision" name="authorizationDecision">
     <variable name="authorizationDecision" typeRef="Any"/>
+    <informationRequirement id="InfoReq_terminalType">
+      <requiredInput href="#InputData_terminalType"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_txnType">
+      <requiredInput href="#InputData_txnType"/>
+    </informationRequirement>
     <decisionTable id="dt_authorization" hitPolicy="FIRST">
       <input id="in_terminal" label="terminalType"><inputExpression typeRef="string"><text>terminalType</text></inputExpression></input>
       <input id="in_txn" label="txnType"><inputExpression typeRef="string"><text>txnType</text></inputExpression></input>
