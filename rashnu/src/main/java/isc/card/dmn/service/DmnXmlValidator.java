@@ -31,7 +31,7 @@ public class DmnXmlValidator {
 
         DMNValidator validator = DMNValidatorFactory.newValidator();
         List<DMNMessage> allMessages = new ArrayList<>();
-
+        try {
         for (File file : dmnFiles) {
             List<DMNMessage> schemaMessages = validator.validate(file, VALIDATE_SCHEMA);
             allMessages.addAll(schemaMessages);
@@ -47,6 +47,9 @@ public class DmnXmlValidator {
         bundleMessages.forEach(m -> log.info("[VALIDATE_DMN_BUNDLE] {} - {}",
                 m.getSeverity(), m.getText()));
         return allMessages;
+        } finally {
+            validator.dispose();
+        }
     }
 
     public boolean isValidModel(List<File> dmnFiles) {
