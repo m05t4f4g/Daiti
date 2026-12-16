@@ -45,7 +45,7 @@ final class DmnBundleImportResolver {
                 return null;
             }
 
-            String normalized = locationURI.replace('\\\\', '/');
+            String normalized = locationURI.replace((char) 92, '/');
             int queryStart = normalized.indexOf('?');
             if (queryStart >= 0) {
                 normalized = normalized.substring(0, queryStart);
