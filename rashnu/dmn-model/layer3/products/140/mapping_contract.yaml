@@ -1,0 +1,266 @@
+# قرارداد نگاشت محصول 140 به ساختارهای داده‌ای سوئیچ
+# نسخهٔ 1.1: پس از حذف UDM؛ وراثت با specializes + inheritanceResolution
+
+contractVersion: "1.1"
+productCode: "CASH_LEGAL_140"
+switchProductId: 140
+switchCardCat: 140
+specializes: "CASH_RETAIL_100"
+
+# ─────────────────────────────────────────────────────────────
+# بخش جدید: حل وراثت پیش از DMN
+# ─────────────────────────────────────────────────────────────
+inheritanceResolution:
+  baseProduct: "CASH_RETAIL_100"
+  rootBaseProduct: "DebitCardProduct"
+  resolutionArtifact: "resolved/product-140.resolved.yaml"
+  rules: "layer1/model/inheritance_resolution_rules.yaml"
+  semanticModel: "layer1/model/product_semantic_model.yaml"
+  semantics:
+    - "DMN 1.5 وراثت ItemDefinition ندارد؛ ورودی DMN باید concrete باشد."
+    - "وراثت فقط در لایهٔ ۱ (SBVR) و پیش از ارزیابی حل می‌شود."
+    - "بازاستفادهٔ منطق در DMN از طریق BKM انجام می‌شود، نه وراثت."
+  inheritedFields:
+    - "category"
+    - "cardType"
+    - "profile.bin"
+    - "profile.panLength"
+    - "profile.currency"
+    - "profile.altCurrency"
+    - "profile.cardLifeMonths"
+    - "profile.expiryAlertDays"
+    - "profile.checkExpiry"
+    - "profile.hasMagneticStripe"
+    - "profile.hasSmartChip"
+    - "profile.maxLinkedAccounts"
+    - "profile.allowExtraAccountLink"
+    - "profile.isVirtual"
+    - "profile.hasCardOwner"
+    - "profile.makhanaRequired"
+    - "lifecycle"
+    - "eligibility.maxCardsPerCustomer"
+    - "eligibility.fees"
+  overriddenFields:
+    - "name"
+    - "customerGroup"
+    - "profile.panLow"
+    - "profile.panHigh"
+    - "profile.instidPrefix"
+    - "profile.shadowCentralAccount"
+    - "eligibility.ageEnforced"
+    - "eligibility.minAge"
+    - "authorizationMatrix"
+    - "limitRules"
+  validation:
+    - "acyclic specialization graph"
+    - "override paths must exist in resolved parent"
+    - "required fields after merge must be satisfied"
+    - "no duplicate keys in authorizationMatrix or limitRules arrays"
+
+# ─────────────────────────────────────────────────────────────
+# منبع قرارداد
+# ─────────────────────────────────────────────────────────────
+source:
+  productYaml: "product-140.yaml"
+  resolvedProductYaml: "resolved/product-140.resolved.yaml"
+  dmnVersions:
+    profileCheck: "v2"
+    lifecycle: "v1"
+    eligibility: "v1"
+    authorizationMatrix: "v1"
+    limitPrecedence: "v1"
+    limitEvaluation: "v2"
+    regulatoryCheck: "v1"
+    crossConstraint: "v1"
+    decisionService: "v1"
+  sharedBkmVersion: "v1"
+
+# ─────────────────────────────────────────────────────────────
+# مقاصد نگاشت: جداول سوئیچ
+# ─────────────────────────────────────────────────────────────
+targets:
+
+  # ─── جدول param: ساختار موقعیتی محصول ───
+  param:
+    table: "param"
+    key: { field: "card_cat", value: 140 }
+    rowType: "positional_delimited"
+    delimiter: "|"
+    headerReference: "param_row_140"
+    fieldMappings:
+      profile.bin:              { targetField: "bin",              transform: "direct" }
+      profile.instidPrefix:     { targetField: "instid",           transform: "direct" }
+      switchCardCat:            { targetField: "card_cat",         transform: "direct" }
+      profile.panLow:           { targetField: "pan_range_low",    transform: "concat_with_prefix_low" }
+      profile.panHigh:          { targetField: "pan_range_high",   transform: "concat_with_prefix_high" }
+      profile.panLength:        { targetField: "pan_digits",       transform: "direct" }
+      profile.cardLifeMonths:   { targetField: "clife",            transform: "direct" }
+      profile.expiryAlertDays:  { targetField: "grace_pd",         transform: "direct" }
+      profile.currency:         { targetField: "currency",         transform: "direct" }
+      profile.altCurrency:      { targetField: "altcurrency",      transform: "direct" }
+      cardType:                 { targetField: "card_type",        transform: "direct" }
+      profile.hasMagneticStripe:{ targetField: "hasmagneticstrip", transform: "bool_to_YN" }
+      profile.hasSmartChip:     { targetField: "hassmartchip",     transform: "bool_to_YN" }
+      profile.maxLinkedAccounts:{ targetField: "maxaccounts",      transform: "direct" }
+      profile.allowExtraAccountLink: { targetField: "canbeadditional_lop_an", transform: "bool_to_YN" }
+      profile.isVirtual:        { targetField: "isvirtual",        transform: "bool_to_YN" }
+      profile.hasCardOwner:     { targetField: "hascustomert",     transform: "bool_to_YN" }
+      profile.shadowCentralAccount:  { targetField: "isshadowcentral",  transform: "bool_to_YN" }
+      profile.makhanaRequired:  { targetField: "makhana_req",      transform: "bool_to_YN" }
+      profile.checkExpiry:      { targetField: "checkexp",         transform: "bool_to_YN" }
+      lifecycle.reissueSamePan: { targetField: "isreuseoldpan",    transform: "bool_to_YN" }
+      lifecycle.autoReissue:    { targetField: "isrenewonline",    transform: "bool_to_YN" }
+    derivationNotes:
+      - "فیلدهای سقف عددی که در param وجود دارند (مانند floorlimit, rollmontly) به عنوان آینه/منسوخ علامت می‌خورند."
+      - "منبع حقیقت سقف‌های کمی param_limit است؛ فیلدهای param از limitRules با policy=aperture_sync همگام می‌شوند."
+    deprecatedMirrorFields:
+      - "floorlimit"
+      - "rolldaily"
+      - "rollweek"
+      - "rollmonth"
+      - "rollyear"
+      - "rolltime"
+
+  # ─── جدول param_limit: محدودیت‌های کمی ───
+  param_limit:
+    table: "param_limit"
+    deleteWhere: "product_id = 140"
+    # فقط قواعد active=true در مجموعهٔ «فعال» درج می‌شوند.
+    # قواعد non-active (limflag=N) بنا به تصمیم کسب‌وکار از INSERT حذف یا با limflag=N حفظ می‌شوند.
+    activeFilter: "limitRules.where(active = true)"
+    deletedButPreservedDecision: "remediation_decisions.INACTIVE-140-005"
+    rowTemplate:
+      limflag_fn:        "rule.active ? 'Y' : 'N'"
+      counttot_fn:       "rule.capCount == 'UNLIMITED' ? -1 : rule.capCount"
+      amounttxn_fn:      "rule.capPerTxn == 'UNLIMITED' ? -1.0 : rule.capPerTxn"
+      amounttot_fn:      "rule.capTotal == 'UNLIMITED' ? -1.0 : rule.capTotal"
+      minamounttot_fn:   "rule.minTotal == 'NONE' ? -1.0 : (rule.minTotal == 'ZERO' ? 0.0 : rule.minTotal)"
+      limit_id:          "rule.limitId"
+      product_id:        140
+      limit_name:        "derive_limit_name(rule.scope, rule.txnType, rule.channel, rule.period, rule.currencyKind)"
+      period:            "rule.period"
+      isadault:          "rule.isDefault ? 'Y' : 'N'"
+      mintype:           "rule.mintype || 'N'"
+    roundTripRule:
+      - "با خواندن مجدد ردیف param_limit و تبدیل معکوس، شیء LimitRule کانونیک بازسازی شود."
+      - "تطابق دوطرفه در CI با مقایسهٔ hash باید تأیید شود."
+
+  # ─── جدول card_st: ماشین وضعیت و گذارهای اقدام ───
+  card_st:
+    table: "card_st"
+    key: "cardtype = 140"
+    rowTemplate:
+      from:          "transition.currentState"
+      input:         "transition.action"
+      pcc:           "transition.pcc || 98"
+      to:            "transition.nextState"
+      action:        "transition.actionDescription || '-'"
+      cardtype:      140
+      description:   "transition.description || 99"
+      pos_entry_mode:"transition.channelEntryMode || 'X'"
+      card_entry:    "transition.cardEntry || 'X'"
+      pin_entry:     "transition.pinEntry || 'X'"
+    source: "lifecycleDecision + lifecycle.servicesAllowed"
+    notes:
+      - "ردیف‌های 99 و کدهای pcc=98 از الگوی داده‌های موجود الگو برداری شده‌اند."
+      - "از منبع lifecycleDecision (جدول PRIORITY) هر گذار مجاز به یک ردیف card_st تبدیل می‌شود."
+
+  # ─── جدول card_st_txn: لایهٔ تراکنشی وضعیت ───
+  card_st_txn:
+    table: "card_st_txn"
+    key: "cardtype = 140"
+    rowTemplate:
+      state:          "lifecycleState"
+      txntype:        "transactionType"
+      cardtype:       140
+      pcc:            "0"
+      respcode:       "0"
+      pem:            "0"
+      function_code:  "0"
+      card_entry:     "X"
+      pin_entry:      "X"
+      ifx_replcheck:  "X"
+    source: "authorizationDecision + lifecycleDecision"
+    notes:
+      - "برای هر ترکیب (state, txnType) که authorizationDecision=ALLOW است، یک ردیف ساخته می‌شود."
+      - "ستون‌های pcc/respcode/pem/function_code در این نگاشت مقدار پیش‌فرض دارند؛ در صورت نیاز کسب‌وکار قابل تنظیم است."
+
+  # ─── جدول config_version_history: ثبت ممیزی ───
+  config_version_history:
+    table: "config_version_history"
+    key: "product_code = 'CASH_LEGAL_140'"
+    rowTemplate:
+      product_code:   "CASH_LEGAL_140"
+      version_no:     "next_version()"
+      change_request: "changeRequest.id"
+      dmn_versions:   "toJson(source.dmnVersions)"
+      config_hash:    "sha256(productYaml + mappingContract + dmnFiles)"
+      sql_file:       "generated/V{version}__CASH_LEGAL_140.sql"
+      applied_at:     "now()"
+      applied_by:     "ci-runner"
+      rollback_file:  "rollback/R{version}__CASH_LEGAL_140.sql"
+
+# ─────────────────────────────────────────────────────────────
+# سنتینل‌ها: تبدیل کانونیک ↔ مقدار سوئیچ
+# ─────────────────────────────────────────────────────────────
+sentinels:
+  capCount:
+    UNLIMITED: -1
+    type: "integer"
+  capPerTxn:
+    UNLIMITED: -1.0
+    type: "double"
+  capTotal:
+    UNLIMITED: -1.0
+    type: "double"
+  minTotal:
+    NONE: -1.0
+    ZERO: 0.0
+    type: "double"
+  activeFlag:
+    true: "Y"
+    false: "N"
+    type: "char"
+  isDefaultFlag:
+    true: "Y"
+    false: "N"
+    type: "char"
+
+# ─────────────────────────────────────────────────────────────
+# قاعدهٔ ساخت نام محدودیت
+# ─────────────────────────────────────────────────────────────
+limitNameRule: |
+  {scope}_{txnType}_{channel}_{period}{currencyKind == "ALT" ? "_ALT" : ""}
+  # مثال‌ها:
+  #   ALL_PUR_ALL_DAILY
+  #   SHETAB_WDR_ATM_DAILY_ALT
+  #   LOCAL_TSFOUT_PINPAD_DAILY
+  #   ALL_WDR_ALL_DAILY
+
+# ─────────────────────────────────────────────────────────────
+# اعتبارسنجی‌های قرارداد نگاشت
+# ─────────────────────────────────────────────────────────────
+validationRules:
+  - "each fieldMapping in param must point to a known slot in slot_registry.yaml"
+  - "every limitRule.ruleId must have a corresponding limitId in limit_registry.yaml"
+  - "roundTrip(param_limit_row) must equal the source LimitRule (hash check)"
+  - "every transition in lifecycleDecision must produce exactly one card_st row"
+  - "every (state, txnType) with authorizationDecision=ALLOW must produce a card_st_txn row"
+  - "sentinel values must match sentinel policy — no raw -1 or 0 accidentally used"
+  - "dmn_versions in config_version_history must reference committed DMN files"
+
+# ─────────────────────────────────────────────────────────────
+# نسخه‌بندی و تغییرناپذیری
+# ─────────────────────────────────────────────────────────────
+governance:
+  immutable: true
+  changesRequireNewContractVersion: true
+  reviewRequiresDualApproval: true
+  contractFileHash: "sha256:__computed_on_commit__"
+  linkedChangeRequest: "CR-2024-0142"
+  linkedDecisions:
+    - "OVERLAP-140-001"
+    - "OVERLAP-140-002"
+    - "ANOMALY-140-003"
+    - "PERIOD-140-004"
+    - "INACTIVE-140-005"

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/"
+             xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
+             id="profile_check"
+             name="Profile Check"
+             namespace="http://bank.ir/dmn/profile-check/v2">
+
+  <!--
+    نسخهٔ ۲: منطق به BKM مشترک منتقل شده و این فایل فقط نقش wrapper دارد.
+    محصول 100 و 140 هر دو با همین wrapper و ورودی‌های concrete خود ارزیابی می‌شوند.
+  -->
+
+  <import name="types" namespace="http://bank.ir/dmn/common/types/v1"/>
+  <import name="bkm" namespace="http://bank.ir/dmn/shared/bkm/v1"/>
+
+  <inputData id="i_pan" name="pan">
+    <variable name="pan" typeRef="string"/>
+  </inputData>
+  <inputData id="i_panLow" name="panLow">
+    <variable name="panLow" typeRef="string"/>
+  </inputData>
+  <inputData id="i_panHigh" name="panHigh">
+    <variable name="panHigh" typeRef="string"/>
+  </inputData>
+  <inputData id="i_currency" name="currency">
+    <variable name="currency" typeRef="number"/>
+  </inputData>
+  <inputData id="i_productCurrency" name="productCurrency">
+    <variable name="productCurrency" typeRef="number"/>
+  </inputData>
+  <inputData id="i_cardLifeMonths" name="cardLifeMonths">
+    <variable name="cardLifeMonths" typeRef="number"/>
+  </inputData>
+  <inputData id="i_maxLifeMonths" name="maxLifeMonths">
+    <variable name="maxLifeMonths" typeRef="number"/>
+  </inputData>
+  <inputData id="i_hasStripe" name="hasStripe">
+    <variable name="hasStripe" typeRef="boolean"/>
+  </inputData>
+  <inputData id="i_expectedHasStripe" name="expectedHasStripe">
+    <variable name="expectedHasStripe" typeRef="boolean"/>
+  </inputData>
+  <inputData id="i_hasChip" name="hasChip">
+    <variable name="hasChip" typeRef="boolean"/>
+  </inputData>
+  <inputData id="i_expectedHasChip" name="expectedHasChip">
+    <variable name="expectedHasChip" typeRef="boolean"/>
+  </inputData>
+
+  <decision id="profileCheck" name="Profile Check">
+    <variable name="profileCheckResult" typeRef="types:tProfileCheckResult"/>
+    <knowledgeRequirement>
+      <requiredKnowledge href="bkm:bkmProfileCheck" name="bkmProfileCheck"/>
+    </knowledgeRequirement>
+    <literalExpression id="expr_profile_call">
+      <text>bkmProfileCheck(pan, panLow, panHigh, currency, productCurrency, cardLifeMonths, maxLifeMonths, hasStripe, expectedHasStripe, hasChip, expectedHasChip)</text>
+    </literalExpression>
+  </decision>
+
+</definitions>

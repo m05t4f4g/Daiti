@@ -1,0 +1,31 @@
+product: "CASH_LEGAL_140"
+decisions:
+  - id: "OVERLAP-140-001"
+    issue: "همپوشانی/تقدم نامشخص بین ALL_WDR_ALL_DAILY (95) با سقف 2M و SHETAB_WDR_PINPAD_DAILY (41) با سقف 5M"
+    decision: "ALL_WDR_ALL_DAILY سقف تجمعی کلی است؛ سقف 5M کانال PINPAD فقط در صورتی معتبر است که سقف کلی نقض نشود."
+    decidedBy: "product-owner@bank"
+    approvedBy: "risk-committee@bank"
+
+  - id: "OVERLAP-140-002"
+    issue: "هم‌ارزی 500M بین ALL_PUR_ALL_DAILY و چهار محدودیت کانالی PUR"
+    decision: "سقف 500M سقف مشترک/تجمعی همه کانال‌های خرید است؛ محدودیت‌های کانالی نقش تقدم/راهنما دارند و سقف مستقل نیستند."
+    decidedBy: "product-owner@bank"
+    approvedBy: "risk-committee@bank"
+
+  - id: "ANOMALY-140-003"
+    issue: "SHETAB_TSFOUT_SMSINT_DAILY (47) سقف 100M در برابر سایر TSFOUTهای 10M"
+    decision: "مقدار 100M مورد تأیید کسب‌وکار است (سقف ویژه انتقال شتابی از کانال SMSINT)."
+    decidedBy: "product-owner@bank"
+    approvedBy: "compliance@bank"
+
+  - id: "PERIOD-140-004"
+    issue: "SHETAB_WDR_ATM_DAILY_ALT (49) روزانه 30K و SHETAB_WDR_ATM_YEARLY_ALT (50) سالانه 600K"
+    decision: "هر دو فعال هستند؛ سقف سالانه 600K سقف تجمعی است و سقف روزانه 30K محدودیت روزانهٔ ارزی است."
+    decidedBy: "product-owner@bank"
+    approvedBy: "compliance@bank"
+
+  - id: "INACTIVE-140-005"
+    issue: "ردیف‌های 80 (ALL_TSFIN_ALL_FIX)، 83 (ALL_DEP_ALL_FIX)، 90 (GOMROK_PUR_ALL_DAILY) با limflag=N"
+    decision: "این قواعد غیرفعال‌اند و در پوشش تصمیم فعال محسوب نمی‌شوند؛ تا تصمیم بعدی حفظ می‌شوند."
+    decidedBy: "product-owner@bank"
+    approvedBy: "risk-committee@bank"

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://bank.ir/schemas/product.schema.json",
+  "title": "CardProduct",
+  "type": "object",
+  "required": [
+    "productCode", "switchProductId", "name", "category", "customerGroup",
+    "profile", "lifecycle", "eligibility", "authorizationMatrix", "limitRules"
+  ],
+  "properties": {
+    "productCode": { "type": "string" },
+    "switchProductId": { "type": "integer" },
+    "switchCardCat": { "type": "integer" },
+    "specializes": { "type": "string", "description": "SBVR product specialization reference; resolved before DMN" },
+    "inheritanceMode": { "type": "string", "enum": ["merge_with_override", "standalone"], "default": "standalone" },
+    "overrides": { "type": "array", "items": { "type": "string" } },
+    "name": { "type": "string" },
+    "category": { "type": "string" },
+    "customerGroup": { "type": "string" },
+    "cardType": { "type": "string" },
+    "profile": { "$ref": "#/$defs/profile" },
+    "lifecycle": { "$ref": "#/$defs/lifecycle" },
+    "eligibility": { "$ref": "#/$defs/eligibility" },
+    "authorizationMatrix": { "type": "array", "items": { "$ref": "#/$defs/authRule" } },
+    "limitRules": { "type": "array", "items": { "$ref": "limit_rule.schema.json" } },
+    "gapPolicy": { "type": "object" },
+    "crossTableConstraints": { "type": "array" },
+    "regulatory": { "type": "object" }
+  },
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "required": ["panLow", "panHigh", "currency", "cardLifeMonths"],
+      "properties": {
+        "panLow": { "type": "string" },
+        "panHigh": { "type": "string" },
+        "bin": { "type": "string" },
+        "instidPrefix": { "type": "string" },
+        "panLength": { "type": "integer" },
+        "currency": { "type": "integer" },
+        "altCurrency": { "type": "integer" },
+        "cardLifeMonths": { "type": "integer" },
+        "expiryAlertDays": { "type": "integer" },
+        "checkExpiry": { "type": "boolean" },
+        "hasMagneticStripe": { "type": "boolean" },
+        "hasSmartChip": { "type": "boolean" },
+        "maxLinkedAccounts": { "type": "integer" },
+        "allowExtraAccountLink": { "type": "boolean" },
+        "isVirtual": { "type": "boolean" },
+        "hasCardOwner": { "type": "boolean" },
+        "shadowCentralAccount": { "type": "boolean" },
+        "makhanaRequired": { "type": "boolean" }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "initialState": { "type": "string" },
+        "activation": {
+          "type": "object",
+          "properties": {
+            "channel": { "type": "string" },
+            "requiresValidPin": { "type": "boolean" }
+          }
+        },
+        "servicesAllowed": { "type": "object" },
+        "reissueSamePan": { "type": "boolean" },
+        "autoReissue": { "type": "boolean" }
+      }
+    },
+    "eligibility": {
+      "type": "object",
+      "properties": {
+        "ageEnforced": { "type": "boolean" },
+        "minAge": { "type": "integer" },
+        "maxCardsPerCustomer": { "type": "integer" },
+        "fees": { "type": "object" }
+      }
+    },
+    "authRule": {
+      "type": "object",
+      "required": ["terminal", "txn", "decision"],
+      "properties": {
+        "terminal": { "type": "string" },
+        "txn": { "type": "string" },
+        "decision": { "type": "string", "enum": ["ALLOW", "DENY"] }
+      }
+    }
+  }
+}

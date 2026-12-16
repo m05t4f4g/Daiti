@@ -1,0 +1,308 @@
+# رجیستری جایگاه‌های positional جدول param برای محصول 140
+# این فایل قرارداد نگاشت فیزیکی بین فیلدهای کانونیک محصول و ستون/جایگاه‌های جدول param است.
+# مبنای سرصفحه: ردیف سرصفحهٔ param در اسکرین‌شات دادهٔ موجود.
+# توجه: شماره‌گذاری جایگاه‌ها بر اساس سرصفحهٔ مشاهده‌شده است؛ در CI باید با information_schema
+# یا metadata واقعی دیتابیس تطبیق و در صورت اختلاف، این فایل به‌عنوان منبع حقیقت اصلاح شود.
+
+version: "1.0"
+table: param
+rowKey:
+  field: card_cat
+  value: 140
+delimiter: "|"
+headerSource: "observed from param table screenshot (row 140)"
+headerFields:
+  - { slot: 1,   name: bin }
+  - { slot: 2,   name: instid }
+  - { slot: 3,   name: card_cat }
+  - { slot: 4,   name: type_inst }
+  - { slot: 5,   name: track_1 }
+  - { slot: 6,   name: track_2 }
+  - { slot: 7,   name: track_3 }
+  - { slot: 8,   name: trk1_fc }
+  - { slot: 9,   name: trk3_fc }
+  - { slot: 10,  name: country }
+  - { slot: 11,  name: interchange }
+  - { slot: 12,  name: servicecode }
+  - { slot: 13,  name: use1 }
+  - { slot: 14,  name: use2 }
+  - { slot: 15,  name: use3 }
+  - { slot: 16,  name: pan_digits }
+  - { slot: 17,  name: clife }
+  - { slot: 18,  name: grace_pd }
+  - { slot: 19,  name: assign_by }
+  - { slot: 20,  name: cur_seg_no }
+  - { slot: 21,  name: currency }
+  - { slot: 22,  name: altcurrency }
+  - { slot: 23,  name: card_type }
+  - { slot: 24,  name: atm_priv }
+  - { slot: 25,  name: pos_priv }
+  - { slot: 26,  name: lang_code }
+  - { slot: 27,  name: authtype }
+  - { slot: 28,  name: floorauth }
+  - { slot: 29,  name: floorlimit }
+  - { slot: 30,  name: holdflag }
+  - { slot: 31,  name: holdtime }
+  - { slot: 32,  name: holdunit }
+  - { slot: 33,  name: holdtsf }
+  - { slot: 34,  name: posholdtime }
+  - { slot: 35,  name: posholdunit }
+  - { slot: 36,  name: checkexp }
+  - { slot: 37,  name: checkbal }
+  - { slot: 38,  name: rolldaily }
+  - { slot: 39,  name: rollweek }
+  - { slot: 40,  name: rollmonth }
+  - { slot: 41,  name: rollyear }
+  - { slot: 42,  name: rolltime }
+  - { slot: 43,  name: rollcard }
+  - { slot: 44,  name: ctype_desc }
+  - { slot: 45,  name: checkmerchant }
+  - { slot: 46,  name: duplicate_opr }
+  - { slot: 47,  name: track2len }
+  - { slot: 48,  name: shetaballowd }
+  - { slot: 49,  name: depwithlimits }
+  - { slot: 50,  name: pdondepcnttot }
+  - { slot: 51,  name: pdondepminamttot }
+  - { slot: 52,  name: pdondepmaxamttot }
+  - { slot: 53,  name: hasmainaccount }
+  - { slot: 54,  name: hassmartchip }
+  - { slot: 55,  name: hasmagneticstrip }
+  - { slot: 56,  name: smartappcodes }
+  - { slot: 57,  name: defaultpanacct }
+  - { slot: 58,  name: compatibletypes }
+  - { slot: 59,  name: maxaccounts }
+  - { slot: 60,  name: canbeadditional_lop_an }
+  - { slot: 61,  name: hi_pan }
+  - { slot: 62,  name: useoffset }
+  - { slot: 63,  name: maxretries }
+  - { slot: 64,  name: altcurallowed }
+  - { slot: 65,  name: hascustomer }
+  - { slot: 66,  name: product_name }
+  - { slot: 67,  name: checkterminal }
+  - { slot: 68,  name: checkprcodes }
+  - { slot: 69,  name: isvirtual }
+  - { slot: 70,  name: isgenpin2 }
+  - { slot: 71,  name: getamtctrl }
+  - { slot: 72,  name: max_prcount }
+  - { slot: 73,  name: checkshdbill }
+  - { slot: 74,  name: checkshmbill }
+  - { slot: 75,  name: checkorganization }
+  - { slot: 76,  name: chargewithlimit }
+  - { slot: 77,  name: sendtomanal }
+  - { slot: 78,  name: hasseqnumber }
+  - { slot: 79,  name: track2 }
+  - { slot: 80,  name: pin_status }
+  - { slot: 81,  name: pin2status }
+  - { slot: 82,  name: fix1 }
+  - { slot: 83,  name: fix2 }
+  - { slot: 84,  name: len2 }
+  - { slot: 85,  name: checkchargecontrol }
+  - { slot: 86,  name: hascardlimitonage }
+  - { slot: 87,  name: hasacctlimitonage }
+  - { slot: 88,  name: hascustlimitonage }
+  - { slot: 89,  name: hasmisclimitonage }
+  - { slot: 90,  name: checkeffectivedate }
+  - { slot: 91,  name: prcodechecklist }
+  - { slot: 92,  name: hascardowner }
+  - { slot: 93,  name: isnewonline }
+  - { slot: 94,  name: isnewoffline }
+  - { slot: 95,  name: isrenewonline }
+  - { slot: 96,  name: isreuseoldpan }
+  - { slot: 97,  name: checkforeigncustomer }
+  - { slot: 98,  name: isvanityproduct }
+  - { slot: 99,  name: checkmaxadditional }
+  - { slot: 100, name: sendtoxserver }
+  - { slot: 101, name: enableotpusonissue }
+  - { slot: 102, name: switch_offline }
+
+# نگاشت فیلدهای کانونیک محصول به جایگاه‌های فیزیکی param
+fields:
+  profile.bin:
+    slot: 1
+    fieldName: bin
+    type: string
+    transform: direct
+    required: true
+
+  profile.instidPrefix:
+    slot: 2
+    fieldName: instid
+    type: string
+    transform: direct
+    required: true
+
+  switchCardCat:
+    slot: 3
+    fieldName: card_cat
+    type: integer
+    transform: direct
+    required: true
+
+  profile.panLength:
+    slot: 16
+    fieldName: pan_digits
+    type: integer
+    transform: direct
+    required: true
+
+  profile.cardLifeMonths:
+    slot: 17
+    fieldName: clife
+    type: integer
+    transform: direct
+    required: true
+
+  profile.expiryAlertDays:
+    slot: 18
+    fieldName: grace_pd
+    type: integer
+    transform: direct
+    required: true
+
+  profile.currency:
+    slot: 21
+    fieldName: currency
+    type: integer
+    transform: direct
+    required: true
+
+  profile.altCurrency:
+    slot: 22
+    fieldName: altcurrency
+    type: integer
+    transform: direct
+
+  cardType:
+    slot: 23
+    fieldName: card_type
+    type: string
+    transform: direct
+    required: true
+
+  profile.checkExpiry:
+    slot: 36
+    fieldName: checkexp
+    type: boolean
+    transform: bool_to_YN
+
+  profile.hasSmartChip:
+    slot: 54
+    fieldName: hassmartchip
+    type: boolean
+    transform: bool_to_YN
+
+  profile.hasMagneticStripe:
+    slot: 55
+    fieldName: hasmagneticstrip
+    type: boolean
+    transform: bool_to_YN
+
+  profile.maxLinkedAccounts:
+    slot: 59
+    fieldName: maxaccounts
+    type: integer
+    transform: direct
+
+  profile.allowExtraAccountLink:
+    slot: 60
+    fieldName: canbeadditional_lop_an
+    type: boolean
+    transform: bool_to_YN
+
+  profile.isVirtual:
+    slot: 69
+    fieldName: isvirtual
+    type: boolean
+    transform: bool_to_YN
+
+  profile.hasCardOwner:
+    slot: 92
+    fieldName: hascustomer
+    type: boolean
+    transform: bool_to_YN
+    note: "در سرصفحهٔ مشاهده‌شده هم hascustomer و هم hascardowner وجود دارد؛ برای مالکیت مشتری از hascustomer استفاده می‌شود و hascardowner برای پرچم مالکیت کارت نگه داشته می‌شود."
+
+  lifecycle.autoReissue:
+    slot: 95
+    fieldName: isrenewonline
+    type: boolean
+    transform: bool_to_YN
+
+  lifecycle.reissueSamePan:
+    slot: 96
+    fieldName: isreuseoldpan
+    type: boolean
+    transform: bool_to_YN
+
+  profile.shadowCentralAccount:
+    slot: null
+    fieldName: isshadowcentral
+    type: boolean
+    transform: bool_to_YN
+    confidence: "inferred"
+    note: "در سرصفحهٔ مشاهده‌شده فیلد صریح isshadowcentral دیده نشد؛ کاندیدها: hasmainaccount (slot 53) یا فیلدی خارج از قطعهٔ مشاهده‌شده. در CI باید با metadata دیتابیس تأیید شود."
+
+  profile.makhanaRequired:
+    slot: null
+    fieldName: makhana_req
+    type: boolean
+    transform: bool_to_YN
+    confidence: "inferred"
+    note: "فیلد مکنا در قطعهٔ مشاهده‌شدهٔ param صریح نیست؛ در صورت وجود ستون اختصاصی، slot آن ثبت شود."
+
+# فیلدهای مشتق‌شده (بدون جایگاه فیزیکی مستقیم)
+derivedTargets:
+  pan_range_low:
+    rule: "instid + pad('0', pan_digits - length(instid))"
+    sources: [profile.instidPrefix, profile.panLength]
+    outputType: string
+    exampleFor140: "6037998800000000"
+
+  pan_range_high:
+    rule: "instid + pad('9', pan_digits - length(instid))"
+    sources: [profile.instidPrefix, profile.panLength]
+    outputType: string
+    exampleFor140: "6037998899999999"
+
+# فیلدهای آینه/منسوخ: در param وجود دارند اما منبع حقیقت سقف‌ها param_limit است
+deprecatedMirrorFields:
+  - { slot: 29, name: floorlimit,  note: "آینهٔ سقف؛ منبع حقیقت param_limit" }
+  - { slot: 38, name: rolldaily,   note: "آینهٔ دورهٔ روزانه؛ منبع حقیقت param_limit" }
+  - { slot: 39, name: rollweek,    note: "آینهٔ دورهٔ هفتگی؛ منبع حقیقت param_limit" }
+  - { slot: 40, name: rollmonth,   note: "آینهٔ دورهٔ ماهانه؛ منبع حقیقت param_limit" }
+  - { slot: 41, name: rollyear,    note: "آینهٔ دورهٔ سالانه؛ منبع حقیقت param_limit" }
+  - { slot: 42, name: rolltime,    note: "آینهٔ شمارنده/زمان؛ منبع حقیقت param_limit" }
+  - { slot: 43, name: rollcard,    note: "آینهٔ محدودیت کارت؛ منبع حقیقت param_limit" }
+  - { slot: 50, name: pdondepcnttot,     note: "آینهٔ سقف تعداد واریز؛ منبع حقیقت param_limit" }
+  - { slot: 51, name: pdondepminamttot,  note: "آینهٔ حداقل مبلغ واریز؛ منبع حقیقت param_limit" }
+  - { slot: 52, name: pdondepmaxamttot,  note: "آینهٔ حداکثر مبلغ واریز؛ منبع حقیقت param_limit" }
+
+# مقادیر مشاهده‌شدهٔ محصول 140 در ردیف param برای تطبیق سریع
+observedValues140:
+  bin: "603799"
+  instid: "60379988"
+  card_cat: "140"
+  pan_digits: "16"
+  clife: "60"
+  grace_pd: "60"
+  currency: "364"
+  altcurrency: "1"
+  card_type: "BANK"
+  checkexp: "Y"
+  hassmartchip: "N"
+  hasmagneticstrip: "Y"
+  maxaccounts: "1"
+  canbeadditional_lop_an: "N"
+  isvirtual: "N"
+  hascustomer: "Y"
+  isrenewonline: "Y"
+  isreuseoldpan: "Y"
+  note: "این مقادیر از ردیف نمونهٔ 140 در اسکرین‌شات param استخراج شده‌اند و مبنای smoke-test نگاشت هستند."
+
+# قواعد اعتبارسنجی رجیستری
+validation:
+  - "هر slot در fields باید با نام fieldName در headerFields هم‌خوان باشد."
+  - "فیلدهای derivedTargets نباید slot فیزیکی داشته باشند."
+  - "فیلدهای deprecatedMirrorFields نباید به‌عنوان منبع حقیقت در mapping_contract استفاده شوند."
+  - "در CI، headerFields باید با information_schema.columns یا metadata جدول param تطبیق داده شود."
+  - "مقادیر observedValues140 باید با خروجی transform روی resolvedProduct-140 برابر باشند."

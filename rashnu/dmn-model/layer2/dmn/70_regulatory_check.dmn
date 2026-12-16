@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/"
+             xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
+             id="regulatory_check"
+             name="Regulatory Check"
+             namespace="http://bank.ir/dmn/regulatory/v1">
+
+  <decision id="regulatoryCheck" name="Regulatory Check">
+    <decisionTable id="dt_regulatory" hitPolicy="PRIORITY">
+      <input id="in_daily_cap" label="dailyCap"><inputExpression typeRef="number"><text>dailyCap</text></inputExpression></input>
+      <input id="in_cbi_daily" label="cbiDailyCap"><inputExpression typeRef="number"><text>cbiDailyCap</text></inputExpression></input>
+      <input id="in_pos_cap" label="posCap"><inputExpression typeRef="number"><text>posCap</text></inputExpression></input>
+      <input id="in_shaparak_pos" label="shaparakPosCap"><inputExpression typeRef="number"><text>shaparakPosCap</text></inputExpression></input>
+      <input id="in_online_cap" label="onlineCap"><inputExpression typeRef="number"><text>onlineCap</text></inputExpression></input>
+      <input id="in_shaparak_online" label="shaparakOnlineCap"><inputExpression typeRef="number"><text>shaparakOnlineCap</text></inputExpression></input>
+      <input id="in_static_pin" label="staticPinCap"><inputExpression typeRef="number"><text>staticPinCap</text></inputExpression></input>
+      <input id="in_age" label="age"><inputExpression typeRef="number"><text>age</text></inputExpression></input>
+      <input id="in_min_age" label="minAge"><inputExpression typeRef="number"><text>minAge</text></inputExpression></input>
+      <input id="in_shahab_req" label="shahabRequired"><inputExpression typeRef="boolean"><text>shahabRequired</text></inputExpression></input>
+      <input id="in_shahab_ver" label="shahabVerified"><inputExpression typeRef="boolean"><text>shahabVerified</text></inputExpression></input>
+      <output id="out_status" name="status" typeRef="string"/>
+      <output id="out_reason" name="reason" typeRef="string"/>
+
+      <rule id="r_cbi_daily">
+        <inputEntry><text>&gt; cbiDailyCap</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"VIOLATION"</text></outputEntry>
+        <outputEntry><text>"CBI_DAILY_CAP"</text></outputEntry>
+      </rule>
+      <rule id="r_shaparak_pos">
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>&gt; shaparakPosCap</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"VIOLATION"</text></outputEntry>
+        <outputEntry><text>"SHAPARAK_POS_CAP"</text></outputEntry>
+      </rule>
+      <rule id="r_shaparak_online">
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>&gt; shaparakOnlineCap</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"VIOLATION"</text></outputEntry>
+        <outputEntry><text>"SHAPARAK_ONLINE_CAP"</text></outputEntry>
+      </rule>
+      <rule id="r_static_pin">
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>&gt; 500000</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"VIOLATION"</text></outputEntry>
+        <outputEntry><text>"STATIC_PIN_CAP"</text></outputEntry>
+      </rule>
+      <rule id="r_min_age">
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>&lt; minAge</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"VIOLATION"</text></outputEntry>
+        <outputEntry><text>"MIN_AGE"</text></outputEntry>
+      </rule>
+      <rule id="r_shahab">
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>true</text></inputEntry>
+        <inputEntry><text>false</text></inputEntry>
+        <outputEntry><text>"VIOLATION"</text></outputEntry>
+        <outputEntry><text>"SHAHAB_REQUIRED"</text></outputEntry>
+      </rule>
+      <rule id="r_pass">
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"PASS"</text></outputEntry>
+        <outputEntry><text>""</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+
+</definitions>

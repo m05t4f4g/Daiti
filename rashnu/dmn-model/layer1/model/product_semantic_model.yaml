@@ -1,0 +1,151 @@
+# Canonical Product Semantic Model
+# توجه: این فایل یک قرارداد داخلی مبتنی بر SBVR است و استاندارد OMG نیست.
+# وراثت در این مدل با رابطهٔ specializes بیان می‌شود و پیش از ارزیابی DMN
+# به ورودی concrete هر محصول حل می‌شود. DMN 1.5 وراثت کلاسی ندارد.
+modelVersion: "1.1"
+namespace: "http://bank.ir/canonical/product"
+groundedIn: "SBVR 1.5"
+
+concepts:
+  CardProduct:
+    abstract: true
+    properties:
+      productCode: { type: string, required: true }
+      switchProductId: { type: integer, required: true }
+      name: { type: string, required: true }
+      category: { type: string, required: true }
+      customerGroup: { type: string, required: true }
+      profile: { type: ProductProfile, required: true }
+      lifecycle: { type: LifecyclePolicy, required: true }
+      eligibility: { type: EligibilityPolicy, required: true }
+      authorizationMatrix: { type: "AuthorizationRule[]", required: true }
+      limitRules: { type: "LimitRule[]", required: true }
+      gapPolicy: { type: GapPolicy, required: false }
+      crossTableConstraints: { type: "CrossConstraint[]", required: false }
+
+  DebitCardProduct:
+    specializes: CardProduct
+    abstract: true
+    defaults:
+      category: "DEBIT_CASH"
+      cardType: "BANK"
+      currency: 364
+      altCurrency: 1
+      cardLifeMonths: 60
+      initialCardState: "W"
+      activationChannel: "PINPAD"
+      requiresValidPin: true
+      hasMagneticStripe: true
+      hasSmartChip: false
+
+  CashRetail100:
+    specializes: DebitCardProduct
+    concreteProduct: true
+    identity:
+      productCode: "CASH_RETAIL_100"
+      switchProductId: 100
+      switchCardCat: 100
+    properties:
+      name: "کارت برداشت ریالی شخص حقیقی"
+      category: "DEBIT_CASH"
+      customerGroup: "INDIVIDUAL"
+      cardType: "BANK"
+      profile:
+        panLow: "6037991000000000"
+        panHigh: "6037991099999999"
+        bin: "603799"
+        instidPrefix: "60379910"
+        panLength: 16
+        currency: 364
+        altCurrency: 1
+        cardLifeMonths: 60
+        expiryAlertDays: 60
+        checkExpiry: true
+        hasMagneticStripe: true
+        hasSmartChip: false
+        maxLinkedAccounts: 1
+        allowExtraAccountLink: false
+        isVirtual: false
+        hasCardOwner: true
+        shadowCentralAccount: false
+        makhanaRequired: false
+      eligibility:
+        ageEnforced: true
+        minAge: 18
+        maxCardsPerCustomer: 1
+        fees: { issue: 0, renewal: 0, replacement: 0, reissue: 0, cashCollection: false }
+      lifecycle:
+        initialState: "W"
+        activation: { channel: "PINPAD", requiresValidPin: true }
+        servicesAllowed:
+          issue: true
+          connect: true
+          disconnect: true
+          inquiry: true
+          reissue: true
+          blockUnblock: true
+          pinManagement: true
+          updateInfo: true
+          cancel: true
+        reissueSamePan: true
+        autoReissue: false
+
+  CashLegal140:
+    specializes: CashRetail100
+    concreteProduct: true
+    inheritanceMode: "merge_with_override"
+    identity:
+      productCode: "CASH_LEGAL_140"
+      switchProductId: 140
+      switchCardCat: 140
+    properties:
+      name: "کارت برداشت ریالی شخص حقوقی"
+      customerGroup: "LEGAL"
+      profile:
+        panLow: "6037998800000000"
+        panHigh: "6037998899999999"
+        bin: "603799"
+        instidPrefix: "60379988"
+        panLength: 16
+        currency: 364
+        altCurrency: 1
+        cardLifeMonths: 60
+        expiryAlertDays: 60
+        checkExpiry: true
+        hasMagneticStripe: true
+        hasSmartChip: false
+        maxLinkedAccounts: 1
+        allowExtraAccountLink: false
+        isVirtual: false
+        hasCardOwner: true
+        shadowCentralAccount: true
+        makhanaRequired: false
+      eligibility:
+        ageEnforced: false
+        minAge: 0
+        maxCardsPerCustomer: 1
+        fees: { issue: 0, renewal: 0, replacement: 0, reissue: 0, cashCollection: false }
+    overrides:
+      - path: "/name"
+      - path: "/customerGroup"
+      - path: "/profile/panLow"
+      - path: "/profile/panHigh"
+      - path: "/profile/instidPrefix"
+      - path: "/profile/shadowCentralAccount"
+      - path: "/eligibility/ageEnforced"
+      - path: "/eligibility/minAge"
+      - path: "/authorizationMatrix"
+      - path: "/limitRules"
+
+specializationFacts:
+  - { specific: "CashRetail100", general: "DebitCardProduct" }
+  - { specific: "CashLegal140", general: "CashRetail100" }
+
+inheritanceSemantics:
+  scalarProperties: "override if declared in overrides; otherwise inherit"
+  objectProperties: "deep merge by key; overridden leaves replace"
+  collectionsByKey:
+    authorizationMatrix: "replace by key (terminal, txn)"
+    limitRules: "replace/merge by key limitId/ruleId; rules not mentioned remain inherited unless overridden"
+  explicitOverrideRequired: true
+  cycleDetection: true

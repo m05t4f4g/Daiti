@@ -1,0 +1,98 @@
+# رجیستری کدها و واژگان کنترل‌شده
+version: "1.0"
+
+terminalTypes:
+  ATM_LOCAL: "ATM محلی"
+  ATM_SHETAB: "ATM شتابی"
+  KIOSK_LOCAL: "Kiosk محلی"
+  KIOSK_SHETAB: "Kiosk شتابی"
+  PINPAD_LOCAL: "Pinpad محلی"
+  PINPAD_SHETAB: "Pinpad شتابی"
+  INTERNET_LOCAL: "اینترنت‌بانک محلی"
+  INTERNET_SHETAB: "اینترنت‌بانک شتابی"
+  MOBILE_LOCAL: "همراه‌بانک محلی"
+  MOBILE_SHETAB: "همراه‌بانک شتابی"
+  POS: "POS"
+  POS_INTERNET: "POS&Internet"
+  ALL: "همه کانال‌ها"
+
+transactionTypes:
+  WITHDRAWAL: "برداشت"
+  PURCHASE: "خرید"
+  TRANSFER_OUT_LOCAL: "انتقال خروجی محلی"
+  TRANSFER_OUT_SHETAB: "انتقال خروجی شتابی"
+  TRANSFER_TO_SHETAB: "انتقال به کارت شتابی"
+  TRANSFER_FROM_SHETAB: "انتقال از کارت شتابی"
+  DEPOSIT: "واریز"
+  CHARGE: "شارژ/کارمزد"
+  BALANCE_INQUIRY: "استعلام موجودی/صورتحساب"
+  FIXPIN: "مدیریت/تثبیت رمز"
+  TICKET: "خرید بلیت"
+  REISSUE: "صدور مجدد"
+  CANCEL: "ابطال"
+  BLOCK: "مسدودی"
+  UNBLOCK: "رفع مسدودی"
+  ACTIVATE: "فعال‌سازی"
+  PIN_MANAGEMENT: "مدیریت رمز"
+  UPDATE_INFO: "به‌روزرسانی مشخصات"
+
+periods:
+  D: "DAILY"
+  M: "MONTHLY"
+  Y: "YEARLY"
+  P: "FIXED"
+
+scopes:
+  ALL: "همه کانال‌ها/عمومی"
+  LOCAL: "محلی"
+  SHETAB: "شتابی"
+  GOMROK: "گمرکی"
+  EXACT: "دقیق"
+
+currencyKinds:
+  MAIN: "ارز اصلی"
+  ALT: "ارز جایگزین"
+
+cardStates:
+  W: "غیرفعال/در انتظار فعال‌سازی"
+  A: "فعال"
+  B: "مسدود"
+  C: "باطل"
+  E: "منقضی"
+  R: "رد/معلق"
+  P: "در حال پردازش/صدور"
+  M: "مسدود موقت"
+  H: "نگهداری"
+
+lifecycleActions:
+  ACTIVATE: "فعال‌سازی"
+  CANCEL: "ابطال"
+  BLOCK: "مسدودی"
+  UNBLOCK: "رفع مسدودی"
+  REISSUE: "صدور مجدد"
+  RELATED: "اقدام مرتبط"
+  INQUIRY: "استعلام"
+  PIN: "مدیریت رمز"
+  UPDATE: "به‌روزرسانی"
+  CONNECT: "ارتباط حساب"
+  DISCONNECT: "قطع ارتباط حساب"
+
+customerGroups:
+  INDIVIDUAL: "شخص حقیقی"
+  LEGAL: "شخص حقوقی"
+  GOVERNMENT: "دولتی"
+  CORPORATE: "شرکتی"
+
+cardCategories:
+  DEBIT_CASH: "نقدی"
+  CREDIT: "اعتباری"
+  GIFT: "هدیه"
+  LEGAL_DEBIT: "برداشت حقوقی"
+
+sentinels:
+  UNLIMITED_COUNT: -1
+  UNLIMITED_AMOUNT: -1.0
+  NOT_APPLICABLE: -1.0
+  ZERO_MIN_TOTAL: 0.0
+  ACTIVE: "Y"
+  INACTIVE: "N"

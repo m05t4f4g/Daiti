@@ -1,0 +1,33 @@
+product: "CASH_LEGAL_140"
+switchProductId: 140
+registry:
+  - { limitId: 88, ruleId: "140-88-ALL-PUR-ALL-DAILY", name: "ALL_PUR_ALL_DAILY" }
+  - { limitId: 12, ruleId: "140-12-LOCAL-TSFOUT-PINPAD-DAILY", name: "LOCAL_TSFOUT_PINPAD_DAILY" }
+  - { limitId: 47, ruleId: "140-47-SHETAB-TSFOUT-SMSINT-DAILY", name: "SHETAB_TSFOUT_SMSINT_DAILY" }
+  - { limitId: 89, ruleId: "140-89-ALL-FIXPIN-DAILY", name: "ALL_ALL_ALL_FIXPIN" }
+  - { limitId: 80, ruleId: "140-80-ALL-TSFIN-FIX", name: "ALL_TSFIN_ALL_FIX" }
+  - { limitId: 40, ruleId: "140-40-SHETAB-WDR-ATM-DAILY", name: "SHETAB_WDR_ATM_DAILY" }
+  - { limitId: 43, ruleId: "140-43-SHETAB-TSFOUT-PINPAD-DAILY", name: "SHETAB_TSFOUT_PINPAD_DAILY" }
+  - { limitId: 11, ruleId: "140-11-LOCAL-TSFOUT-ATM-DAILY", name: "LOCAL_TSFOUT_ATM_DAILY" }
+  - { limitId: 41, ruleId: "140-41-SHETAB-WDR-PINPAD-DAILY", name: "SHETAB_WDR_PINPAD_DAILY" }
+  - { limitId: 44, ruleId: "140-44-SHETAB-TSFOUT-INF-DAILY", name: "SHETAB_TSFOUT_INF_DAILY" }
+  - { limitId: 13, ruleId: "140-13-LOCAL-TSFOUT-INT-DAILY", name: "LOCAL_TSFOUT_INT_DAILY" }
+  - { limitId: 84, ruleId: "140-84-ALL-PUR-POS-DAILY", name: "ALL_PUR_POS_DAILY" }
+  - { limitId: 93, ruleId: "140-93-ALL-CHARGE-ALL-DAILY", name: "ALL_CHARGE_ALL_DAILY" }
+  - { limitId: 10, ruleId: "140-10-LOCAL-WDR-ATM-DAILY", name: "LOCAL_WDR_ATM_DAILY" }
+  - { limitId: 83, ruleId: "140-83-ALL-DEP-FIX", name: "ALL_DEP_ALL_FIX" }
+  - { limitId: 48, ruleId: "140-48-SHETAB-CHARGE-ALL-MONTHLY", name: "SHETAB_CHARGE_ALL_MONTHLY" }
+  - { limitId: 42, ruleId: "140-42-SHETAB-TSFOUT-ATM-DAILY", name: "SHETAB_TSFOUT_ATM_DAILY" }
+  - { limitId: 46, ruleId: "140-46-SHETAB-CHARGE-ALL-DAILY", name: "SHETAB_CHARGE_ALL_DAILY" }
+  - { limitId: 49, ruleId: "140-49-SHETAB-WDR-ATM-DAILY-ALT", name: "SHETAB_WDR_ATM_DAILY_ALT" }
+  - { limitId: 17, ruleId: "140-17-LOCAL-TICKET-ATM-DAILY", name: "LOCAL_TICKET_ATM_DAILY" }
+  - { limitId: 15, ruleId: "140-15-LOCAL-TSFOUT-SMSINT-DAILY", name: "LOCAL_TSFOUT_SMSINT_DAILY" }
+  - { limitId: 14, ruleId: "140-14-LOCAL-TSFOUT-SMS-DAILY", name: "LOCAL_TSFOUT_SMS_DAILY" }
+  - { limitId: 85, ruleId: "140-85-ALL-PUR-INT-DAILY", name: "ALL_PUR_INT_DAILY" }
+  - { limitId: 87, ruleId: "140-87-ALL-PUR-SMS-DAILY", name: "ALL_PUR_SMS_DAILY" }
+  - { limitId: 16, ruleId: "140-16-LOCAL-TSFOUT-INF-DAILY", name: "LOCAL_TSFOUT_INF_DAILY" }
+  - { limitId: 91, ruleId: "140-91-LOCAL-DEP-PINPADINF-DAILY", name: "LOCAL_DEP_PINPADINF_DAILY" }
+  - { limitId: 50, ruleId: "140-50-SHETAB-WDR-ATM-YEARLY-ALT", name: "SHETAB_WDR_ATM_YEARLY_ALT" }
+  - { limitId: 90, ruleId: "140-90-GOMROK-PUR-ALL-DAILY", name: "GOMROK_PUR_ALL_DAILY" }
+  - { limitId: 86, ruleId: "140-86-ALL-PUR-INF-DAILY", name: "ALL_PUR_INF_DAILY" }
+  - { limitId: 95, ruleId: "140-95-ALL-WDR-ALL-DAILY", name: "ALL_WDR_ALL_DAILY" }

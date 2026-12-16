@@ -1,0 +1,80 @@
+productCode: "CASH_RETAIL_100"
+switchProductId: 100
+switchCardCat: 100
+specializes: "DebitCardProduct"
+inheritanceMode: "standalone"
+overrides: []
+name: "کارت برداشت ریالی شخص حقیقی"
+category: "DEBIT_CASH"
+customerGroup: "INDIVIDUAL"
+cardType: "BANK"
+
+profile:
+  panLow: "6037991000000000"
+  panHigh: "6037991099999999"
+  bin: "603799"
+  instidPrefix: "60379910"
+  panLength: 16
+  currency: 364
+  altCurrency: 1
+  cardLifeMonths: 60
+  expiryAlertDays: 60
+  checkExpiry: true
+  hasMagneticStripe: true
+  hasSmartChip: false
+  maxLinkedAccounts: 1
+  allowExtraAccountLink: false
+  isVirtual: false
+  hasCardOwner: true
+  shadowCentralAccount: false
+  makhanaRequired: false
+
+lifecycle:
+  initialState: "W"
+  activation:
+    channel: "PINPAD"
+    requiresValidPin: true
+  servicesAllowed:
+    issue: true
+    connect: true
+    disconnect: true
+    inquiry: true
+    reissue: true
+    blockUnblock: true
+    pinManagement: true
+    updateInfo: true
+    cancel: true
+  reissueSamePan: true
+  autoReissue: false
+
+eligibility:
+  ageEnforced: true
+  minAge: 18
+  maxCardsPerCustomer: 1
+  fees:
+    issue: 0
+    renewal: 0
+    replacement: 0
+    reissue: 0
+    cashCollection: false
+
+authorizationMatrix:
+  - { terminal: "ATM_LOCAL", txn: "WITHDRAWAL", decision: "ALLOW" }
+  - { terminal: "ATM_LOCAL", txn: "PURCHASE", decision: "DENY" }
+  - { terminal: "ATM_SHETAB", txn: "WITHDRAWAL", decision: "ALLOW" }
+  - { terminal: "PINPAD_LOCAL", txn: "PURCHASE", decision: "ALLOW" }
+  - { terminal: "PINPAD_SHETAB", txn: "PURCHASE", decision: "ALLOW" }
+  - { terminal: "POS", txn: "PURCHASE", decision: "ALLOW" }
+  - { terminal: "POS", txn: "WITHDRAWAL", decision: "DENY" }
+  - { terminal: "INTERNET_LOCAL", txn: "PURCHASE", decision: "ALLOW" }
+  - { terminal: "MOBILE_LOCAL", txn: "PURCHASE", decision: "ALLOW" }
+  - { terminal: "ALL", txn: "BALANCE_INQUIRY", decision: "ALLOW" }
+
+limitRules:
+  - { ruleId: "100-ALL-PUR-ALL-DAILY", limitId: 1100, scope: "ALL", txnType: "PURCHASE", channel: "ALL", period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 400000000, minTotal: "NONE", active: true, isDefault: true }
+  - { ruleId: "100-ALL-WDR-ALL-DAILY", limitId: 1101, scope: "ALL", txnType: "WITHDRAWAL", channel: "ALL", period: "D", currencyKind: "MAIN", capPerTxn: 20000000, capCount: 10, capTotal: 20000000, minTotal: "NONE", active: true, isDefault: true }
+
+gapPolicy:
+  allowed: false
+  fallbackRequired: true
+  defaultDecision: "DENY"

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/"
+             xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
+             id="authorization_matrix"
+             name="Authorization Matrix"
+             namespace="http://bank.ir/dmn/authorization/v1">
+
+  <decision id="authorizationDecision" name="Authorization Decision">
+    <decisionTable id="dt_authorization" hitPolicy="PRIORITY">
+      <input id="in_terminal" label="terminalType"><inputExpression typeRef="string"><text>terminalType</text></inputExpression></input>
+      <input id="in_txn" label="txnType"><inputExpression typeRef="string"><text>txnType</text></inputExpression></input>
+      <output id="out_decision" name="decision" typeRef="string"/>
+      <output id="out_reason" name="reason" typeRef="string"/>
+
+      <rule id="r_atm_local_wdr_allow">
+        <inputEntry><text>"ATM_LOCAL"</text></inputEntry>
+        <inputEntry><text>"WITHDRAWAL"</text></inputEntry>
+        <outputEntry><text>"ALLOW"</text></outputEntry>
+        <outputEntry><text>""</text></outputEntry>
+      </rule>
+      <rule id="r_atm_local_pur_deny">
+        <inputEntry><text>"ATM_LOCAL"</text></inputEntry>
+        <inputEntry><text>"PURCHASE"</text></inputEntry>
+        <outputEntry><text>"DENY"</text></outputEntry>
+        <outputEntry><text>"TERMINAL_TXN_NOT_ALLOWED"</text></outputEntry>
+      </rule>
+      <rule id="r_atm_shetab_wdr_allow">
+        <inputEntry><text>"ATM_SHETAB"</text></inputEntry>
+        <inputEntry><text>"WITHDRAWAL"</text></inputEntry>
+        <outputEntry><text>"ALLOW"</text></outputEntry>
+        <outputEntry><text>""</text></outputEntry>
+      </rule>
+      <rule id="r_pinpad_local_pur_allow">
+        <inputEntry><text>"PINPAD_LOCAL"</text></inputEntry>
+        <inputEntry><text>"PURCHASE"</text></inputEntry>
+        <outputEntry><text>"ALLOW"</text></outputEntry>
+        <outputEntry><text>""</text></outputEntry>
+      </rule>
+      <rule id="r_pinpad_shetab_pur_allow">
+        <inputEntry><text>"PINPAD_SHETAB"</text></inputEntry>
+        <inputEntry><text>"PURCHASE"</text></inputEntry>
+        <outputEntry><text>"ALLOW"</text></outputEntry>
+        <outputEntry><text>""</text></outputEntry>
+      </rule>
+      <rule id="r_pos_pur_allow">
+        <inputEntry><text>"POS"</text></inputEntry>
+        <inputEntry><text>"PURCHASE"</text></inputEntry>
+        <outputEntry><text>"ALLOW"</text></outputEntry>
+        <outputEntry><text>""</text></outputEntry>
+      </rule>
+      <rule id="r_pos_wdr_deny">
+        <inputEntry><text>"POS"</text></inputEntry>
+        <inputEntry><text>"WITHDRAWAL"</text></inputEntry>
+        <outputEntry><text>"DENY"</text></outputEntry>
+        <outputEntry><text>"TERMINAL_TXN_NOT_ALLOWED"</text></outputEntry>
+      </rule>
+      <rule id="r_internet_pur_allow">
+        <inputEntry><text>"INTERNET_LOCAL"</text></inputEntry>
+        <inputEntry><text>"PURCHASE"</text></inputEntry>
+        <outputEntry><text>"ALLOW"</text></outputEntry>
+        <outputEntry><text>""</text></outputEntry>
+      </rule>
+      <rule id="r_mobile_pur_allow">
+        <inputEntry><text>"MOBILE_LOCAL"</text></inputEntry>
+        <inputEntry><text>"PURCHASE"</text></inputEntry>
+        <outputEntry><text>"ALLOW"</text></outputEntry>
+        <outputEntry><text>""</text></outputEntry>
+      </rule>
+      <rule id="r_all_inquiry_allow">
+        <inputEntry><text>"ALL"</text></inputEntry>
+        <inputEntry><text>"BALANCE_INQUIRY"</text></inputEntry>
+        <outputEntry><text>"ALLOW"</text></outputEntry>
+        <outputEntry><text>""</text></outputEntry>
+      </rule>
+      <rule id="r_default_deny">
+        <inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"DENY"</text></outputEntry>
+        <outputEntry><text>"NOT_IN_AUTHORIZATION_MATRIX"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+
+</definitions>

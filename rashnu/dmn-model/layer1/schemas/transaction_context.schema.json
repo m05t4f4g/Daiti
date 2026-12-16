@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://bank.ir/schemas/transaction_context.schema.json",
+  "title": "TransactionContext",
+  "type": "object",
+  "required": ["productCode", "terminalType", "txnType", "amount", "currency"],
+  "properties": {
+    "productCode": { "type": "string" },
+    "switchProductId": { "type": "integer" },
+    "terminalType": { "type": "string" },
+    "txnType": { "type": "string" },
+    "amount": { "type": "number" },
+    "currency": { "type": "integer" },
+    "currencyKind": { "type": "string", "enum": ["MAIN", "ALT"] },
+    "channelAction": { "type": "string" },
+    "channel": { "type": "string" },
+    "currentState": { "type": "string" },
+    "pinValid": { "type": "boolean" },
+    "customerGroup": { "type": "string" },
+    "customerAge": { "type": "integer" },
+    "existingCardCount": { "type": "integer" },
+    "accumulatedCount": { "type": "integer" },
+    "accumulatedTotal": { "type": "number" },
+    "shahabVerified": { "type": "boolean" }
+  }
+}

@@ -1,0 +1,166 @@
+# SBVR 1.5 — واژه‌نامهٔ کانونیک محصول کارت
+version: "1.1"
+namespace: "http://bank.ir/sbvr/card-product"
+language: "fa-IR"
+
+concepts:
+  CardProduct:
+    definition: "محصول کارتی که از منظر کسب‌وکار تعریف می‌شود و شامل پروفایل، چرخه حیات، شرایط مشتری، مجوزها و محدودیت‌هاست."
+    synonyms: ["محصول کارت", "Card Product"]
+    canonicalType: "object"
+
+  DebitCardProduct:
+    definition: "مفهوم عمومی محصول کارت برداشت (نقدی) که ویژگی‌های مشترک محصولات نقدی را تعریف می‌کند."
+    canonicalType: "abstract concept"
+
+  CashRetail100:
+    definition: "کارت برداشت ریالی شخص حقیقی؛ محصول پایهٔ خانوادهٔ نقدی در این دامنه."
+    canonicalType: "specific concept"
+
+  CashLegal140:
+    definition: "کارت برداشت ریالی شخص حقوقی؛ محصول مشتق‌شده از محصول پایهٔ ۱۰۰ با override در گروه مشتری، بازه PAN و پارامترهای حقوقی."
+    canonicalType: "specific concept"
+
+  ProductProfile:
+    definition: "مشخصات پایه و نسبتاً ثابت محصول شامل بازه PAN، عمر کارت، ارز، فناوری کارت و قواعد حساب متصل."
+    canonicalType: "object"
+
+  PanRange:
+    definition: "بازهٔ مجاز شماره کارت (PAN) شامل حد پایین و حد بالا و طول PAN."
+    canonicalType: "object"
+
+  CardLife:
+    definition: "طول عمر کارت بر حسب ماه و قواعد هشدار/کنترل انقضا."
+    canonicalType: "object"
+
+  Currency:
+    definition: "ارز پیش‌فرض یا جایگزین محصول با کد استاندارد."
+    canonicalType: "string"
+
+  CardTechnology:
+    definition: "فناوری فیزیکی کارت: نوار مغناطیسی، چیپ هوشمند، بدون تماس."
+    canonicalType: "object"
+
+  LifecycleState:
+    definition: "وضعیت کارت در چرخه حیات صدور و استفاده."
+    canonicalType: "enum"
+
+  LifecycleAction:
+    definition: "اقدام یا سرویس قابل انجام روی کارت یا در کانال مدیریت."
+    canonicalType: "enum"
+
+  Channel:
+    definition: "کانال یا پایانهٔ انجام درخواست یا تراکنش."
+    canonicalType: "enum"
+
+  TerminalType:
+    definition: "نوع پایانهٔ فیزیکی یا منطقی که تراکنش از آن انجام می‌شود."
+    canonicalType: "enum"
+
+  TransactionType:
+    definition: "نوع تراکنش مالی یا غیرمالی."
+    canonicalType: "enum"
+
+  CustomerGroup:
+    definition: "گروه مشتری هدف محصول: حقیقی، حقوقی، دولتی، شرکتی."
+    canonicalType: "enum"
+
+  Eligibility:
+    definition: "شرایط واجدبودن مشتری برای دریافت یا استفاده از محصول."
+    canonicalType: "object"
+
+  AuthorizationMatrix:
+    definition: "ماتریس مجوز انجام تراکنش بر اساس پایانه و نوع تراکنش."
+    canonicalType: "object"
+
+  LimitRule:
+    definition: "قاعدهٔ محدودیت کمی شامل دامنه، نوع تراکنش، کانال، دوره، ارز و سقف‌ها."
+    canonicalType: "object"
+
+  LimitScope:
+    definition: "دامنهٔ اعمال قاعده: عمومی، محلی، شتابی، گمرکی یا دقیق."
+    canonicalType: "enum"
+
+  Period:
+    definition: "دورهٔ زمانی اعمال محدودیت: روزانه، ماهانه، سالانه، ثابت."
+    canonicalType: "enum"
+
+  CurrencyKind:
+    definition: "نوع ارز محدودیت: ارز اصلی یا ارز جایگزین."
+    canonicalType: "enum"
+
+  CapPerTxn:
+    definition: "حداکثر مبلغ مجاز در یک تراکنش."
+    canonicalType: "number"
+
+  CapCount:
+    definition: "حداکثر تعداد تراکنش مجاز در دوره."
+    canonicalType: "integer"
+
+  CapTotal:
+    definition: "حداکثر مجموع مبلغ تراکنش‌ها در دوره."
+    canonicalType: "number"
+
+  MinTotal:
+    definition: "حداقل مجموع مبلغ تراکنش‌ها در دوره."
+    canonicalType: "number"
+
+  ActiveFlag:
+    definition: "پرچم فعال‌بودن قاعدهٔ محدودیت."
+    canonicalType: "boolean"
+
+  SentinelUnlimited:
+    definition: "مقدار قراردادی برای «نامحدود» در دادهٔ سوئیچ؛ در تعداد -1 و در مبلغ -1.0."
+    canonicalType: "sentinel"
+
+  SentinelNotApplicable:
+    definition: "مقدار قراردادی برای «نامرتبط/اعمال‌نشدنی»."
+    canonicalType: "sentinel"
+
+  DecisionOutcome:
+    definition: "نتیجهٔ تصمیم: تأیید، رد، نامرتبط، نقض."
+    canonicalType: "enum"
+
+  Precedence:
+    definition: "قاعدهٔ تقدم بین محدودیت عمومی و خاص یا بین دوره‌ها."
+    canonicalType: "object"
+
+  RegulatoryCap:
+    definition: "سقف یا شرط الزامی نهاد ناظر که باید پیش از اعمال بررسی شود."
+    canonicalType: "object"
+
+  MappingContract:
+    definition: "قرارداد نسخه‌دار نگاشت مفاهیم کانونیک به ساختار داده‌ای سوئیچ."
+    canonicalType: "object"
+
+  RuleId:
+    definition: "شناسهٔ پایدار قاعدهٔ کانونیک."
+    canonicalType: "string"
+
+  LimitId:
+    definition: "شناسهٔ پایدار ردیف محدودیت در ساختار سوئیچ."
+    canonicalType: "integer"
+
+  ProductSpecialization:
+    definition: "رابطهٔ تخصیص بین دو مفهوم محصول: مفهوم خاص‌تر ویژگی‌های مفهوم عام‌تر را به ارث می‌برد و می‌تواند آن‌ها را override کند."
+    canonicalType: "fact type"
+
+factTypes:
+  ProductSpecializationFact:
+    definition: "مفهوم محصول A، مفهوم محصول B را تخصیص می‌دهد (A specializes B)."
+    roles:
+      specificConcept: { type: CardProduct }
+      generalConcept: { type: CardProduct }
+    constraints:
+      - "A != B"
+      - "رابطهٔ specializes باید غیرچرخه‌ای (acyclic) باشد."
+
+rules:
+  - id: "SBVR-R1"
+    text: "CashRetail100 specializes DebitCardProduct."
+  - id: "SBVR-R2"
+    text: "CashLegal140 specializes CashRetail100."
+  - id: "SBVR-R3"
+    text: "هر ویژگی که در مفهوم خاص‌تر بازتعریف نشده باشد، از مفهوم عام‌تر به ارث می‌رسد."
+  - id: "SBVR-R4"
+    text: "override فقط برای ویژگی‌های صریحاً فهرست‌شده در بخش overrides مجاز است."

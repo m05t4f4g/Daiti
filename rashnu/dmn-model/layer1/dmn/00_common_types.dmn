@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/"
+             xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/"
+             id="common_types"
+             name="Common DMN Types"
+             namespace="http://bank.ir/dmn/common/types/v1">
+
+  <!--
+    توجه: DMN 1.5 وراثت ItemDefinition ندارد.
+    مدل وراثت محصولات (CashLegal140 specializes CashRetail100 specializes DebitCardProduct)
+    در لایهٔ ۱ معنایی (SBVR) حل می‌شود و خروجی آن یک ساختار concrete است
+    که در tProduct جا می‌گیرد.
+  -->
+
+  <itemDefinition id="tProductIdentity" name="ProductIdentity">
+    <itemComponent name="productCode"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="switchProductId"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="switchCardCat"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="name"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="category"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="customerGroup"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="cardType"><typeRef>string</typeRef></itemComponent>
+  </itemDefinition>
+
+  <itemDefinition id="tProfile" name="Profile">
+    <itemComponent name="panLow"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="panHigh"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="bin"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="instidPrefix"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="panLength"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="currency"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="altCurrency"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="cardLifeMonths"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="expiryAlertDays"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="checkExpiry"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="hasMagneticStripe"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="hasSmartChip"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="maxLinkedAccounts"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="allowExtraAccountLink"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="isVirtual"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="hasCardOwner"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="shadowCentralAccount"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="makhanaRequired"><typeRef>boolean</typeRef></itemComponent>
+  </itemDefinition>
+
+  <itemDefinition id="tLifecycle" name="Lifecycle">
+    <itemComponent name="initialState"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="activationChannel"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="requiresValidPin"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="reissueSamePan"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="autoReissue"><typeRef>boolean</typeRef></itemComponent>
+  </itemDefinition>
+
+  <itemDefinition id="tEligibility" name="Eligibility">
+    <itemComponent name="ageEnforced"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="minAge"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="maxCardsPerCustomer"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="issueFee"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="renewalFee"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="replacementFee"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="reissueFee"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="cashCollection"><typeRef>boolean</typeRef></itemComponent>
+  </itemDefinition>
+
+  <itemDefinition id="tAuthorizationRule" name="AuthorizationRule">
+    <itemComponent name="terminal"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="txn"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="decision"><typeRef>string</typeRef></itemComponent>
+  </itemDefinition>
+
+  <itemDefinition id="tLimitRule" name="LimitRule">
+    <itemComponent name="ruleId"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="limitId"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="scope"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="txnType"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="channel"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="period"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="currencyKind"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="capPerTxn"><typeRef>any</typeRef></itemComponent>
+    <itemComponent name="capCount"><typeRef>any</typeRef></itemComponent>
+    <itemComponent name="capTotal"><typeRef>any</typeRef></itemComponent>
+    <itemComponent name="minTotal"><typeRef>any</typeRef></itemComponent>
+    <itemComponent name="active"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="isDefault"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="mintype"><typeRef>string</typeRef></itemComponent>
+  </itemDefinition>
+
+  <!-- ساختار concrete محصول؛ وراثت در این ساختار حل شده است -->
+  <itemDefinition id="tProduct" name="Product">
+    <itemComponent name="identity"><typeRef>tProductIdentity</typeRef></itemComponent>
+    <itemComponent name="profile"><typeRef>tProfile</typeRef></itemComponent>
+    <itemComponent name="lifecycle"><typeRef>tLifecycle</typeRef></itemComponent>
+    <itemComponent name="eligibility"><typeRef>tEligibility</typeRef></itemComponent>
+    <itemComponent name="authorizationMatrix"><typeRef>tAuthorizationRule</typeRef><isCollection>true</isCollection></itemComponent>
+    <itemComponent name="limitRules"><typeRef>tLimitRule</typeRef><isCollection>true</isCollection></itemComponent>
+  </itemDefinition>
+
+  <itemDefinition id="tDecisionResult" name="DecisionResult">
+    <itemComponent name="decision"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="reason"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="nextState"><typeRef>string</typeRef></itemComponent>
+  </itemDefinition>
+
+  <!-- نتیجهٔ BKM پروفایل -->
+  <itemDefinition id="tProfileCheckResult" name="ProfileCheckResult">
+    <itemComponent name="status"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="reason"><typeRef>string</typeRef></itemComponent>
+  </itemDefinition>
+
+  <!-- نتیجهٔ BKM ارزیابی محدودیت -->
+  <itemDefinition id="tLimitEvalResult" name="LimitEvalResult">
+    <itemComponent name="decision"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="reason"><typeRef>string</typeRef></itemComponent>
+  </itemDefinition>
+
+  <itemDefinition id="tTransactionContext" name="TransactionContext">
+    <itemComponent name="productCode"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="terminalType"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="txnType"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="amount"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="currency"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="currencyKind"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="channelAction"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="channel"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="currentState"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="pinValid"><typeRef>boolean</typeRef></itemComponent>
+    <itemComponent name="customerGroup"><typeRef>string</typeRef></itemComponent>
+    <itemComponent name="customerAge"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="existingCardCount"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="accumulatedCount"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="accumulatedTotal"><typeRef>number</typeRef></itemComponent>
+    <itemComponent name="shahabVerified"><typeRef>boolean</typeRef></itemComponent>
+  </itemDefinition>
+
+</definitions>

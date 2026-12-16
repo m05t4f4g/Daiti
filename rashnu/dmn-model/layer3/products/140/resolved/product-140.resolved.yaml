@@ -1,0 +1,160 @@
+# خروجی حل وراثت محصول 140
+# این فایل توسط inheritance_resolution_rules.yaml از product-100.yaml و product-140.yaml تولید می‌شود.
+# ورودی concrete برای DMN است (معادل ساختار tProduct در 00_common_types.dmn).
+# این فایل در زمان build تولید و در Git ثبت می‌شود؛ ویرایش دستی ممنوع است.
+
+resolution:
+  resolvedFrom: "CASH_RETAIL_100"
+  rootBase: "DebitCardProduct"
+  semanticModel: "layer1/model/product_semantic_model.yaml"
+  rules: "layer1/model/inheritance_resolution_rules.yaml"
+  inheritanceMode: "merge_with_override"
+  resolvedHash: "sha256:__computed_on_build__"
+  inheritedFields:
+    - "category"
+    - "cardType"
+    - "profile.bin"
+    - "profile.panLength"
+    - "profile.currency"
+    - "profile.altCurrency"
+    - "profile.cardLifeMonths"
+    - "profile.expiryAlertDays"
+    - "profile.checkExpiry"
+    - "profile.hasMagneticStripe"
+    - "profile.hasSmartChip"
+    - "profile.maxLinkedAccounts"
+    - "profile.allowExtraAccountLink"
+    - "profile.isVirtual"
+    - "profile.hasCardOwner"
+    - "profile.makhanaRequired"
+    - "lifecycle"
+    - "eligibility.maxCardsPerCustomer"
+    - "eligibility.fees"
+  overriddenFields:
+    - "name"
+    - "customerGroup"
+    - "profile.panLow"
+    - "profile.panHigh"
+    - "profile.instidPrefix"
+    - "profile.shadowCentralAccount"
+    - "eligibility.ageEnforced"
+    - "eligibility.minAge"
+    - "authorizationMatrix"
+    - "limitRules"
+
+identity:
+  productCode: "CASH_LEGAL_140"
+  switchProductId: 140
+  switchCardCat: 140
+  name: "کارت برداشت ریالی شخص حقوقی"
+  category: "DEBIT_CASH"
+  customerGroup: "LEGAL"
+  cardType: "BANK"
+
+profile:
+  panLow: "6037998800000000"
+  panHigh: "6037998899999999"
+  bin: "603799"
+  instidPrefix: "60379988"
+  panLength: 16
+  currency: 364
+  altCurrency: 1
+  cardLifeMonths: 60
+  expiryAlertDays: 60
+  checkExpiry: true
+  hasMagneticStripe: true
+  hasSmartChip: false
+  maxLinkedAccounts: 1
+  allowExtraAccountLink: false
+  isVirtual: false
+  hasCardOwner: true
+  shadowCentralAccount: true
+  makhanaRequired: false
+
+lifecycle:
+  initialState: "W"
+  activationChannel: "PINPAD"
+  requiresValidPin: true
+  reissueSamePan: true
+  autoReissue: false
+
+eligibility:
+  ageEnforced: false
+  minAge: 0
+  maxCardsPerCustomer: 1
+  issueFee: 0
+  renewalFee: 0
+  replacementFee: 0
+  reissueFee: 0
+  cashCollection: false
+
+authorizationMatrix:
+  - { terminal: "ATM_LOCAL",      txn: "WITHDRAWAL",      decision: "ALLOW" }
+  - { terminal: "ATM_LOCAL",      txn: "PURCHASE",        decision: "DENY" }
+  - { terminal: "ATM_SHETAB",     txn: "WITHDRAWAL",      decision: "ALLOW" }
+  - { terminal: "PINPAD_LOCAL",   txn: "PURCHASE",        decision: "ALLOW" }
+  - { terminal: "PINPAD_SHETAB",  txn: "PURCHASE",        decision: "ALLOW" }
+  - { terminal: "POS",            txn: "PURCHASE",        decision: "ALLOW" }
+  - { terminal: "POS",            txn: "WITHDRAWAL",      decision: "DENY" }
+  - { terminal: "INTERNET_LOCAL", txn: "PURCHASE",        decision: "ALLOW" }
+  - { terminal: "MOBILE_LOCAL",   txn: "PURCHASE",        decision: "ALLOW" }
+  - { terminal: "ALL",            txn: "BALANCE_INQUIRY", decision: "ALLOW" }
+
+limitRules:
+  - { ruleId: "140-88-ALL-PUR-ALL-DAILY",          limitId: 88, scope: "ALL",    txnType: "PURCHASE",          channel: "ALL",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 500000000,  minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-12-LOCAL-TSFOUT-PINPAD-DAILY",  limitId: 12, scope: "LOCAL",  txnType: "TRANSFER_OUT_LOCAL",channel: "PINPAD",   period: "D", currencyKind: "MAIN", capPerTxn: 15000000,    capCount: "UNLIMITED", capTotal: 15000000,   minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-47-SHETAB-TSFOUT-SMSINT-DAILY", limitId: 47, scope: "SHETAB", txnType: "TRANSFER_OUT_SHETAB",channel: "SMSINT",  period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: 10,          capTotal: 100000000,  minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-89-ALL-FIXPIN-DAILY",           limitId: 89, scope: "ALL",    txnType: "FIXPIN",            channel: "ALL",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 10000000,   minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-80-ALL-TSFIN-FIX",              limitId: 80, scope: "ALL",    txnType: "TRANSFER_IN",       channel: "ALL",      period: "P", currencyKind: "MAIN", capPerTxn: 0,           capCount: 0,           capTotal: 0,          minTotal: "NONE", active: false, isDefault: true, mintype: "N" }
+  - { ruleId: "140-40-SHETAB-WDR-ATM-DAILY",       limitId: 40, scope: "SHETAB", txnType: "WITHDRAWAL",        channel: "ATM",      period: "D", currencyKind: "MAIN", capPerTxn: 20000000,    capCount: 10,          capTotal: 20000000,   minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-43-SHETAB-TSFOUT-PINPAD-DAILY", limitId: 43, scope: "SHETAB", txnType: "TRANSFER_OUT_SHETAB",channel: "PINPAD",  period: "D", currencyKind: "MAIN", capPerTxn: 15000000,    capCount: "UNLIMITED", capTotal: 15000000,   minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-11-LOCAL-TSFOUT-ATM-DAILY",     limitId: 11, scope: "LOCAL",  txnType: "TRANSFER_OUT_LOCAL",channel: "ATM",      period: "D", currencyKind: "MAIN", capPerTxn: 100000000,   capCount: 10,          capTotal: 100000000,  minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-41-SHETAB-WDR-PINPAD-DAILY",    limitId: 41, scope: "SHETAB", txnType: "WITHDRAWAL",        channel: "PINPAD",   period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: 10,          capTotal: 5000000,    minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-44-SHETAB-TSFOUT-INF-DAILY",    limitId: 44, scope: "SHETAB", txnType: "TRANSFER_OUT_SHETAB",channel: "INF",     period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 10000000,   minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-13-LOCAL-TSFOUT-INT-DAILY",     limitId: 13, scope: "LOCAL",  txnType: "TRANSFER_OUT_LOCAL",channel: "INT",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 10000000,   minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-84-ALL-PUR-POS-DAILY",          limitId: 84, scope: "ALL",    txnType: "PURCHASE",          channel: "POS",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 500000000,  minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-93-ALL-CHARGE-ALL-DAILY",       limitId: 93, scope: "ALL",    txnType: "CHARGE",            channel: "ALL",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 2500000,    minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-10-LOCAL-WDR-ATM-DAILY",        limitId: 10, scope: "LOCAL",  txnType: "WITHDRAWAL",        channel: "ATM",      period: "D", currencyKind: "MAIN", capPerTxn: 20000000,    capCount: 10,          capTotal: 20000000,   minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-83-ALL-DEP-FIX",                limitId: 83, scope: "ALL",    txnType: "DEPOSIT",           channel: "ALL",      period: "P", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: 0,           capTotal: 0,          minTotal: "ZERO", active: false, isDefault: true, mintype: "N" }
+  - { ruleId: "140-48-SHETAB-CHARGE-ALL-MONTHLY",  limitId: 48, scope: "SHETAB", txnType: "CHARGE",            channel: "ALL",      period: "M", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: 90,          capTotal: "UNLIMITED",minTotal: "ZERO", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-42-SHETAB-TSFOUT-ATM-DAILY",    limitId: 42, scope: "SHETAB", txnType: "TRANSFER_OUT_SHETAB",channel: "ATM",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: 10,          capTotal: 100000000,  minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-46-SHETAB-CHARGE-ALL-DAILY",    limitId: 46, scope: "SHETAB", txnType: "CHARGE",            channel: "ALL",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: 10,          capTotal: 0,          minTotal: "ZERO", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-49-SHETAB-WDR-ATM-DAILY-ALT",   limitId: 49, scope: "SHETAB", txnType: "WITHDRAWAL",        channel: "ATM",      period: "D", currencyKind: "ALT",  capPerTxn: 30000,       capCount: 10,          capTotal: 30000,      minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-17-LOCAL-TICKET-ATM-DAILY",     limitId: 17, scope: "LOCAL",  txnType: "TICKET",            channel: "ATM",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 20000000,   minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-15-LOCAL-TSFOUT-SMSINT-DAILY",  limitId: 15, scope: "LOCAL",  txnType: "TRANSFER_OUT_LOCAL",channel: "SMSINT",   period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 100000000,  minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-14-LOCAL-TSFOUT-SMS-DAILY",     limitId: 14, scope: "LOCAL",  txnType: "TRANSFER_OUT_LOCAL",channel: "SMS",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 100000000,  minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-85-ALL-PUR-INT-DAILY",          limitId: 85, scope: "ALL",    txnType: "PURCHASE",          channel: "INT",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 500000000,  minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-87-ALL-PUR-SMS-DAILY",          limitId: 87, scope: "ALL",    txnType: "PURCHASE",          channel: "SMS",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 500000000,  minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-16-LOCAL-TSFOUT-INF-DAILY",     limitId: 16, scope: "LOCAL",  txnType: "TRANSFER_OUT_LOCAL",channel: "INF",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 10000000,   minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-91-LOCAL-DEP-PINPADINF-DAILY",  limitId: 91, scope: "LOCAL",  txnType: "DEPOSIT",           channel: "PINPADINF",period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 1000000000, minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-50-SHETAB-WDR-ATM-YEARLY-ALT",  limitId: 50, scope: "SHETAB", txnType: "WITHDRAWAL",        channel: "ATM",      period: "Y", currencyKind: "ALT",  capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 600000,     minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-90-GOMROK-PUR-ALL-DAILY",       limitId: 90, scope: "GOMROK", txnType: "PURCHASE",          channel: "ALL",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: "UNLIMITED",minTotal: "NONE", active: false, isDefault: true, mintype: "N" }
+  - { ruleId: "140-86-ALL-PUR-INF-DAILY",          limitId: 86, scope: "ALL",    txnType: "PURCHASE",          channel: "INF",      period: "D", currencyKind: "MAIN", capPerTxn: "UNLIMITED", capCount: "UNLIMITED", capTotal: 500000000,  minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+  - { ruleId: "140-95-ALL-WDR-ALL-DAILY",          limitId: 95, scope: "ALL",    txnType: "WITHDRAWAL",        channel: "ALL",      period: "D", currencyKind: "MAIN", capPerTxn: 20000000,    capCount: 10,          capTotal: 20000000,   minTotal: "NONE", active: true,  isDefault: true, mintype: "N" }
+
+gapPolicy:
+  allowed: false
+  fallbackRequired: true
+  defaultDecision: "DENY"
+
+crossTableConstraints:
+  - id: "C1_daily_wdr_ge_shetab_pinpad"
+    expression: "ALL_WDR_ALL_DAILY.capTotal >= SHETAB_WDR_PINPAD_DAILY.capTotal"
+  - id: "C2_daily_pur_ge_all_channels"
+    expression: "ALL_PUR_ALL_DAILY.capTotal >= max(ALL_PUR_POS_DAILY.capTotal, ALL_PUR_INT_DAILY.capTotal, ALL_PUR_INF_DAILY.capTotal, ALL_PUR_SMS_DAILY.capTotal)"
+  - id: "C3_yearly_alt_ge_daily_alt"
+    expression: "SHETAB_WDR_ATM_YEARLY_ALT.capTotal >= SHETAB_WDR_ATM_DAILY_ALT.capTotal"
+  - id: "C4_charge_daily_positive"
+    expression: "ALL_CHARGE_ALL_DAILY.capTotal >= 0"
+  - id: "C5_tsfout_smsint_vs_inf"
+    expression: "SHETAB_TSFOUT_SMSINT_DAILY.capTotal <= 100000000 and SHETAB_TSFOUT_INF_DAILY.capTotal <= 10000000"
+  - id: "C6_regulatory_cbi_daily"
+    expression: "ALL_PUR_ALL_DAILY.capTotal <= 400000000"
+
+regulatory:
+  cbiDailyCap: 400000000
+  shaparakPosCap: 200000000
+  shaparakOnlineCap: 200000000
+  staticPinCap: 500000
+  minAge: 7
+  shahabRequired: true

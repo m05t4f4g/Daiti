@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://bank.ir/schemas/limit_rule.schema.json",
+  "title": "LimitRule",
+  "type": "object",
+  "required": ["ruleId", "limitId", "scope", "txnType", "channel", "period", "currencyKind", "active"],
+  "properties": {
+    "ruleId": { "type": "string" },
+    "limitId": { "type": "integer" },
+    "scope": { "type": "string", "enum": ["ALL", "LOCAL", "SHETAB", "GOMROK", "EXACT"] },
+    "txnType": { "type": "string" },
+    "channel": { "type": "string" },
+    "period": { "type": "string", "enum": ["D", "M", "Y", "P"] },
+    "currencyKind": { "type": "string", "enum": ["MAIN", "ALT"] },
+    "capPerTxn": { "type": ["number", "string"], "description": "عدد یا UNLIMITED" },
+    "capCount": { "type": ["integer", "string"], "description": "عدد یا UNLIMITED" },
+    "capTotal": { "type": ["number", "string"], "description": "عدد یا UNLIMITED" },
+    "minTotal": { "type": ["number", "string"], "description": "عدد، ZERO یا NONE" },
+    "active": { "type": "boolean" },
+    "isDefault": { "type": "boolean", "default": true },
+    "mintype": { "type": "string", "default": "N" }
+  }
+}

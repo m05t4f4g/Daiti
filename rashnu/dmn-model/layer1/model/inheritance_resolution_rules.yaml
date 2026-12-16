@@ -1,0 +1,37 @@
+version: "1.0"
+purpose: "حل وراثت محصول پیش از ساخت ورودی DMN؛ DMN وراثت ندارد."
+
+resolutionOrder:
+  - "از ریشه به فرزند (DebitCardProduct → CashRetail100 → CashLegal140)"
+  - "برای هر سطح، ابتدا defaults و سپس properties اعمال شود"
+  - "در نهایت overrides سطح جاری اعمال شود"
+
+mergeOperators:
+  scalar:
+    strategy: "replace"
+    allowedOnlyIfInOverrides: true
+  object:
+    strategy: "deep_merge"
+    arrays: "replace_by_default"
+  arrayByKey:
+    authorizationMatrix:
+      key: ["terminal", "txn"]
+      strategy: "merge_by_key_replace_value"
+    limitRules:
+      key: ["limitId", "ruleId"]
+      strategy: "merge_by_key_replace_value"
+  arrayNoKey:
+    strategy: "replace"
+
+validation:
+  - "acyclic specialization graph"
+  - "overrides paths must exist in resolved parent"
+  - "required fields after merge must be satisfied"
+  - "no duplicate keys in arraysByKey"
+
+output:
+  artifact: "resolved concrete product document"
+  usedBy:
+    - "DMN input context (ItemDefinition instance)"
+    - "mapping_contract.yaml"
+    - "SqlGenerator / data bundle generator"
