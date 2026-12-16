@@ -67,6 +67,7 @@ public class PipelineRunner implements CommandLineRunner {
 
         log.info("--- Step 2: Product instantiation ---");
         ProductConfig config = instantiator.loadProductConfig(productYaml);
+        regulatoryValidator.applyCaps(config);
         log.info("Loaded product {} (switchId={})", config.getProductCode(), config.getSwitchProductId());
 
         // Clean stale files: old *-concrete.dmn files can accidentally be included
