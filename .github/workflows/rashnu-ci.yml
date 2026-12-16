@@ -1,0 +1,28 @@
+name: Rashnu CI
+
+on:
+  pull_request:
+    paths:
+      - "rashnu/**"
+      - ".github/workflows/rashnu-ci.yml"
+  push:
+    branches:
+      - "fix/rashnu-dmn-validation"
+    paths:
+      - "rashnu/**"
+      - ".github/workflows/rashnu-ci.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: rashnu/pom.xml
+      - name: Compile and test Rashnu
+        run: mvn -B -f rashnu/pom.xml verify
