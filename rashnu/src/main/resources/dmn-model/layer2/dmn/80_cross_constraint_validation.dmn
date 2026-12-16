@@ -5,6 +5,10 @@
              name="Cross Constraint Validation"
              namespace="http://isc.card/dmn/cross-constraint/v1">
 
+  <inputData id="input_leftValue" name="leftValue"><variable name="leftValue" typeRef="number"/></inputData>
+  <inputData id="input_operator" name="operator"><variable name="operator" typeRef="string"/></inputData>
+  <inputData id="input_rightValue" name="rightValue"><variable name="rightValue" typeRef="number"/></inputData>
+
   <decision id="crossConstraintCheck" name="crossConstraintCheck">
     <variable name="crossConstraintCheck" typeRef="Any"/>
     <informationRequirement id="ir_constraintId"><requiredInput href="#input_constraintId"/></informationRequirement>
@@ -71,7 +75,4 @@
   </decision>
 
     <inputData id="input_constraintId" name="constraintId"><variable name="constraintId" typeRef="string"/></inputData>
-  <inputData id="input_leftValue" name="leftValue"><variable name="leftValue" typeRef="number"/></inputData>
-  <inputData id="input_operator" name="operator"><variable name="operator" typeRef="string"/></inputData>
-  <inputData id="input_rightValue" name="rightValue"><variable name="rightValue" typeRef="number"/></inputData>
 </definitions>
