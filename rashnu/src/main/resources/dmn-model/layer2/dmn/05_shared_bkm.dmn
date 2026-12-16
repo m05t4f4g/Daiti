@@ -82,7 +82,7 @@
           <inputExpression id="ie_l_min" typeRef="boolean"><text>minTotal != -1 and (accumulatedTotal + amount) &lt; minTotal</text></inputExpression>
         </input>
         <output id="out_decision" name="decision" typeRef="string"/>
-        <output id="out_reason" name="reason" typeRef="string"/>
+        <output id="out_limit_reason" name="reason" typeRef="string"/>
 
         <rule id="bkm_l_skip">
           <inputEntry id="ie_l_skip_1"><text>false</text></inputEntry>
