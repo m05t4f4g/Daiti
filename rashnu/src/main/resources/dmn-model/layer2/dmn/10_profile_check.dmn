@@ -43,7 +43,7 @@
     </knowledgeRequirement>
 
     <literalExpression id="expr_profile_call">
-      <text>bkmProfileCheck(pan, panLow, panHigh, currency, productCurrency, cardLifeMonths, maxLifeMonths, hasStripe, expectedHasStripe, hasChip, expectedHasChip)</text>
+      <text>bkm.bkmProfileCheck(pan, panLow, panHigh, currency, productCurrency, cardLifeMonths, maxLifeMonths, hasStripe, expectedHasStripe, hasChip, expectedHasChip)</text>
     </literalExpression>
   </decision>
 
