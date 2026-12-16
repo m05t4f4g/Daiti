@@ -7,6 +7,12 @@
 
   <decision id="limitPrecedence" name="limitPrecedence">
     <variable name="limitPrecedence" typeRef="Any"/>
+    <informationRequirement id="ir_active"><requiredInput href="#input_active"/></informationRequirement>
+    <informationRequirement id="ir_scope"><requiredInput href="#input_scope"/></informationRequirement>
+    <informationRequirement id="ir_terminalType"><requiredInput href="#input_terminalType"/></informationRequirement>
+    <informationRequirement id="ir_txnType"><requiredInput href="#input_txnType"/></informationRequirement>
+    <informationRequirement id="ir_period"><requiredInput href="#input_period"/></informationRequirement>
+    <informationRequirement id="ir_currencyKind"><requiredInput href="#input_currencyKind"/></informationRequirement>
     <decisionTable id="dt_precedence" hitPolicy="FIRST">
       <input id="in_active" label="active"><inputExpression typeRef="boolean"><text>active</text></inputExpression></input>
       <input id="in_scope" label="scope"><inputExpression typeRef="string"><text>scope</text></inputExpression></input>
@@ -70,4 +76,10 @@
     </decisionTable>
   </decision>
 
+    <inputData id="input_active" name="active"><variable name="active" typeRef="boolean"/></inputData>
+  <inputData id="input_scope" name="scope"><variable name="scope" typeRef="string"/></inputData>
+  <inputData id="input_terminalType" name="terminalType"><variable name="terminalType" typeRef="string"/></inputData>
+  <inputData id="input_txnType" name="txnType"><variable name="txnType" typeRef="string"/></inputData>
+  <inputData id="input_period" name="period"><variable name="period" typeRef="string"/></inputData>
+  <inputData id="input_currencyKind" name="currencyKind"><variable name="currencyKind" typeRef="string"/></inputData>
 </definitions>
