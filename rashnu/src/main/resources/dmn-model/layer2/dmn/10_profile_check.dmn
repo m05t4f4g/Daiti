@@ -9,7 +9,7 @@
   <import name="bkm"
           namespace="http://isc.card/dmn/shared/bkm/v1"
           locationURI="05_shared_bkm.dmn"
-          importType="http://www.omg.org/spec/DMN/20191111/MODEL/"/>
+          importType="https://www.omg.org/spec/DMN/20230324/MODEL/"/>
 
   <inputData id="input_pan" name="pan"><variable name="pan" typeRef="string"/></inputData>
   <inputData id="input_panLow" name="panLow"><variable name="panLow" typeRef="string"/></inputData>
