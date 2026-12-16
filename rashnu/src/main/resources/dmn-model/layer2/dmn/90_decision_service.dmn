@@ -5,10 +5,12 @@
              name="Transaction Decision Service"
              namespace="http://isc.card/dmn/service/v1">
 
+
   <inputData id="input_eligibilityDecision" name="eligibilityDecision"><variable name="eligibilityDecision" typeRef="string"/></inputData>
   <inputData id="input_authorizationDecision" name="authorizationDecision"><variable name="authorizationDecision" typeRef="string"/></inputData>
   <inputData id="input_limitDecision" name="limitDecision"><variable name="limitDecision" typeRef="string"/></inputData>
   <inputData id="input_regulatoryStatus" name="regulatoryStatus"><variable name="regulatoryStatus" typeRef="string"/></inputData>
+  <inputData id="input_lifecycleDecision" name="lifecycleDecision"><variable name="lifecycleDecision" typeRef="string"/></inputData>
 
   <decision id="evaluateTransaction" name="evaluateTransaction">
     <variable name="evaluateTransaction" typeRef="Any"/>
@@ -83,5 +85,4 @@
     </decisionTable>
   </decision>
 
-    <inputData id="input_lifecycleDecision" name="lifecycleDecision"><variable name="lifecycleDecision" typeRef="string"/></inputData>
 </definitions>
