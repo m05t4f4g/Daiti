@@ -7,6 +7,11 @@
 
   <decision id="evaluateTransaction" name="evaluateTransaction">
     <variable name="evaluateTransaction" typeRef="Any"/>
+    <informationRequirement id="ir_lifecycleDecision"><requiredInput href="#input_lifecycleDecision"/></informationRequirement>
+    <informationRequirement id="ir_eligibilityDecision"><requiredInput href="#input_eligibilityDecision"/></informationRequirement>
+    <informationRequirement id="ir_authorizationDecision"><requiredInput href="#input_authorizationDecision"/></informationRequirement>
+    <informationRequirement id="ir_limitDecision"><requiredInput href="#input_limitDecision"/></informationRequirement>
+    <informationRequirement id="ir_regulatoryStatus"><requiredInput href="#input_regulatoryStatus"/></informationRequirement>
     <decisionTable id="dt_service" hitPolicy="FIRST">
       <input id="in_lifecycle" label="lifecycleDecision"><inputExpression typeRef="string"><text>lifecycleDecision</text></inputExpression></input>
       <input id="in_eligibility" label="eligibilityDecision"><inputExpression typeRef="string"><text>eligibilityDecision</text></inputExpression></input>
@@ -73,4 +78,9 @@
     </decisionTable>
   </decision>
 
+    <inputData id="input_lifecycleDecision" name="lifecycleDecision"><variable name="lifecycleDecision" typeRef="string"/></inputData>
+  <inputData id="input_eligibilityDecision" name="eligibilityDecision"><variable name="eligibilityDecision" typeRef="string"/></inputData>
+  <inputData id="input_authorizationDecision" name="authorizationDecision"><variable name="authorizationDecision" typeRef="string"/></inputData>
+  <inputData id="input_limitDecision" name="limitDecision"><variable name="limitDecision" typeRef="string"/></inputData>
+  <inputData id="input_regulatoryStatus" name="regulatoryStatus"><variable name="regulatoryStatus" typeRef="string"/></inputData>
 </definitions>
