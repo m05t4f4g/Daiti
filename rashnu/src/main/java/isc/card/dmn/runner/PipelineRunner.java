@@ -69,7 +69,8 @@ public class PipelineRunner implements CommandLineRunner {
                 .filter(m -> m.getSeverity() == DMNMessage.Severity.ERROR).count();
         log.info("Validation errors: {}", errorCount);
         if (errorCount > 0) {
-            log.warn("Validation errors present — subsequent steps may fail");
+            throw new IllegalStateException("DMN source validation failed with "
+                    + errorCount + " error(s). Instantiation and downstream validation were skipped.");
         }
 
         // ── Step 2: Load product YAML + instantiate every DMN with parameters
