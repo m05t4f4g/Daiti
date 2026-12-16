@@ -33,7 +33,7 @@
         <informationRequirement id="ir_minTotal"><requiredInput href="#input_minTotal"/></informationRequirement>
 
         <knowledgeRequirement id="kr_bkm_limit">
-            <requiredKnowledge href="bkm:bkmLimitEvaluation"/>
+            <requiredKnowledge href="http://isc.card/dmn/shared/bkm/v1#bkmLimitEvaluation"/>
         </knowledgeRequirement>
 
         <literalExpression id="expr_limit_call">
