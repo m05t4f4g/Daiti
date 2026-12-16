@@ -5,7 +5,9 @@
              name="Authorization Matrix"
              namespace="http://isc.card/dmn/authorization/v1">
 
+
   <inputData id="input_txnType" name="txnType"><variable name="txnType" typeRef="string"/></inputData>
+  <inputData id="input_terminalType" name="terminalType"><variable name="terminalType" typeRef="string"/></inputData>
 
   <decision id="authorizationDecision" name="authorizationDecision">
     <variable name="authorizationDecision" typeRef="Any"/>
@@ -86,5 +88,4 @@
     </decisionTable>
   </decision>
 
-    <inputData id="input_terminalType" name="terminalType"><variable name="terminalType" typeRef="string"/></inputData>
 </definitions>
