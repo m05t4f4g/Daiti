@@ -70,7 +70,8 @@ public class DmnInstantiator {
         }
 
         Files.createDirectories(outputDir);
-        String outName = dmnPath.getFileName().toString().replace(".dmn", "-concrete.dmn");
+        // Preserve source basename so relative import locationURI values resolve in the output directory.
+        String outName = dmnPath.getFileName().toString();
         File outFile = outputDir.resolve(outName).toFile();
         try (Writer writer = Files.newBufferedWriter(outFile.toPath())) {
             marshaller.marshal(definitions, writer);
