@@ -11,29 +11,41 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.kie.dmn.validation.DMNValidator.Validation.VALIDATE_COMPILATION;
+import static org.kie.dmn.validation.DMNValidator.Validation.VALIDATE_MODEL;
+import static org.kie.dmn.validation.DMNValidator.Validation.VALIDATE_SCHEMA;
+
 @Service
 public class DmnXmlValidator {
-
     private static final Logger log = LoggerFactory.getLogger(DmnXmlValidator.class);
 
     /**
-     * XSD validation + model validation for all DMN files together.
-     * Passing the full list is required because some DMN files import namespaces
-     * defined in other DMN files (e.g. 10_profile_check imports 05_shared_bkm).
+     * Validate each file against the DMN schema, then validate/compile the
+     * complete bundle together. Imports cannot be resolved reliably when
+     * dependent models are compiled one at a time.
      */
-// DmnXmlValidator.java
     public List<DMNMessage> validateModel(List<File> dmnFiles) {
+        if (dmnFiles == null || dmnFiles.isEmpty()) {
+            throw new IllegalArgumentException("No DMN files supplied for validation");
+        }
+
         DMNValidator validator = DMNValidatorFactory.newValidator();
         List<DMNMessage> allMessages = new ArrayList<>();
+
         for (File file : dmnFiles) {
-            List<DMNMessage> messages = validator.validate(
-                    file,
-                    DMNValidator.Validation.VALIDATE_MODEL
-            );
-            allMessages.addAll(messages);
-            messages.forEach(m -> log.info("[VALIDATE_MODEL] {} - {} - {}",
+            List<DMNMessage> schemaMessages = validator.validate(file, VALIDATE_SCHEMA);
+            allMessages.addAll(schemaMessages);
+            schemaMessages.forEach(m -> log.info("[VALIDATE_SCHEMA] {} - {} - {}",
                     file.getName(), m.getSeverity(), m.getText()));
         }
+
+        List<DMNMessage> bundleMessages = validator.validateUsing(
+                VALIDATE_MODEL, VALIDATE_COMPILATION
+        ).theseModels(dmnFiles.toArray(File[]::new));
+
+        allMessages.addAll(bundleMessages);
+        bundleMessages.forEach(m -> log.info("[VALIDATE_DMN_BUNDLE] {} - {}",
+                m.getSeverity(), m.getText()));
         return allMessages;
     }
 
