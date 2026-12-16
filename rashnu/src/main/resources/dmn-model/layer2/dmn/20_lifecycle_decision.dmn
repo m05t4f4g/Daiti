@@ -106,7 +106,7 @@
         <inputEntry><text>-</text></inputEntry>
         <inputEntry><text>-</text></inputEntry>
         <outputEntry><text>"DENY"</text></outputEntry>
-        <outputEntry><text>-</text></outputEntry>
+        <outputEntry><text>currentState</text></outputEntry>
         <outputEntry><text>"UNKNOWN_LIFECYCLE_TRANSITION"</text></outputEntry>
       </rule>
     </decisionTable>
