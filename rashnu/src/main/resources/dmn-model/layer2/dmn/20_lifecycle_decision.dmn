@@ -5,6 +5,11 @@
              name="Lifecycle Decision"
              namespace="http://isc.card/dmn/lifecycle/v1">
 
+  <inputData id="input_channelAction" name="channelAction"><variable name="channelAction" typeRef="string"/></inputData>
+  <inputData id="input_channel" name="channel"><variable name="channel" typeRef="string"/></inputData>
+  <inputData id="input_pinValid" name="pinValid"><variable name="pinValid" typeRef="boolean"/></inputData>
+  <inputData id="input_reissueSamePanAllowed" name="reissueSamePanAllowed"><variable name="reissueSamePanAllowed" typeRef="boolean"/></inputData>
+
   <decision id="lifecycleDecision" name="lifecycleDecision">
     <variable name="lifecycleDecision" typeRef="Any"/>
     <informationRequirement id="ir_currentState"><requiredInput href="#input_currentState"/></informationRequirement>
@@ -106,8 +111,4 @@
   </decision>
 
     <inputData id="input_currentState" name="currentState"><variable name="currentState" typeRef="string"/></inputData>
-  <inputData id="input_channelAction" name="channelAction"><variable name="channelAction" typeRef="string"/></inputData>
-  <inputData id="input_channel" name="channel"><variable name="channel" typeRef="string"/></inputData>
-  <inputData id="input_pinValid" name="pinValid"><variable name="pinValid" typeRef="boolean"/></inputData>
-  <inputData id="input_reissueSamePanAllowed" name="reissueSamePanAllowed"><variable name="reissueSamePanAllowed" typeRef="boolean"/></inputData>
 </definitions>
