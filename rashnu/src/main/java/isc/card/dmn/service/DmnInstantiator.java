@@ -70,7 +70,8 @@ public class DmnInstantiator {
         }
 
         Files.createDirectories(outputDir);
-        // Preserve the original filename: dependent DMN imports resolve locationURI relative to this directory.\n        String outName = dmnPath.getFileName().toString();
+        // Preserve the original filename: dependent DMN imports resolve locationURI relative to this directory.
+        String outName = dmnPath.getFileName().toString();
         File outFile = outputDir.resolve(outName).toFile();
         try (Writer writer = Files.newBufferedWriter(outFile.toPath())) {
             marshaller.marshal(definitions, writer);
