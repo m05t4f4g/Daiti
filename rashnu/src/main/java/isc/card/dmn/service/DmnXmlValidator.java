@@ -8,33 +8,36 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Validates a complete DMN model set. The multi-model API is important:
+ * DMN imports must be resolved against the other files in the same model set.
+ */
 @Service
 public class DmnXmlValidator {
 
     private static final Logger log = LoggerFactory.getLogger(DmnXmlValidator.class);
 
-    /**
-     * XSD validation + model validation for all DMN files together.
-     * Passing the full list is required because some DMN files import namespaces
-     * defined in other DMN files (e.g. 10_profile_check imports 05_shared_bkm).
-     */
-// DmnXmlValidator.java
     public List<DMNMessage> validateModel(List<File> dmnFiles) {
-        DMNValidator validator = DMNValidatorFactory.newValidator();
-        List<DMNMessage> allMessages = new ArrayList<>();
-        for (File file : dmnFiles) {
-            List<DMNMessage> messages = validator.validate(
-                    file,
-                    DMNValidator.Validation.VALIDATE_MODEL
-            );
-            allMessages.addAll(messages);
-            messages.forEach(m -> log.info("[VALIDATE_MODEL] {} - {} - {}",
-                    file.getName(), m.getSeverity(), m.getText()));
+        if (dmnFiles == null || dmnFiles.isEmpty()) {
+            throw new IllegalArgumentException("At least one DMN file is required");
         }
-        return allMessages;
+
+        DMNValidator validator = DMNValidatorFactory.newValidator();
+        try {
+            List<DMNMessage> messages = validator.validateUsing(
+                    DMNValidator.Validation.VALIDATE_SCHEMA,
+                    DMNValidator.Validation.VALIDATE_MODEL,
+                    DMNValidator.Validation.VALIDATE_COMPILATION
+            ).theseModels(dmnFiles.toArray(File[]::new));
+
+            messages.forEach(m -> log.info("[DMN_VALIDATION] {} - {} - {}",
+                    m.getSeverity(), m.getMessageType(), m.getText()));
+            return messages;
+        } finally {
+            validator.dispose();
+        }
     }
 
     public boolean isValidModel(List<File> dmnFiles) {

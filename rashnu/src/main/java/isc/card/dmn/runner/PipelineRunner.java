@@ -14,11 +14,11 @@ import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @Component
 public class PipelineRunner implements CommandLineRunner {
-
     private static final Logger log = LoggerFactory.getLogger(PipelineRunner.class);
 
     private final DmnXmlValidator xmlValidator;
@@ -31,12 +31,9 @@ public class PipelineRunner implements CommandLineRunner {
     @Value("${dmn.model.base-path}")
     private String basePath;
 
-    public PipelineRunner(DmnXmlValidator xmlValidator,
-                          DmnInstantiator instantiator,
-                          DmnStaticAnalyzer staticAnalyzer,
-                          CrossTableValidator crossTableValidator,
-                          RegulatoryValidator regulatoryValidator,
-                          DataBundleGenerator bundleGenerator) {
+    public PipelineRunner(DmnXmlValidator xmlValidator, DmnInstantiator instantiator,
+                          DmnStaticAnalyzer staticAnalyzer, CrossTableValidator crossTableValidator,
+                          RegulatoryValidator regulatoryValidator, DataBundleGenerator bundleGenerator) {
         this.xmlValidator = xmlValidator;
         this.instantiator = instantiator;
         this.staticAnalyzer = staticAnalyzer;
@@ -54,78 +51,80 @@ public class PipelineRunner implements CommandLineRunner {
         Path resolvedDir = base.resolve("layer3/products/140/resolved");
 
         log.info("=== DMN Pipeline started ===");
-
-        // Discover all DMN files
         List<File> dmnFiles = listDmnFiles(dmnDir);
-        log.info("Found {} DMN files in {}", dmnFiles.size(), dmnDir);
-        if (dmnFiles.isEmpty()) {
-            log.error("No DMN files found — aborting pipeline");
-            return;
-        }
+        if (dmnFiles.isEmpty()) throw new IllegalStateException("No DMN files found in " + dmnDir);
+        log.info("Found {} DMN files", dmnFiles.size());
 
-        // ── Step 1: XSD + Model validation (all files together because of imports)
-        log.info("--- Step 1: DMN XML validation ---");
+        // Validate the model set as a unit so DMN imports can be resolved.
+        log.info("--- Step 1: Schema, model and compilation validation ---");
         List<DMNMessage> validationMessages = xmlValidator.validateModel(dmnFiles);
-        long errorCount = validationMessages.stream()
+        long validationErrors = validationMessages.stream()
                 .filter(m -> m.getSeverity() == DMNMessage.Severity.ERROR).count();
-        log.info("Validation errors: {}", errorCount);
-        if (errorCount > 0) {
-            log.warn("Validation errors present — subsequent steps may fail");
+        if (validationErrors > 0) {
+            throw new IllegalStateException("Source DMN validation failed with "
+                    + validationErrors + " error(s); see preceding DMN diagnostics");
         }
 
-        // ── Step 2: Load product YAML + instantiate every DMN with parameters
-        log.info("--- Step 2: Instantiation ---");
+        log.info("--- Step 2: Product instantiation ---");
         ProductConfig config = instantiator.loadProductConfig(productYaml);
-        log.info("Loaded product config: {} (switchId={})",
-                config.getProductCode(), config.getSwitchProductId());
+        regulatoryValidator.applyCaps(config);
+        log.info("Loaded product {} (switchId={})", config.getProductCode(), config.getSwitchProductId());
+
+        // Clean stale files: old *-concrete.dmn files can accidentally be included
+        // in a later analysis and have imports pointing at different filenames.
+        Files.createDirectories(resolvedDir);
+        try (var stream = Files.list(resolvedDir)) {
+            stream.filter(p -> p.getFileName().toString().endsWith(".dmn"))
+                    .forEach(p -> {
+                        try { Files.delete(p); }
+                        catch (Exception e) { throw new IllegalStateException("Cannot clean " + p, e); }
+                    });
+        }
 
         List<File> concreteFiles = new ArrayList<>();
-        Files.createDirectories(resolvedDir);
         for (File dmn : dmnFiles) {
             concreteFiles.add(instantiator.instantiateDmn(dmn.toPath(), config, resolvedDir));
         }
 
-        // ── Step 3: Static analysis (Gap/Overlap/Subsumption)
-        log.info("--- Step 3: Static analysis (Drools DMNDTAnalyser) ---");
+        log.info("--- Step 3: Static analysis ---");
         AnalysisReport report = staticAnalyzer.analyze(concreteFiles);
-        log.info("Static analysis: valid={}, overlaps={}, gaps={}, subsumed={}",
-                report.isValid(),
-                report.getOverlaps().size(),
-                report.getGaps().size(),
-                report.getSubsumed().size());
-        if (!report.isValid()) {
-            report.getOverlaps().forEach(o -> log.warn("OVERLAP: {}", o));
-            report.getGaps().forEach(g -> log.warn("GAP: {}", g));
-            report.getSubsumed().forEach(s -> log.info("SUBSUMED: {}", s));
-        }
+        log.info("Static analysis: valid={}, complete={}, overlaps={}, gaps={}, errors={}, limitations={}",
+                report.isValid(), report.isComplete(), report.getOverlaps().size(),
+                report.getGaps().size(), report.getErrors().size(), report.getLimitations().size());
 
-        // ── Step 4: Cross-table + Regulatory validation
-        log.info("--- Step 4: Cross-table & Regulatory validation ---");
+        log.info("--- Step 4: Cross-table and regulatory validation ---");
         List<String> crossViolations = crossTableValidator.validate(config);
         List<String> regViolations = regulatoryValidator.validate(config);
-        log.info("Cross-table violations: {}", crossViolations.size());
-        crossViolations.forEach(v -> log.warn("CROSS: {}", v));
-        log.info("Regulatory violations: {}", regViolations.size());
-        regViolations.forEach(v -> log.warn("REG: {}", v));
+        crossViolations.forEach(v -> log.error("CROSS: {}", v));
+        regViolations.forEach(v -> log.error("REG: {}", v));
 
-        // ── Step 5: Data bundle generation
+        boolean passed = report.isValid() && report.isComplete()
+                && crossViolations.isEmpty() && regViolations.isEmpty();
+
+        log.info("=== DMN Pipeline summary ===");
+        log.info("validationErrors={}, overlaps={}, gaps={}, analysisErrors={}, analysisLimitations={}, crossViolations={}, regViolations={}",
+                validationErrors, report.getOverlaps().size(), report.getGaps().size(),
+                report.getErrors().size(), report.getLimitations().size(),
+                crossViolations.size(), regViolations.size());
+
+        if (!passed) {
+            throw new IllegalStateException("Rashnu validation FAILED. No approved data bundle was generated. "
+                    + "Resolve the findings above before generating switch data.");
+        }
+
         log.info("--- Step 5: Data bundle generation ---");
         Path csv = bundleGenerator.generateParamLimitCsv(config, outputDir);
-        log.info("Data bundle generated at: {}", csv);
-
-        // ── Summary
-        log.info("=== DMN Pipeline finished ===");
-        log.info("Summary: validationErrors={}, overlaps={}, gaps={}, crossViolations={}, regViolations={}",
-                errorCount, report.getOverlaps().size(), report.getGaps().size(),
-                crossViolations.size(), regViolations.size());
+        log.info("Approved data bundle generated at: {}", csv);
+        log.info("=== DMN Pipeline PASSED ===");
     }
 
     private List<File> listDmnFiles(Path dir) {
         File[] files = dir.toFile().listFiles((d, name) -> name.endsWith(".dmn"));
-        List<File> list = new ArrayList<>();
+        List<File> result = new ArrayList<>();
         if (files != null) {
-            for (File f : files) list.add(f);
+            for (File file : files) result.add(file);
         }
-        return list;
+        result.sort(Comparator.comparing(File::getName));
+        return result;
     }
 }

@@ -9,7 +9,7 @@
   <import name="bkm"
           namespace="http://isc.card/dmn/shared/bkm/v1"
           locationURI="05_shared_bkm.dmn"
-          importType="http://www.omg.org/spec/DMN/20191111/MODEL/"/>
+          importType="https://www.omg.org/spec/DMN/20230324/MODEL/"/>
 
   <inputData id="input_pan" name="pan"><variable name="pan" typeRef="string"/></inputData>
   <inputData id="input_panLow" name="panLow"><variable name="panLow" typeRef="string"/></inputData>
@@ -24,7 +24,7 @@
   <inputData id="input_expectedHasChip" name="expectedHasChip"><variable name="expectedHasChip" typeRef="boolean"/></inputData>
 
   <decision id="profileCheck" name="profileCheck">
-    <variable name="profileCheck" typeRef="bkm:tProfileCheckResult"/>
+    <variable name="profileCheck" typeRef="bkm:ProfileCheckResult"/>
 
     <informationRequirement id="ir_pan"><requiredInput href="#input_pan"/></informationRequirement>
     <informationRequirement id="ir_panLow"><requiredInput href="#input_panLow"/></informationRequirement>
@@ -39,7 +39,7 @@
     <informationRequirement id="ir_expectedHasChip"><requiredInput href="#input_expectedHasChip"/></informationRequirement>
 
     <knowledgeRequirement id="kr_bkm_profile">
-      <requiredKnowledge href="bkm:bkmProfileCheck"/>
+      <requiredKnowledge href="http://isc.card/dmn/shared/bkm/v1#bkmProfileCheck"/>
     </knowledgeRequirement>
 
     <literalExpression id="expr_profile_call">

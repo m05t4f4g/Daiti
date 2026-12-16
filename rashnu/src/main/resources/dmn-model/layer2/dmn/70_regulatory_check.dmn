@@ -5,8 +5,34 @@
              name="Regulatory Check"
              namespace="http://isc.card/dmn/regulatory/v1">
 
+
+  <inputData id="input_cbiDailyCap" name="cbiDailyCap"><variable name="cbiDailyCap" typeRef="number"/></inputData>
+  <inputData id="input_posCap" name="posCap"><variable name="posCap" typeRef="number"/></inputData>
+  <inputData id="input_shaparakPosCap" name="shaparakPosCap"><variable name="shaparakPosCap" typeRef="number"/></inputData>
+  <inputData id="input_onlineCap" name="onlineCap"><variable name="onlineCap" typeRef="number"/></inputData>
+  <inputData id="input_shaparakOnlineCap" name="shaparakOnlineCap"><variable name="shaparakOnlineCap" typeRef="number"/></inputData>
+  <inputData id="input_staticPinValue" name="staticPinValue"><variable name="staticPinValue" typeRef="number"/></inputData>
+  <inputData id="input_staticPinCap" name="staticPinCap"><variable name="staticPinCap" typeRef="number"/></inputData>
+  <inputData id="input_age" name="age"><variable name="age" typeRef="number"/></inputData>
+  <inputData id="input_minAge" name="minAge"><variable name="minAge" typeRef="number"/></inputData>
+  <inputData id="input_shahabRequired" name="shahabRequired"><variable name="shahabRequired" typeRef="boolean"/></inputData>
+  <inputData id="input_shahabVerified" name="shahabVerified"><variable name="shahabVerified" typeRef="boolean"/></inputData>
+  <inputData id="input_dailyCap" name="dailyCap"><variable name="dailyCap" typeRef="number"/></inputData>
+
   <decision id="regulatoryCheck" name="regulatoryCheck">
     <variable name="regulatoryCheck" typeRef="Any"/>
+    <informationRequirement id="ir_dailyCap"><requiredInput href="#input_dailyCap"/></informationRequirement>
+    <informationRequirement id="ir_cbiDailyCap"><requiredInput href="#input_cbiDailyCap"/></informationRequirement>
+    <informationRequirement id="ir_posCap"><requiredInput href="#input_posCap"/></informationRequirement>
+    <informationRequirement id="ir_shaparakPosCap"><requiredInput href="#input_shaparakPosCap"/></informationRequirement>
+    <informationRequirement id="ir_onlineCap"><requiredInput href="#input_onlineCap"/></informationRequirement>
+    <informationRequirement id="ir_shaparakOnlineCap"><requiredInput href="#input_shaparakOnlineCap"/></informationRequirement>
+    <informationRequirement id="ir_staticPinValue"><requiredInput href="#input_staticPinValue"/></informationRequirement>
+    <informationRequirement id="ir_staticPinCap"><requiredInput href="#input_staticPinCap"/></informationRequirement>
+    <informationRequirement id="ir_age"><requiredInput href="#input_age"/></informationRequirement>
+    <informationRequirement id="ir_minAge"><requiredInput href="#input_minAge"/></informationRequirement>
+    <informationRequirement id="ir_shahabRequired"><requiredInput href="#input_shahabRequired"/></informationRequirement>
+    <informationRequirement id="ir_shahabVerified"><requiredInput href="#input_shahabVerified"/></informationRequirement>
     <decisionTable id="dt_regulatory" hitPolicy="FIRST">
       <input id="in_daily_cap" label="dailyCap"><inputExpression typeRef="number"><text>dailyCap</text></inputExpression></input>
       <input id="in_cbi_daily" label="cbiDailyCap"><inputExpression typeRef="number"><text>cbiDailyCap</text></inputExpression></input>
@@ -14,7 +40,7 @@
       <input id="in_shaparak_pos" label="shaparakPosCap"><inputExpression typeRef="number"><text>shaparakPosCap</text></inputExpression></input>
       <input id="in_online_cap" label="onlineCap"><inputExpression typeRef="number"><text>onlineCap</text></inputExpression></input>
       <input id="in_shaparak_online" label="shaparakOnlineCap"><inputExpression typeRef="number"><text>shaparakOnlineCap</text></inputExpression></input>
-      <input id="in_static_pin" label="staticPinCap"><inputExpression typeRef="number"><text>staticPinCap</text></inputExpression></input>
+      <input id="in_static_pin" label="staticPinValue"><inputExpression typeRef="number"><text>staticPinValue</text></inputExpression></input>
       <input id="in_age" label="age"><inputExpression typeRef="number"><text>age</text></inputExpression></input>
       <input id="in_min_age" label="minAge"><inputExpression typeRef="number"><text>minAge</text></inputExpression></input>
       <input id="in_shahab_req" label="shahabRequired"><inputExpression typeRef="boolean"><text>shahabRequired</text></inputExpression></input>
@@ -74,7 +100,7 @@
         <inputEntry><text>-</text></inputEntry>
         <inputEntry><text>-</text></inputEntry>
         <inputEntry><text>-</text></inputEntry>
-        <inputEntry><text>&gt; 500000</text></inputEntry>
+        <inputEntry><text>&gt; staticPinCap</text></inputEntry>
         <inputEntry><text>-</text></inputEntry>
         <inputEntry><text>-</text></inputEntry>
         <inputEntry><text>-</text></inputEntry>
