@@ -25,5 +25,5 @@ public class DataBundleGenerator {
   }
   log.info("Generated param_limit CSV: {}",file);return file;
  }
- private String sentinel(Object v){if(v==null||"UNLIMITED".equals(v)||"NONE".equals(v))return "-1.0";if("ZERO".equals(v))return "0.0";return v.toString();}
+ private String sentinel(Object v){if(v==null)throw new IllegalStateException("Missing limit value; refusing to export as unlimited");if("UNLIMITED".equals(v)||"NONE".equals(v))return "-1.0";if("ZERO".equals(v))return "0.0";return v.toString();}
 }
