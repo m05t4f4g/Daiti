@@ -54,7 +54,7 @@
   </businessKnowledgeModel>
 
   <businessKnowledgeModel id="bkmLimitEvaluation" name="bkmLimitEvaluation">
-    <variable name="bkmLimitEvaluation" typeRef="tLimitEvalResult"/>
+    <variable name="bkmLimitEvaluation" typeRef="LimitEvalResult"/>
     <encapsulatedLogic id="logic_limit">
       <formalParameter name="active" typeRef="boolean"/>
       <formalParameter name="amount" typeRef="number"/>
