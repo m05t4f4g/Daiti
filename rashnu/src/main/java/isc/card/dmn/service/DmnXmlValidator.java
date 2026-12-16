@@ -42,7 +42,8 @@ public class DmnXmlValidator {
 
             List<DMNMessage> bundleMessages = validator.validateUsing(
                     VALIDATE_MODEL, VALIDATE_COMPILATION
-            ).theseModels(dmnFiles.toArray(File[]::new));
+            ).usingImports(DmnBundleImportResolver.forFiles(dmnFiles))
+                    .theseModels(dmnFiles.toArray(File[]::new));
 
             allMessages.addAll(bundleMessages);
             bundleMessages.forEach(m -> log.info("[VALIDATE_DMN_BUNDLE] {} - {}",
