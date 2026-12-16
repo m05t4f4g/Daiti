@@ -80,6 +80,18 @@ public class PipelineRunner implements CommandLineRunner {
 
         List<File> concreteFiles = new ArrayList<>();
         Files.createDirectories(resolvedDir);
+        // Remove stale DMNs before rewriting the bundle. Relative imports are
+        // resolved by basename, so old *-concrete.dmn files must not linger.
+        try (var stream = Files.list(resolvedDir)) {
+            stream.filter(p -> p.getFileName().toString().endsWith(".dmn"))
+                    .forEach(p -> {
+                        try {
+                            Files.delete(p);
+                        } catch (Exception e) {
+                            throw new IllegalStateException("Cannot clean stale DMN file " + p, e);
+                        }
+                    });
+        }
         for (File dmn : dmnFiles) {
             concreteFiles.add(instantiator.instantiateDmn(dmn.toPath(), config, resolvedDir));
         }
@@ -87,11 +99,11 @@ public class PipelineRunner implements CommandLineRunner {
         // ── Step 3: Static analysis (Gap/Overlap/Subsumption)
         log.info("--- Step 3: Static analysis (Drools DMNDTAnalyser) ---");
         AnalysisReport report = staticAnalyzer.analyze(concreteFiles);
-        log.info("Static analysis: valid={}, overlaps={}, gaps={}, subsumed={}",
-                report.isValid(),
-                report.getOverlaps().size(),
-                report.getGaps().size(),
-                report.getSubsumed().size());
+        log.info("Static analysis: valid={}, complete={}, overlaps={}, gaps={}, subsumed={}, errors={}, limitations={}",
+                report.isValid(), report.isComplete(),
+                report.getOverlaps().size(), report.getGaps().size(),
+                report.getSubsumed().size(), report.getErrors().size(),
+                report.getLimitations().size());
         if (!report.isValid()) {
             report.getOverlaps().forEach(o -> log.warn("OVERLAP: {}", o));
             report.getGaps().forEach(g -> log.warn("GAP: {}", g));
@@ -107,27 +119,25 @@ public class PipelineRunner implements CommandLineRunner {
         log.info("Regulatory violations: {}", regViolations.size());
         regViolations.forEach(v -> log.warn("REG: {}", v));
 
-        // ── Step 5: Data bundle generation
+        // ── Summary and promotion gate
+        log.info("=== DMN Pipeline summary ===");
+        log.info("validationErrors={}, overlaps={}, gaps={}, analysisErrors={}, analysisLimitations={}, crossViolations={}, regViolations={}",
+                errorCount, report.getOverlaps().size(), report.getGaps().size(),
+                report.getErrors().size(), report.getLimitations().size(),
+                crossViolations.size(), regViolations.size());
+
+        boolean passed = errorCount == 0 && report.isValid() && report.isComplete()
+                && crossViolations.isEmpty() && regViolations.isEmpty();
+        if (!passed) {
+            throw new IllegalStateException("Rashnu validation FAILED. No data bundle was generated. "
+                    + "Resolve validation findings and incomplete analyses first.");
+        }
+
+        // ── Step 5: Generate the switch data bundle only after every gate passes.
         log.info("--- Step 5: Data bundle generation ---");
         Path csv = bundleGenerator.generateParamLimitCsv(config, outputDir);
-        log.info("Data bundle generated at: {}", csv);
-
-        // ── Summary
-        log.info("=== DMN Pipeline finished ===");
-        log.info("Summary: validationErrors={}, overlaps={}, gaps={}, staticErrors={}, crossViolations={}, regViolations={}",
-                errorCount, report.getOverlaps().size(), report.getGaps().size(),
-                report.getErrors().size(), crossViolations.size(), regViolations.size());
-
-        boolean blocked = errorCount > 0 || !report.isValid()
-                || !crossViolations.isEmpty() || !regViolations.isEmpty();
-        if (blocked) {
-            throw new IllegalStateException("Rashnu validation failed: validationErrors="
-                    + errorCount + ", overlaps=" + report.getOverlaps().size()
-                    + ", gaps=" + report.getGaps().size()
-                    + ", staticErrors=" + report.getErrors().size()
-                    + ", crossViolations=" + crossViolations.size()
-                    + ", regViolations=" + regViolations.size());
-        }
+        log.info("Approved data bundle generated at: {}", csv);
+        log.info("=== DMN Pipeline PASSED ===");
     }
 
     private List<File> listDmnFiles(Path dir) {
