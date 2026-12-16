@@ -5,11 +5,13 @@
              name="Limit Precedence"
              namespace="http://isc.card/dmn/limit-precedence/v1">
 
+
   <inputData id="input_scope" name="scope"><variable name="scope" typeRef="string"/></inputData>
   <inputData id="input_terminalType" name="terminalType"><variable name="terminalType" typeRef="string"/></inputData>
   <inputData id="input_txnType" name="txnType"><variable name="txnType" typeRef="string"/></inputData>
   <inputData id="input_period" name="period"><variable name="period" typeRef="string"/></inputData>
   <inputData id="input_currencyKind" name="currencyKind"><variable name="currencyKind" typeRef="string"/></inputData>
+  <inputData id="input_active" name="active"><variable name="active" typeRef="boolean"/></inputData>
 
   <decision id="limitPrecedence" name="limitPrecedence">
     <variable name="limitPrecedence" typeRef="Any"/>
@@ -82,5 +84,4 @@
     </decisionTable>
   </decision>
 
-    <inputData id="input_active" name="active"><variable name="active" typeRef="boolean"/></inputData>
 </definitions>
