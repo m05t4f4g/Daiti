@@ -23,7 +23,8 @@ public class RegulatoryValidator {
   caps=new ObjectMapper(new YAMLFactory()).readValue(p.toFile(),Map.class);
   log.info("Loaded regulatory caps from {}: {}",p,caps);
  }
- public void applyCaps(ProductConfig config){\n  config.setRegulatory(new HashMap<>(caps));
+ public void applyCaps(ProductConfig config){
+  config.setRegulatory(new HashMap<>(caps));
  }
  public List<String> validate(ProductConfig config){
   List<String> out=new ArrayList<>();if(config.getLimitRules()==null)return out;
