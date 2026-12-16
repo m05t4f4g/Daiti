@@ -37,7 +37,7 @@
         </knowledgeRequirement>
 
         <literalExpression id="expr_limit_call">
-            <text>bkmLimitEvaluation(active, amount, capPerTxn, capCount, accumulatedCount, capTotal, accumulatedTotal, minTotal)</text>
+            <text>bkm.bkmLimitEvaluation(active, amount, capPerTxn, capCount, accumulatedCount, capTotal, accumulatedTotal, minTotal)</text>
         </literalExpression>
     </decision>
 
