@@ -5,8 +5,38 @@
              name="Transaction Decision Service"
              namespace="http://isc.card/dmn/service/v1">
 
-  <decision id="evaluateTransaction" name="evaluateTransaction">
+    <inputData id="InputData_lifecycleDecision" name="lifecycleDecision">
+    <variable id="InputData_lifecycleDecision_Variable" name="lifecycleDecision" typeRef="string"/>
+  </inputData>
+  <inputData id="InputData_eligibilityDecision" name="eligibilityDecision">
+    <variable id="InputData_eligibilityDecision_Variable" name="eligibilityDecision" typeRef="string"/>
+  </inputData>
+  <inputData id="InputData_authorizationDecision" name="authorizationDecision">
+    <variable id="InputData_authorizationDecision_Variable" name="authorizationDecision" typeRef="string"/>
+  </inputData>
+  <inputData id="InputData_limitDecision" name="limitDecision">
+    <variable id="InputData_limitDecision_Variable" name="limitDecision" typeRef="string"/>
+  </inputData>
+  <inputData id="InputData_regulatoryStatus" name="regulatoryStatus">
+    <variable id="InputData_regulatoryStatus_Variable" name="regulatoryStatus" typeRef="string"/>
+  </inputData>
+<decision id="evaluateTransaction" name="evaluateTransaction">
     <variable name="evaluateTransaction" typeRef="Any"/>
+    <informationRequirement id="InfoReq_lifecycleDecision">
+      <requiredInput href="#InputData_lifecycleDecision"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_eligibilityDecision">
+      <requiredInput href="#InputData_eligibilityDecision"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_authorizationDecision">
+      <requiredInput href="#InputData_authorizationDecision"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_limitDecision">
+      <requiredInput href="#InputData_limitDecision"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_regulatoryStatus">
+      <requiredInput href="#InputData_regulatoryStatus"/>
+    </informationRequirement>
     <decisionTable id="dt_service" hitPolicy="FIRST">
       <input id="in_lifecycle" label="lifecycleDecision"><inputExpression typeRef="string"><text>lifecycleDecision</text></inputExpression></input>
       <input id="in_eligibility" label="eligibilityDecision"><inputExpression typeRef="string"><text>eligibilityDecision</text></inputExpression></input>

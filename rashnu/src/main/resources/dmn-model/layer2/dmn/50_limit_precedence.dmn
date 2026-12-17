@@ -5,8 +5,44 @@
              name="Limit Precedence"
              namespace="http://isc.card/dmn/limit-precedence/v1">
 
-  <decision id="limitPrecedence" name="limitPrecedence">
+    <inputData id="InputData_active" name="active">
+    <variable id="InputData_active_Variable" name="active" typeRef="boolean"/>
+  </inputData>
+  <inputData id="InputData_scope" name="scope">
+    <variable id="InputData_scope_Variable" name="scope" typeRef="string"/>
+  </inputData>
+  <inputData id="InputData_terminalType" name="terminalType">
+    <variable id="InputData_terminalType_Variable" name="terminalType" typeRef="string"/>
+  </inputData>
+  <inputData id="InputData_txnType" name="txnType">
+    <variable id="InputData_txnType_Variable" name="txnType" typeRef="string"/>
+  </inputData>
+  <inputData id="InputData_period" name="period">
+    <variable id="InputData_period_Variable" name="period" typeRef="string"/>
+  </inputData>
+  <inputData id="InputData_currencyKind" name="currencyKind">
+    <variable id="InputData_currencyKind_Variable" name="currencyKind" typeRef="string"/>
+  </inputData>
+<decision id="limitPrecedence" name="limitPrecedence">
     <variable name="limitPrecedence" typeRef="Any"/>
+    <informationRequirement id="InfoReq_active">
+      <requiredInput href="#InputData_active"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_scope">
+      <requiredInput href="#InputData_scope"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_terminalType">
+      <requiredInput href="#InputData_terminalType"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_txnType">
+      <requiredInput href="#InputData_txnType"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_period">
+      <requiredInput href="#InputData_period"/>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_currencyKind">
+      <requiredInput href="#InputData_currencyKind"/>
+    </informationRequirement>
     <decisionTable id="dt_precedence" hitPolicy="FIRST">
       <input id="in_active" label="active"><inputExpression typeRef="boolean"><text>active</text></inputExpression></input>
       <input id="in_scope" label="scope"><inputExpression typeRef="string"><text>scope</text></inputExpression></input>

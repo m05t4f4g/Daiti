@@ -3,15 +3,19 @@ package isc.card.dmn.service;
 import isc.card.dmn.model.LimitRule;
 import isc.card.dmn.model.ProductConfig;
 import org.kie.dmn.feel.FEEL;
-import org.kie.dmn.feel.lang.FEELProfile;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Evaluates cross-table constraints (from product-140.yaml) using FEEL.
@@ -26,6 +30,8 @@ import java.util.Map;
 public class CrossTableValidator {
 
     private static final Logger log = LoggerFactory.getLogger(CrossTableValidator.class);
+    private static final Pattern RULE_REFERENCE = Pattern.compile("\\b([A-Za-z][A-Za-z0-9_]*)\\s*\\.");
+
     private final FEEL feel = FEEL.newInstance(
             Thread.currentThread().getContextClassLoader(),
             List.of()
@@ -54,30 +60,61 @@ public class CrossTableValidator {
     public List<String> validate(ProductConfig config) {
         List<String> violations = new ArrayList<>();
         if (config.getCrossTableConstraints() == null || config.getLimitRules() == null) {
+            log.warn("[CROSS_TABLE_SUMMARY] skipped: constraints or limit rules are missing");
             return violations;
         }
 
         Map<String, Object> context = buildContext(config);
+        int passed = 0;
+        int violated = 0;
+        int evaluationErrors = 0;
 
         for (Map<String, Object> constraint : config.getCrossTableConstraints()) {
             String id = String.valueOf(constraint.get("id"));
             String expression = String.valueOf(constraint.get("expression"));
+            Map<String, Object> operands = referencedOperands(expression, context);
 
             try {
                 Object result = feel.evaluate(expression, context);
-                boolean passed = Boolean.TRUE.equals(result);
-                if (!passed) {
-                    violations.add("[" + id + "] violated: " + expression);
-                    log.warn("Cross-table constraint [{}] VIOLATED: {}", id, expression);
+                boolean isPassed = Boolean.TRUE.equals(result);
+                if (isPassed) {
+                    passed++;
+                    log.info("[CROSS_TABLE] PASS id={} expression={} result={} operands={}",
+                            id, expression, result, operands);
                 } else {
-                    log.info("Cross-table constraint [{}] PASS", id);
+                    violated++;
+                    violations.add("[" + id + "] violated: " + expression);
+                    log.warn("[CROSS_TABLE] VIOLATED id={} expression={} result={} operands={}",
+                            id, expression, result, operands);
                 }
             } catch (Exception e) {
+                evaluationErrors++;
                 violations.add("[" + id + "] evaluation error: " + e.getMessage());
-                log.error("Cross-table constraint [{}] failed to evaluate: {}", id, expression, e);
+                log.error("[CROSS_TABLE] EVALUATION_ERROR id={} expression={} operands={}",
+                        id, expression, operands, e);
             }
         }
+
+        log.info("[CROSS_TABLE_SUMMARY] total={} passed={} violated={} evaluationErrors={}",
+                config.getCrossTableConstraints().size(), passed, violated, evaluationErrors);
         return violations;
+    }
+
+    private Map<String, Object> referencedOperands(String expression, Map<String, Object> context) {
+        Set<String> names = new LinkedHashSet<>();
+        Matcher matcher = RULE_REFERENCE.matcher(expression);
+        while (matcher.find()) {
+            names.add(matcher.group(1));
+        }
+
+        Map<String, Object> operands = new LinkedHashMap<>();
+        for (String name : names) {
+            Object value = context.get(name);
+            if (value != null) {
+                operands.put(name, value);
+            }
+        }
+        return operands;
     }
 
     private Map<String, Object> buildContext(ProductConfig config) {

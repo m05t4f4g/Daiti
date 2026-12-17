@@ -53,71 +53,121 @@ public class PipelineRunner implements CommandLineRunner {
         Path outputDir = base.resolve("layer3/products/140/generated");
         Path resolvedDir = base.resolve("layer3/products/140/resolved");
 
-        log.info("=== DMN Pipeline started ===");
+        log.info("============================================================");
+        log.info("=== RASHNU DMN PIPELINE STARTED ===");
+        log.info("[PIPELINE_INPUT] dmnDir={} productConfig={}", dmnDir, productYaml);
 
         // Discover all DMN files
         List<File> dmnFiles = listDmnFiles(dmnDir);
-        log.info("Found {} DMN files in {}", dmnFiles.size(), dmnDir);
+        log.info("[PIPELINE_INPUT] discoveredDmnFiles={} directory={}", dmnFiles.size(), dmnDir);
         if (dmnFiles.isEmpty()) {
-            log.error("No DMN files found — aborting pipeline");
-            return;
+            throw new IllegalStateException("No DMN files found in " + dmnDir);
         }
 
-        // ── Step 1: XSD + Model validation (all files together because of imports)
-        log.info("--- Step 1: DMN XML validation ---");
+        // Step 1: XSD + Model validation (all files together because of imports)
+        log.info("--- STEP 1/5: DMN schema, model and compilation validation ---");
         List<DMNMessage> validationMessages = xmlValidator.validateModel(dmnFiles);
         long errorCount = validationMessages.stream()
                 .filter(m -> m.getSeverity() == DMNMessage.Severity.ERROR).count();
-        log.info("Validation errors: {}", errorCount);
+        long warningCount = validationMessages.stream()
+                .filter(m -> String.valueOf(m.getSeverity()).toUpperCase().contains("WARN")).count();
+        log.info("[DMN_VALIDATION_RESULT] files={} messages={} errors={} warnings={}",
+                dmnFiles.size(), validationMessages.size(), errorCount, warningCount);
         if (errorCount > 0) {
-            log.warn("Validation errors present — subsequent steps may fail");
+            throw new IllegalStateException("DMN source validation failed with "
+                    + errorCount + " error(s). Instantiation and downstream validation were skipped.");
         }
+        log.info("[DMN_VALIDATION_RESULT] PASS");
 
-        // ── Step 2: Load product YAML + instantiate every DMN with parameters
-        log.info("--- Step 2: Instantiation ---");
+        // Step 2: Load product YAML + instantiate every DMN with parameters
+        log.info("--- STEP 2/5: Product configuration and DMN instantiation ---");
         ProductConfig config = instantiator.loadProductConfig(productYaml);
-        log.info("Loaded product config: {} (switchId={})",
-                config.getProductCode(), config.getSwitchProductId());
+        log.info("[PRODUCT_CONFIG] productCode={} switchProductId={} limitRules={}",
+                config.getProductCode(), config.getSwitchProductId(),
+                config.getLimitRules() == null ? 0 : config.getLimitRules().size());
 
         List<File> concreteFiles = new ArrayList<>();
         Files.createDirectories(resolvedDir);
+        // Remove stale DMNs before rewriting the bundle. Relative imports are
+        // resolved by basename, so old *-concrete.dmn files must not linger.
+        try (var stream = Files.list(resolvedDir)) {
+            stream.filter(p -> p.getFileName().toString().endsWith(".dmn"))
+                    .forEach(p -> {
+                        try {
+                            Files.delete(p);
+                        } catch (Exception e) {
+                            throw new IllegalStateException("Cannot clean stale DMN file " + p, e);
+                        }
+                    });
+        }
         for (File dmn : dmnFiles) {
             concreteFiles.add(instantiator.instantiateDmn(dmn.toPath(), config, resolvedDir));
         }
+        log.info("[DMN_INSTANTIATION] sourceFiles={} resolvedFiles={} outputDir={}",
+                dmnFiles.size(), concreteFiles.size(), resolvedDir);
 
-        // ── Step 3: Static analysis (Gap/Overlap/Subsumption)
-        log.info("--- Step 3: Static analysis (Drools DMNDTAnalyser) ---");
+        // Step 3: Static analysis (Gap/Overlap/Subsumption)
+        log.info("--- STEP 3/5: Static DMN decision-table analysis ---");
         AnalysisReport report = staticAnalyzer.analyze(concreteFiles);
-        log.info("Static analysis: valid={}, overlaps={}, gaps={}, subsumed={}",
-                report.isValid(),
-                report.getOverlaps().size(),
-                report.getGaps().size(),
-                report.getSubsumed().size());
-        if (!report.isValid()) {
-            report.getOverlaps().forEach(o -> log.warn("OVERLAP: {}", o));
-            report.getGaps().forEach(g -> log.warn("GAP: {}", g));
-            report.getSubsumed().forEach(s -> log.info("SUBSUMED: {}", s));
-        }
+        log.info("[DMN_ANALYSIS_REPORT] valid={} complete={} detail={}",
+                report.isValid(), report.isComplete(), report.getMessage());
+        logFindings("OVERLAP", report.getOverlaps(), "warn");
+        logFindings("GAP", report.getGaps(), "warn");
+        logFindings("SUBSUMED", report.getSubsumed(), "info");
+        logFindings("ANALYSIS_ERROR", report.getErrors(), "error");
+        logFindings("ANALYSIS_LIMITATION", report.getLimitations(), "warn");
 
-        // ── Step 4: Cross-table + Regulatory validation
-        log.info("--- Step 4: Cross-table & Regulatory validation ---");
+        // Step 4: Cross-table + Regulatory validation
+        log.info("--- STEP 4/5: Cross-table and regulatory validation ---");
         List<String> crossViolations = crossTableValidator.validate(config);
         List<String> regViolations = regulatoryValidator.validate(config);
-        log.info("Cross-table violations: {}", crossViolations.size());
-        crossViolations.forEach(v -> log.warn("CROSS: {}", v));
-        log.info("Regulatory violations: {}", regViolations.size());
-        regViolations.forEach(v -> log.warn("REG: {}", v));
 
-        // ── Step 5: Data bundle generation
-        log.info("--- Step 5: Data bundle generation ---");
-        Path csv = bundleGenerator.generateParamLimitCsv(config, outputDir);
-        log.info("Data bundle generated at: {}", csv);
+        log.info("[CROSS_TABLE_RESULT] constraints={} violations={}",
+                config.getCrossTableConstraints() == null ? 0 : config.getCrossTableConstraints().size(),
+                crossViolations.size());
+        log.info("[REGULATORY_RESULT] violations={}", regViolations.size());
 
-        // ── Summary
-        log.info("=== DMN Pipeline finished ===");
-        log.info("Summary: validationErrors={}, overlaps={}, gaps={}, crossViolations={}, regViolations={}",
-                errorCount, report.getOverlaps().size(), report.getGaps().size(),
+        // Summary and promotion gate
+        boolean passed = errorCount == 0 && report.isValid() && report.isComplete()
+                && crossViolations.isEmpty() && regViolations.isEmpty();
+
+        log.info("============================================================");
+        log.info("[RASHNU_PIPELINE_SUMMARY] status={} validationErrors={} validationWarnings={} "
+                        + "overlaps={} gaps={} subsumed={} analysisErrors={} analysisLimitations={} "
+                        + "crossViolations={} regulatoryViolations={}",
+                passed ? "PASS" : "FAIL",
+                errorCount, warningCount,
+                report.getOverlaps().size(), report.getGaps().size(), report.getSubsumed().size(),
+                report.getErrors().size(), report.getLimitations().size(),
                 crossViolations.size(), regViolations.size());
+
+        if (!passed) {
+            log.error("[RASHNU_PIPELINE_GATE] FAIL; CSV bundle was not generated. "
+                            + "Fix the findings above and run the pipeline again.");
+            throw new IllegalStateException("Rashnu validation FAILED. No data bundle was generated. "
+                    + "See [RASHNU_PIPELINE_SUMMARY] and preceding finding logs.");
+        }
+
+        // Step 5: Generate the switch data bundle only after every gate passes.
+        log.info("--- STEP 5/5: Data bundle generation ---");
+        Path csv = bundleGenerator.generateParamLimitCsv(config, outputDir);
+        log.info("[DATA_BUNDLE] Approved data bundle generated at: {}", csv);
+        log.info("=== RASHNU DMN PIPELINE PASSED ===");
+        log.info("============================================================");
+    }
+
+    private void logFindings(String category, List<String> findings, String level) {
+        if (findings == null || findings.isEmpty()) {
+            log.info("[{}] none", category);
+            return;
+        }
+        for (String finding : findings) {
+            switch (level) {
+                case "error" -> log.error("[{}] {}", category, finding);
+                case "warn" -> log.warn("[{}] {}", category, finding);
+                default -> log.info("[{}] {}", category, finding);
+            }
+        }
     }
 
     private List<File> listDmnFiles(Path dir) {

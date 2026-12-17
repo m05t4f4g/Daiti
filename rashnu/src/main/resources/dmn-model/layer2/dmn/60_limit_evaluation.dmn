@@ -9,7 +9,7 @@
     <import name="bkm"
             namespace="http://isc.card/dmn/shared/bkm/v1"
             locationURI="05_shared_bkm.dmn"
-            importType="http://www.omg.org/spec/DMN/20191111/MODEL/"/>
+            importType="https://www.omg.org/spec/DMN/20230324/MODEL/"/>
 
     <inputData id="input_active" name="active"><variable name="active" typeRef="boolean"/></inputData>
     <inputData id="input_amount" name="amount"><variable name="amount" typeRef="number"/></inputData>
@@ -21,7 +21,7 @@
     <inputData id="input_minTotal" name="minTotal"><variable name="minTotal" typeRef="number"/></inputData>
 
     <decision id="limitEvaluation" name="limitEvaluation">
-        <variable name="limitEvaluation" typeRef="bkm:tLimitEvalResult"/>
+        <variable name="limitEvaluation" typeRef="bkm.LimitEvalResult"/>
 
         <informationRequirement id="ir_active"><requiredInput href="#input_active"/></informationRequirement>
         <informationRequirement id="ir_amount"><requiredInput href="#input_amount"/></informationRequirement>
@@ -33,11 +33,11 @@
         <informationRequirement id="ir_minTotal"><requiredInput href="#input_minTotal"/></informationRequirement>
 
         <knowledgeRequirement id="kr_bkm_limit">
-            <requiredKnowledge href="bkm:bkmLimitEvaluation"/>
+            <requiredKnowledge href="http://isc.card/dmn/shared/bkm/v1#bkmLimitEvaluation"/>
         </knowledgeRequirement>
 
         <literalExpression id="expr_limit_call">
-            <text>bkmLimitEvaluation(active, amount, capPerTxn, capCount, accumulatedCount, capTotal, accumulatedTotal, minTotal)</text>
+            <text>bkm.bkmLimitEvaluation(active, amount, capPerTxn, capCount, accumulatedCount, capTotal, accumulatedTotal, minTotal)</text>
         </literalExpression>
     </decision>
 
