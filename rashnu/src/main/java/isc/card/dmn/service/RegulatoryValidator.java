@@ -57,6 +57,11 @@ public class RegulatoryValidator {
         long shaparakPosCap = asLong(caps.get("shaparakPosCap"), 200_000_000L);
         long shaparakOnlineCap = asLong(caps.get("shaparakOnlineCap"), 200_000_000L);
 
+        log.info("[REGULATORY_RULE_MAPPING] cbiDailyCap={} appliesTo=scope:ALL,txnType:WITHDRAWAL; "
+                        + "shaparakPosCap={} appliesTo=txnType:PURCHASE,channel:POS; "
+                        + "shaparakOnlineCap={} appliesTo=txnType:PURCHASE,channel:INTERNET",
+                cbiDailyCap, shaparakPosCap, shaparakOnlineCap);
+
         int checks = 0;
         for (LimitRule rule : config.getLimitRules()) {
             Long capTotal = rule.capTotalAsLong();
@@ -72,6 +77,12 @@ public class RegulatoryValidator {
                 checks++;
                 check(violations, "SHAPARAK_POS_PURCHASE", rule, capTotal, shaparakPosCap,
                         "POS purchase cap " + capTotal + " exceeds SHAPARAK " + shaparakPosCap);
+            }
+            if ("PURCHASE".equals(txn) && "INT".equals(channel)) {
+                log.warn("[REGULATORY_CHECK] NOT_EVALUATED check=SHAPARAK_ONLINE_PURCHASE "
+                                + "ruleId={} channel=INT reason=validator currently selects INTERNET only "
+                                + "configuredOnlineMaximum={}",
+                        rule.getRuleId(), shaparakOnlineCap);
             }
             if ("PURCHASE".equals(txn) && "INTERNET".equals(channel)) {
                 checks++;
