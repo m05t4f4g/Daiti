@@ -36,8 +36,7 @@ public class DmnXmlValidator {
             for (File file : dmnFiles) {
                 List<DMNMessage> schemaMessages = validator.validate(file, VALIDATE_SCHEMA);
                 allMessages.addAll(schemaMessages);
-                schemaMessages.forEach(m -> log.info("[VALIDATE_SCHEMA] {} - {} - {}",
-                        file.getName(), m.getSeverity(), m.getText()));
+                logMessages("VALIDATE_SCHEMA", file.getName(), schemaMessages);
             }
 
             List<DMNMessage> bundleMessages = validator.validateUsing(
@@ -46,12 +45,52 @@ public class DmnXmlValidator {
                     .theseModels(dmnFiles.toArray(File[]::new));
 
             allMessages.addAll(bundleMessages);
-            bundleMessages.forEach(m -> log.info("[VALIDATE_DMN_BUNDLE] {} - {}",
-                    m.getSeverity(), m.getText()));
+            logMessages("VALIDATE_DMN_BUNDLE",
+                    "bundle (" + dmnFiles.size() + " DMN files)", bundleMessages);
+
+            long errors = countBySeverity(allMessages, "ERROR");
+            long warnings = countBySeverity(allMessages, "WARN");
+            log.info("[DMN_VALIDATION_SUMMARY] files={} messages={} errors={} warnings={} other={}",
+                    dmnFiles.size(), allMessages.size(), errors, warnings,
+                    allMessages.size() - errors - warnings);
             return allMessages;
         } finally {
             validator.dispose();
         }
+    }
+
+    private void logMessages(String stage, String source, List<DMNMessage> messages) {
+        if (messages.isEmpty()) {
+            log.info("[{}] source={} result=PASS messages=0", stage, source);
+            return;
+        }
+
+        for (DMNMessage message : messages) {
+            String severity = String.valueOf(message.getSeverity());
+            String type = message.getMessageType() == null
+                    ? "UNKNOWN"
+                    : message.getMessageType().name();
+            String text = message.getText() == null ? "" : message.getText();
+
+            if ("ERROR".equalsIgnoreCase(severity)) {
+                log.error("[{}] source={} severity={} type={} message={}",
+                        stage, source, severity, type, text);
+            } else if (severity.toUpperCase().contains("WARN")) {
+                log.warn("[{}] source={} severity={} type={} message={}",
+                        stage, source, severity, type, text);
+            } else {
+                log.info("[{}] source={} severity={} type={} message={}",
+                        stage, source, severity, type, text);
+            }
+        }
+    }
+
+    private long countBySeverity(List<DMNMessage> messages, String expected) {
+        return messages.stream()
+                .filter(message -> expected.equalsIgnoreCase(String.valueOf(message.getSeverity()))
+                        || ("WARN".equals(expected)
+                        && String.valueOf(message.getSeverity()).toUpperCase().contains("WARN")))
+                .count();
     }
 
     public boolean isValidModel(List<File> dmnFiles) {

@@ -22,6 +22,8 @@ public class DmnStaticAnalyzer {
             throw new IllegalArgumentException("At least one concrete DMN file is required");
         }
 
+        log.info("[DMN_ANALYSIS_STARTED] files={}", dmnFiles.size());
+
         List<String> overlaps = new ArrayList<>();
         List<String> gaps = new ArrayList<>();
         List<String> subsumed = new ArrayList<>();
@@ -39,23 +41,35 @@ public class DmnStaticAnalyzer {
                     .theseModels(dmnFiles.toArray(File[]::new));
         } catch (Exception e) {
             errors.add("DMN validation failed: " + e.getMessage());
-            log.error("DMN static analysis failed", e);
+            log.error("[DMN_ANALYSIS] Bundle analysis failed", e);
             messages = List.of();
         } finally {
             validator.dispose();
         }
 
+        int warningMessages = 0;
+        int errorMessages = 0;
         for (DMNMessage message : messages) {
             String text = message.getText() == null ? "" : message.getText();
             String lower = text.toLowerCase();
-            String type = message.getMessageType() == null ? "" : message.getMessageType().name();
+            String type = message.getMessageType() == null ? "UNKNOWN" : message.getMessageType().name();
+            String severity = String.valueOf(message.getSeverity());
             String entry = type + ": " + text;
-            log.info("[DMN_ANALYSIS] {} {} - {}", message.getSeverity(), type, text);
+
+            if ("ERROR".equalsIgnoreCase(severity)) {
+                errorMessages++;
+                log.error("[DMN_ANALYSIS] severity={} type={} message={}", severity, type, text);
+            } else if (severity.toUpperCase().contains("WARN")) {
+                warningMessages++;
+                log.warn("[DMN_ANALYSIS] severity={} type={} message={}", severity, type, text);
+            } else {
+                log.info("[DMN_ANALYSIS] severity={} type={} message={}", severity, type, text);
+            }
 
             // KIE explicitly reports these finite FEEL string domains as enumerable;
             // this notification is informational, not a failed gap analysis.
             if (lower.contains("relate to feel string values which can be enumerated")) {
-                log.info("[DMN_ANALYSIS] Enumerated string-domain gap check skipped by KIE: {}", text);
+                log.info("[DMN_ANALYSIS_LIMITATION] KIE skipped enumerable string-domain gap check: {}", text);
                 continue;
             }
 
@@ -64,7 +78,7 @@ public class DmnStaticAnalyzer {
                 continue;
             }
 
-            // Hit-policy recommendations are warnings, not overlap findings.
+            // Hit-policy recommendations are advisory messages, not overlap findings.
             if (type.contains("OVERLAP")) {
                 overlaps.add(entry);
             } else if (type.contains("SUBS")) {
@@ -92,6 +106,12 @@ public class DmnStaticAnalyzer {
                 : "Static analysis incomplete/failed - overlaps=" + overlaps.size()
                 + ", gaps=" + gaps.size() + ", subsumed=" + subsumed.size()
                 + ", errors=" + errors.size() + ", limitations=" + limitations.size());
+
+        log.info("[DMN_ANALYSIS_RAW_SUMMARY] messages={} warningMessages={} errorMessages={}",
+                messages.size(), warningMessages, errorMessages);
+        log.info("[DMN_ANALYSIS_RESULT] valid={} complete={} overlaps={} gaps={} subsumed={} errors={} limitations={} detail={}",
+                report.isValid(), report.isComplete(), overlaps.size(), gaps.size(),
+                subsumed.size(), errors.size(), limitations.size(), report.getMessage());
         return report;
     }
 }
