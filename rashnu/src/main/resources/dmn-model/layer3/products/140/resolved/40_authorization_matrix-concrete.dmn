@@ -1,7 +1,19 @@
 <?xml version="1.0" ?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="authorization_matrix" name="Authorization Matrix" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/authorization/v1">
+  <inputData id="InputData_terminalType" name="terminalType">
+    <variable id="InputData_terminalType_Variable" name="terminalType" typeRef="string"></variable>
+  </inputData>
+  <inputData id="InputData_txnType" name="txnType">
+    <variable id="InputData_txnType_Variable" name="txnType" typeRef="string"></variable>
+  </inputData>
   <decision id="authorizationDecision" name="authorizationDecision">
     <variable name="authorizationDecision" typeRef="Any"></variable>
+    <informationRequirement id="InfoReq_terminalType">
+      <requiredInput href="#InputData_terminalType"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_txnType">
+      <requiredInput href="#InputData_txnType"></requiredInput>
+    </informationRequirement>
     <decisionTable id="dt_authorization" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
       <input id="in_terminal" label="terminalType">
         <inputExpression typeRef="string">

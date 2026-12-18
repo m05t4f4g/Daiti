@@ -30,6 +30,7 @@ public class ProductConfig {
     private GapPolicy gapPolicy;
     private List<Map<String, Object>> crossTableConstraints;
     private Map<String, Object> regulatory;
+    private List<Map<String, Object>> regulatoryOverrides;
 
     @Data
     @JsonIgnoreProperties(ignoreUnknown = true)

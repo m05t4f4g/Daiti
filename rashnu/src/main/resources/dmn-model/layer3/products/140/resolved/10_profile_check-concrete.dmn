@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:bkm="http://isc.card/dmn/shared/bkm/v1" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="definitions_profile_check" name="Profile Check" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/profile-check/v2">
-  <import name="bkm" namespace="http://isc.card/dmn/shared/bkm/v1" locationURI="05_shared_bkm.dmn" importType="http://www.omg.org/spec/DMN/20191111/MODEL/"></import>
+  <import name="bkm" namespace="http://isc.card/dmn/shared/bkm/v1" locationURI="05_shared_bkm.dmn" importType="https://www.omg.org/spec/DMN/20230324/MODEL/"></import>
   <inputData id="input_pan" name="pan">
     <variable name="pan" typeRef="string"></variable>
   </inputData>
@@ -35,7 +35,7 @@
     <variable name="expectedHasChip" typeRef="boolean"></variable>
   </inputData>
   <decision id="profileCheck" name="profileCheck">
-    <variable name="profileCheck" typeRef="bkm.tProfileCheckResult"></variable>
+    <variable name="profileCheck" typeRef="bkm.ProfileCheckResult"></variable>
     <informationRequirement id="ir_pan">
       <requiredInput href="#input_pan"></requiredInput>
     </informationRequirement>
@@ -70,10 +70,10 @@
       <requiredInput href="#input_expectedHasChip"></requiredInput>
     </informationRequirement>
     <knowledgeRequirement id="kr_bkm_profile">
-      <requiredKnowledge href="bkm:bkmProfileCheck"></requiredKnowledge>
+      <requiredKnowledge href="http://isc.card/dmn/shared/bkm/v1#bkmProfileCheck"></requiredKnowledge>
     </knowledgeRequirement>
     <literalExpression id="expr_profile_call">
-      <text>bkmProfileCheck(pan, panLow, panHigh, currency, productCurrency, cardLifeMonths, maxLifeMonths, hasStripe, expectedHasStripe, hasChip, expectedHasChip)</text>
+      <text>bkm.bkmProfileCheck(pan, panLow, panHigh, currency, productCurrency, cardLifeMonths, maxLifeMonths, hasStripe, expectedHasStripe, hasChip, expectedHasChip)</text>
     </literalExpression>
   </decision>
 </definitions>

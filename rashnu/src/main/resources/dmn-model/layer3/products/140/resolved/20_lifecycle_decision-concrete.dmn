@@ -1,7 +1,37 @@
 <?xml version="1.0" ?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="lifecycle_decision" name="Lifecycle Decision" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/lifecycle/v1">
+  <inputData id="InputData_currentState" name="currentState">
+    <variable id="InputData_currentState_Variable" name="currentState" typeRef="string"></variable>
+  </inputData>
+  <inputData id="InputData_channelAction" name="channelAction">
+    <variable id="InputData_channelAction_Variable" name="channelAction" typeRef="string"></variable>
+  </inputData>
+  <inputData id="InputData_channel" name="channel">
+    <variable id="InputData_channel_Variable" name="channel" typeRef="string"></variable>
+  </inputData>
+  <inputData id="InputData_pinValid" name="pinValid">
+    <variable id="InputData_pinValid_Variable" name="pinValid" typeRef="boolean"></variable>
+  </inputData>
+  <inputData id="InputData_reissueSamePanAllowed" name="reissueSamePanAllowed">
+    <variable id="InputData_reissueSamePanAllowed_Variable" name="reissueSamePanAllowed" typeRef="boolean"></variable>
+  </inputData>
   <decision id="lifecycleDecision" name="lifecycleDecision">
     <variable name="lifecycleDecision" typeRef="Any"></variable>
+    <informationRequirement id="InfoReq_currentState">
+      <requiredInput href="#InputData_currentState"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_channelAction">
+      <requiredInput href="#InputData_channelAction"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_channel">
+      <requiredInput href="#InputData_channel"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_pinValid">
+      <requiredInput href="#InputData_pinValid"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_reissueSamePanAllowed">
+      <requiredInput href="#InputData_reissueSamePanAllowed"></requiredInput>
+    </informationRequirement>
     <decisionTable id="dt_lifecycle" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
       <input id="in_state" label="currentState">
         <inputExpression typeRef="string">
@@ -233,7 +263,7 @@
           <text>"DENY"</text>
         </outputEntry>
         <outputEntry>
-          <text>-</text>
+          <text>currentState</text>
         </outputEntry>
         <outputEntry>
           <text>"UNKNOWN_LIFECYCLE_TRANSITION"</text>

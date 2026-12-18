@@ -1,7 +1,37 @@
 <?xml version="1.0" ?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="decision_service" name="Transaction Decision Service" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/service/v1">
+  <inputData id="InputData_lifecycleDecision" name="lifecycleDecision">
+    <variable id="InputData_lifecycleDecision_Variable" name="lifecycleDecision" typeRef="string"></variable>
+  </inputData>
+  <inputData id="InputData_eligibilityDecision" name="eligibilityDecision">
+    <variable id="InputData_eligibilityDecision_Variable" name="eligibilityDecision" typeRef="string"></variable>
+  </inputData>
+  <inputData id="InputData_authorizationDecision" name="authorizationDecision">
+    <variable id="InputData_authorizationDecision_Variable" name="authorizationDecision" typeRef="string"></variable>
+  </inputData>
+  <inputData id="InputData_limitDecision" name="limitDecision">
+    <variable id="InputData_limitDecision_Variable" name="limitDecision" typeRef="string"></variable>
+  </inputData>
+  <inputData id="InputData_regulatoryStatus" name="regulatoryStatus">
+    <variable id="InputData_regulatoryStatus_Variable" name="regulatoryStatus" typeRef="string"></variable>
+  </inputData>
   <decision id="evaluateTransaction" name="evaluateTransaction">
     <variable name="evaluateTransaction" typeRef="Any"></variable>
+    <informationRequirement id="InfoReq_lifecycleDecision">
+      <requiredInput href="#InputData_lifecycleDecision"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_eligibilityDecision">
+      <requiredInput href="#InputData_eligibilityDecision"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_authorizationDecision">
+      <requiredInput href="#InputData_authorizationDecision"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_limitDecision">
+      <requiredInput href="#InputData_limitDecision"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_regulatoryStatus">
+      <requiredInput href="#InputData_regulatoryStatus"></requiredInput>
+    </informationRequirement>
     <decisionTable id="dt_service" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
       <input id="in_lifecycle" label="lifecycleDecision">
         <inputExpression typeRef="string">

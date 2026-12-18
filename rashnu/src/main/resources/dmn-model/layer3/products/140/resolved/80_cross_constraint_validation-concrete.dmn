@@ -1,7 +1,31 @@
 <?xml version="1.0" ?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="cross_constraint_validation" name="Cross Constraint Validation" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/cross-constraint/v1">
+  <inputData id="InputData_constraintId" name="constraintId">
+    <variable id="InputData_constraintId_Variable" name="constraintId" typeRef="string"></variable>
+  </inputData>
+  <inputData id="InputData_leftValue" name="leftValue">
+    <variable id="InputData_leftValue_Variable" name="leftValue" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_operator" name="operator">
+    <variable id="InputData_operator_Variable" name="operator" typeRef="string"></variable>
+  </inputData>
+  <inputData id="InputData_rightValue" name="rightValue">
+    <variable id="InputData_rightValue_Variable" name="rightValue" typeRef="number"></variable>
+  </inputData>
   <decision id="crossConstraintCheck" name="crossConstraintCheck">
     <variable name="crossConstraintCheck" typeRef="Any"></variable>
+    <informationRequirement id="InfoReq_constraintId">
+      <requiredInput href="#InputData_constraintId"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_leftValue">
+      <requiredInput href="#InputData_leftValue"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_operator">
+      <requiredInput href="#InputData_operator"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_rightValue">
+      <requiredInput href="#InputData_rightValue"></requiredInput>
+    </informationRequirement>
     <decisionTable id="dt_cross" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
       <input id="in_id" label="constraintId">
         <inputExpression typeRef="string">

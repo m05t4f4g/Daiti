@@ -17,7 +17,7 @@
     </itemComponent>
   </itemDefinition>
   <businessKnowledgeModel id="bkmProfileCheck" name="bkmProfileCheck">
-    <variable name="bkmProfileCheck" typeRef="tProfileCheckResult"></variable>
+    <variable name="bkmProfileCheck" typeRef="ProfileCheckResult"></variable>
     <encapsulatedLogic id="logic_profile" kind="FEEL">
       <formalParameter name="pan" typeRef="string"></formalParameter>
       <formalParameter name="panLow" typeRef="string"></formalParameter>
@@ -64,7 +64,7 @@
     </encapsulatedLogic>
   </businessKnowledgeModel>
   <businessKnowledgeModel id="bkmLimitEvaluation" name="bkmLimitEvaluation">
-    <variable name="bkmLimitEvaluation" typeRef="tLimitEvalResult"></variable>
+    <variable name="bkmLimitEvaluation" typeRef="LimitEvalResult"></variable>
     <encapsulatedLogic id="logic_limit" kind="FEEL">
       <formalParameter name="active" typeRef="boolean"></formalParameter>
       <formalParameter name="amount" typeRef="number"></formalParameter>
@@ -101,7 +101,7 @@
           </inputExpression>
         </input>
         <output id="out_decision" name="decision" typeRef="string"></output>
-        <output id="out_reason" name="reason" typeRef="string"></output>
+        <output id="out_limit_reason" name="reason" typeRef="string"></output>
         <rule id="bkm_l_skip">
           <inputEntry id="ie_l_skip_1">
             <text>false</text>

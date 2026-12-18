@@ -1,7 +1,43 @@
 <?xml version="1.0" ?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="eligibility_decision" name="Eligibility Decision" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/eligibility/v1">
+  <inputData id="InputData_customerGroup" name="customerGroup">
+    <variable id="InputData_customerGroup_Variable" name="customerGroup" typeRef="string"></variable>
+  </inputData>
+  <inputData id="InputData_ageEnforced" name="ageEnforced">
+    <variable id="InputData_ageEnforced_Variable" name="ageEnforced" typeRef="boolean"></variable>
+  </inputData>
+  <inputData id="InputData_customerAge" name="customerAge">
+    <variable id="InputData_customerAge_Variable" name="customerAge" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_minAge" name="minAge">
+    <variable id="InputData_minAge_Variable" name="minAge" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_existingCardCount" name="existingCardCount">
+    <variable id="InputData_existingCardCount_Variable" name="existingCardCount" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_maxCardsPerCustomer" name="maxCardsPerCustomer">
+    <variable id="InputData_maxCardsPerCustomer_Variable" name="maxCardsPerCustomer" typeRef="number"></variable>
+  </inputData>
   <decision id="eligibilityDecision" name="eligibilityDecision">
     <variable name="eligibilityDecision" typeRef="Any"></variable>
+    <informationRequirement id="InfoReq_customerGroup">
+      <requiredInput href="#InputData_customerGroup"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_ageEnforced">
+      <requiredInput href="#InputData_ageEnforced"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_customerAge">
+      <requiredInput href="#InputData_customerAge"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_minAge">
+      <requiredInput href="#InputData_minAge"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_existingCardCount">
+      <requiredInput href="#InputData_existingCardCount"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_maxCardsPerCustomer">
+      <requiredInput href="#InputData_maxCardsPerCustomer"></requiredInput>
+    </informationRequirement>
     <decisionTable id="dt_eligibility" hitPolicy="UNIQUE" preferredOrientation="Rule-as-Row">
       <input id="in_eligible" label="eligible">
         <inputExpression typeRef="boolean">

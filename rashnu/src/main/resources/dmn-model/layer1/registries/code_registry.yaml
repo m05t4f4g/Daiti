@@ -16,6 +16,18 @@ terminalTypes:
   POS_INTERNET: "POS&Internet"
   ALL: "همه کانال‌ها"
 
+channelTypes:
+  INTERNET: "اینترنت‌بانک / درگاه اینترنتی"
+  POS: "کارتخوان"
+  ATM: "خودپرداز"
+  PINPAD: "پین‌پد"
+  MOBILE: "همراه‌بانک"
+  SMS: "پیامک"
+  INF: "درگاه اینترنتی فروشگاهی"
+  SMSINT: "اینترنت‌بانک از کانال SMS"
+  PINPADINF: "پین‌پد درگاه اینترنتی"
+  ALL: "همه کانال‌ها"
+
 transactionTypes:
   WITHDRAWAL: "برداشت"
   PURCHASE: "خرید"

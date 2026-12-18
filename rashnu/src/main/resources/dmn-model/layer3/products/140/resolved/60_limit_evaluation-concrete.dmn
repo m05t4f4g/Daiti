@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:bkm="http://isc.card/dmn/shared/bkm/v1" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="definitions_limit_evaluation" name="Limit Evaluation" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/limit-evaluation/v2">
-  <import name="bkm" namespace="http://isc.card/dmn/shared/bkm/v1" locationURI="05_shared_bkm.dmn" importType="http://www.omg.org/spec/DMN/20191111/MODEL/"></import>
+  <import name="bkm" namespace="http://isc.card/dmn/shared/bkm/v1" locationURI="05_shared_bkm.dmn" importType="https://www.omg.org/spec/DMN/20230324/MODEL/"></import>
   <inputData id="input_active" name="active">
     <variable name="active" typeRef="boolean"></variable>
   </inputData>
@@ -26,7 +26,7 @@
     <variable name="minTotal" typeRef="number"></variable>
   </inputData>
   <decision id="limitEvaluation" name="limitEvaluation">
-    <variable name="limitEvaluation" typeRef="bkm.tLimitEvalResult"></variable>
+    <variable name="limitEvaluation" typeRef="bkm.LimitEvalResult"></variable>
     <informationRequirement id="ir_active">
       <requiredInput href="#input_active"></requiredInput>
     </informationRequirement>
@@ -52,10 +52,10 @@
       <requiredInput href="#input_minTotal"></requiredInput>
     </informationRequirement>
     <knowledgeRequirement id="kr_bkm_limit">
-      <requiredKnowledge href="bkm:bkmLimitEvaluation"></requiredKnowledge>
+      <requiredKnowledge href="http://isc.card/dmn/shared/bkm/v1#bkmLimitEvaluation"></requiredKnowledge>
     </knowledgeRequirement>
     <literalExpression id="expr_limit_call">
-      <text>bkmLimitEvaluation(active, amount, capPerTxn, capCount, accumulatedCount, capTotal, accumulatedTotal, minTotal)</text>
+      <text>bkm.bkmLimitEvaluation(active, amount, capPerTxn, capCount, accumulatedCount, capTotal, accumulatedTotal, minTotal)</text>
     </literalExpression>
   </decision>
 </definitions>

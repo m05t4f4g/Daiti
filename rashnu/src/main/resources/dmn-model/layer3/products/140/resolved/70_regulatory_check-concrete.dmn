@@ -1,7 +1,73 @@
 <?xml version="1.0" ?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" id="regulatory_check" name="Regulatory Check" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="http://isc.card/dmn/regulatory/v1">
+  <inputData id="InputData_dailyCap" name="dailyCap">
+    <variable id="InputData_dailyCap_Variable" name="dailyCap" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_cbiDailyCap" name="cbiDailyCap">
+    <variable id="InputData_cbiDailyCap_Variable" name="cbiDailyCap" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_posCap" name="posCap">
+    <variable id="InputData_posCap_Variable" name="posCap" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_shaparakPosCap" name="shaparakPosCap">
+    <variable id="InputData_shaparakPosCap_Variable" name="shaparakPosCap" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_onlineCap" name="onlineCap">
+    <variable id="InputData_onlineCap_Variable" name="onlineCap" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_shaparakOnlineCap" name="shaparakOnlineCap">
+    <variable id="InputData_shaparakOnlineCap_Variable" name="shaparakOnlineCap" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_staticPinCap" name="staticPinCap">
+    <variable id="InputData_staticPinCap_Variable" name="staticPinCap" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_age" name="age">
+    <variable id="InputData_age_Variable" name="age" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_minAge" name="minAge">
+    <variable id="InputData_minAge_Variable" name="minAge" typeRef="number"></variable>
+  </inputData>
+  <inputData id="InputData_shahabRequired" name="shahabRequired">
+    <variable id="InputData_shahabRequired_Variable" name="shahabRequired" typeRef="boolean"></variable>
+  </inputData>
+  <inputData id="InputData_shahabVerified" name="shahabVerified">
+    <variable id="InputData_shahabVerified_Variable" name="shahabVerified" typeRef="boolean"></variable>
+  </inputData>
   <decision id="regulatoryCheck" name="regulatoryCheck">
     <variable name="regulatoryCheck" typeRef="Any"></variable>
+    <informationRequirement id="InfoReq_dailyCap">
+      <requiredInput href="#InputData_dailyCap"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_cbiDailyCap">
+      <requiredInput href="#InputData_cbiDailyCap"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_posCap">
+      <requiredInput href="#InputData_posCap"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_shaparakPosCap">
+      <requiredInput href="#InputData_shaparakPosCap"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_onlineCap">
+      <requiredInput href="#InputData_onlineCap"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_shaparakOnlineCap">
+      <requiredInput href="#InputData_shaparakOnlineCap"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_staticPinCap">
+      <requiredInput href="#InputData_staticPinCap"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_age">
+      <requiredInput href="#InputData_age"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_minAge">
+      <requiredInput href="#InputData_minAge"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_shahabRequired">
+      <requiredInput href="#InputData_shahabRequired"></requiredInput>
+    </informationRequirement>
+    <informationRequirement id="InfoReq_shahabVerified">
+      <requiredInput href="#InputData_shahabVerified"></requiredInput>
+    </informationRequirement>
     <decisionTable id="dt_regulatory" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
       <input id="in_daily_cap" label="dailyCap">
         <inputExpression typeRef="number">
@@ -62,7 +128,7 @@
       <output id="out_reason" name="reason" typeRef="string"></output>
       <rule id="r_cbi_daily">
         <inputEntry>
-          <text>&gt; 400000000</text>
+          <text>&gt; 500000000</text>
         </inputEntry>
         <inputEntry>
           <text>-</text>
@@ -109,7 +175,7 @@
           <text>-</text>
         </inputEntry>
         <inputEntry>
-          <text>&gt; 200000000</text>
+          <text>&gt; 500000000</text>
         </inputEntry>
         <inputEntry>
           <text>-</text>
@@ -156,7 +222,7 @@
           <text>-</text>
         </inputEntry>
         <inputEntry>
-          <text>&gt; 200000000</text>
+          <text>&gt; 500000000</text>
         </inputEntry>
         <inputEntry>
           <text>-</text>
